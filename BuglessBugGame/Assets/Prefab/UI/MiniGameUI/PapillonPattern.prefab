@@ -696,8 +696,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -443.2633, y: -281.8448}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchoredPosition: {x: -385.46375, y: -235.3136}
+  m_SizeDelta: {x: 215.5991, y: 193.0624}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1471068437955387109
 CanvasRenderer:
@@ -727,7 +727,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 6918e60a1aab500439ff1c4bf2a173c5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 015bfe9c92f345a4487a22b0a7f0f5cd, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1153,7 +1153,7 @@ GameObject:
   - component: {fileID: 7052917832477468072}
   - component: {fileID: 9103087451678651653}
   m_Layer: 0
-  m_Name: AbeillePattern
+  m_Name: PapillonPattern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
