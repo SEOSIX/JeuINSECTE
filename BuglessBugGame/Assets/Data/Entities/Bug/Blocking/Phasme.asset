@@ -58,19 +58,82 @@ MonoBehaviour:
         inWeight: 0.33333334
         outWeight: 0.596679
       - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0.004030333
-        outSlope: 0.004030333
-        tangentMode: 34
+        time: 0.25073475
+        value: 1.4995211
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
         weightedMode: 0
         inWeight: 0.33333334
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.35141546
+        value: 0.9974109
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5029612
+        value: 1.9958035
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5971063
+        value: 1.0006932
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.80080307
+        value: 1.999302
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.9204755
+        value: 1.0003185
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.94028926
+        value: 0.99726677
+        inSlope: -0.010852363
+        outSlope: -0.010852363
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 1
+        outWeight: 1
+      - serializedVersion: 3
+        time: 1
+        value: 0.0055538714
+        inSlope: 3.4551532
+        outSlope: 3.4551532
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.30494165
         outWeight: 0
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
     zigzagAmplitude: 22
-    zigzagFrequency: 3
+    zigzagFrequency: 2
     organicVariation: 0.35
     rotationOffset: -90
     rotationSpeed: 12
