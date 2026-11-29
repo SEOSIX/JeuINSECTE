@@ -5560,7 +5560,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: cfe47ee030238fd47ae3b0cab8629297, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
