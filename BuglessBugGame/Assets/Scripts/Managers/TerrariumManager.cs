@@ -126,6 +126,7 @@ public class TerrariumManager : MonoBehaviour
         {
             leftUI.SetActive(false);
             terrariumsContainer.gameObject.SetActive(false);
+            cam.gameObject.SetActive(false);
             canScroll = false;
             isDragging = false;
         }
@@ -138,6 +139,7 @@ public class TerrariumManager : MonoBehaviour
         
         slotsContainer.gameObject.SetActive(false);
         leftUI.SetActive(true);
+        cam.gameObject.SetActive(true);
         leftUIRect.anchoredPosition = new Vector2(leftShownX, leftUIRect.anchoredPosition.y);
 
         scroll = targetScroll = Mathf.Clamp(0f, minScroll, maxScroll);
