@@ -132,8 +132,8 @@ MonoBehaviour:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-    zigzagAmplitude: 22
-    zigzagFrequency: 2
-    organicVariation: 0.35
+    zigzagAmplitude: 84.4
+    zigzagFrequency: 1
+    organicVariation: 2.98
     rotationOffset: -90
     rotationSpeed: 12
