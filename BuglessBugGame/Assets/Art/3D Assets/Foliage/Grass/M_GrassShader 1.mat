@@ -134,7 +134,7 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _TipLenght: 4.98
+    - _TipLenght: 1.76
     - _Tip_lenght: 4.4
     - _WindSpeed: 0.2
     - _WorkflowMode: 1
@@ -149,7 +149,7 @@ Material:
     - _GroundSize: {r: 20, g: 20, b: 0, a: 0}
     - _GroundTiling: {r: 1, g: 1, b: 0, a: 0}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
-    - _TipColor: {r: 0.65261936, g: 0.7987421, b: 0.27378252, a: 1}
+    - _TipColor: {r: 0.47095212, g: 0.72955966, b: 0.34183767, a: 1}
     - _WindDirection: {r: 2, g: 2, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
