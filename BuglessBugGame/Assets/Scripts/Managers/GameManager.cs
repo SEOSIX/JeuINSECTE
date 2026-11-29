@@ -69,7 +69,7 @@ public class GameManager : MonoBehaviour
             M_UI.isUiActive = true;
             M_UI.journey._parentJourney.SetActive(false);
         }
-        else if (sceneName == _testScene)
+        else
         {
             player.gameObject.transform.position = playerSpawn.position;
             M_UI.lobby._parentLobbyUI.SetActive(false);

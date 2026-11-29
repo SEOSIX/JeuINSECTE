@@ -56,6 +56,7 @@ public class InsectBlockingData
     public float rayDistance = 80f;
     public float bounceConeAngle = 45f;
     public float staminaInsect = 7f;
+    public AnimationCurve speedVariations;
 
     [Header("Smooth ZigZag Settings")]
     public float zigzagAmplitude = 22f;

@@ -10,6 +10,7 @@ public class BlockInsectAI : InsectBase
     private Vector2 currentMoveDirection;
     private bool hasEscaped;
     private bool caugth;
+    private float staminaProgress;
 
     protected override void Init()
     {
@@ -18,6 +19,7 @@ public class BlockInsectAI : InsectBase
 
         hasEscaped = false;
         caugth = false;
+        staminaProgress = 0f;
         noiseSeed = Random.Range(0f, 100f);
         wavePhase = Random.Range(0f, Mathf.PI * 2f);
 
@@ -77,7 +79,11 @@ public class BlockInsectAI : InsectBase
         float waveAngle = Mathf.Sin(wavePhase) * blockingData.zigzagAmplitude;
         currentMoveDirection = RotateVector(direction, waveAngle).normalized;
 
-        float stepDistance = data.bugSpeed * Time.fixedDeltaTime;
+        float curveMultiplier = 1f;
+        if (blockingData.speedVariations != null && blockingData.speedVariations.length > 0)
+            curveMultiplier = Mathf.Max(0f, blockingData.speedVariations.Evaluate(staminaProgress));
+        
+        float stepDistance = data.bugSpeed * curveMultiplier *Time.fixedDeltaTime;
         if (bounceCooldown <= 0f && CheckLineInFront(stepDistance))
         {
             BounceOffLine();
@@ -154,14 +160,17 @@ public class BlockInsectAI : InsectBase
 
     private IEnumerator CheckForVictory()
     {
-        float currentStamina = data.insectBlockingData.staminaInsect;
+        float maxStamina = Mathf.Max(0.01f, data.insectBlockingData.staminaInsect);
+        float currentStamina = maxStamina;
 
-        while(currentStamina > 0)
+        while (currentStamina > 0)
         {
             currentStamina -= Time.deltaTime;
+            staminaProgress = 1f - Mathf.Clamp01(currentStamina / maxStamina);
             yield return null;
         }
 
+        staminaProgress = 1f;
         caugth = true;
         yield return new WaitForSeconds(0.2f);
         miniGameManager.OnMiniGameSuccess();
