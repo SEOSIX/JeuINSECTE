@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 343543356304754656}
   - component: {fileID: 4272126016674177679}
   m_Layer: 0
-  m_Name: TestBlock
+  m_Name: BlockingPatternCoccinelle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
