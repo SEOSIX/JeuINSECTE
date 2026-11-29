@@ -15,7 +15,7 @@ public class MiniGameUiEditor : Editor
     private SerializedProperty loseInsectGo;
 
     private SerializedProperty hideSpot;
-
+    private SerializedProperty sliderStamina;
     private SerializedProperty swipeHitRadius;
 
     private SerializedProperty circleClosureThreshold;
@@ -34,6 +34,7 @@ public class MiniGameUiEditor : Editor
         loseInsectGo = serializedObject.FindProperty("loseInsectGo");
 
         hideSpot = serializedObject.FindProperty("hideSpot");
+        sliderStamina = serializedObject.FindProperty("staminaPreview");
 
         swipeHitRadius = serializedObject.FindProperty("swipeHitRadius");
 
@@ -57,6 +58,7 @@ public class MiniGameUiEditor : Editor
         EditorGUILayout.PropertyField(drawingArea);
         EditorGUILayout.PropertyField(canvas);
         EditorGUILayout.PropertyField(loseInsectGo);
+        EditorGUILayout.PropertyField(sliderStamina);
 
         DrawMiniGameTypeFields();
         DrawCatchTypeFields();

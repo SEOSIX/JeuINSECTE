@@ -3,6 +3,7 @@ using GamePlayCore;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class MiniGameUI : MonoBehaviour
 {
@@ -17,6 +18,7 @@ public class MiniGameUI : MonoBehaviour
     [SerializeField] private RectTransform drawingArea;
     [SerializeField] private Canvas canvas;
     [SerializeField] public RectTransform[] hideSpot;
+    [SerializeField] public Slider staminaPreview;
     [SerializeField] public GameObject loseInsectGo;
 
     [Header("Swipe Settings")]
@@ -55,6 +57,11 @@ public class MiniGameUI : MonoBehaviour
         SetupMovements(bug.typeMiniGame);
 
         tryCountTxt.enabled = true;
+        if (staminaPreview != null)
+        {
+            staminaPreview.maxValue = bug.insectBlockingData.staminaInsect;
+            staminaPreview.value = staminaPreview.maxValue;
+        }
     }
     private void SetupMovements(InsectData.TypeMiniGame type)
     {

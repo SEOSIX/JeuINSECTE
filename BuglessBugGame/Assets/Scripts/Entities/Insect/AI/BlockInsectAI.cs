@@ -11,7 +11,8 @@ public class BlockInsectAI : InsectBase
     private bool hasEscaped;
     private bool caugth;
     private float staminaProgress;
-
+    private float currentStamina;
+    
     protected override void Init()
     {
         base.Init();
@@ -51,6 +52,7 @@ public class BlockInsectAI : InsectBase
         if (!isFleeing)
         {
             InsectMovements();
+            miniGameManager.currentMiniGameUI.staminaPreview.value = currentStamina;
         }
         else
         {
@@ -83,7 +85,7 @@ public class BlockInsectAI : InsectBase
         if (blockingData.speedVariations != null && blockingData.speedVariations.length > 0)
             curveMultiplier = Mathf.Max(0f, blockingData.speedVariations.Evaluate(staminaProgress));
         
-        float stepDistance = data.bugSpeed * curveMultiplier *Time.fixedDeltaTime;
+        float stepDistance = data.bugSpeed * curveMultiplier * Time.fixedDeltaTime;
         if (bounceCooldown <= 0f && CheckLineInFront(stepDistance))
         {
             BounceOffLine();
@@ -161,11 +163,12 @@ public class BlockInsectAI : InsectBase
     private IEnumerator CheckForVictory()
     {
         float maxStamina = Mathf.Max(0.01f, data.insectBlockingData.staminaInsect);
-        float currentStamina = maxStamina;
+        currentStamina = maxStamina;
 
         while (currentStamina > 0)
         {
             currentStamina -= Time.deltaTime;
+            
             staminaProgress = 1f - Mathf.Clamp01(currentStamina / maxStamina);
             yield return null;
         }
