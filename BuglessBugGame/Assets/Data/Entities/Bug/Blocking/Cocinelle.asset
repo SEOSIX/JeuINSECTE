@@ -80,6 +80,6 @@ MonoBehaviour:
       m_RotationOrder: 4
     zigzagAmplitude: 98.7
     zigzagFrequency: 1
-    organicVariation: 3.25
+    organicVariation: 1.17
     rotationOffset: -90
     rotationSpeed: 12

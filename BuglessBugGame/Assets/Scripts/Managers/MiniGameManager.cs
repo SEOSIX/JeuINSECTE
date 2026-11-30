@@ -60,7 +60,14 @@ public class MiniGameManager : MonoBehaviour
 
         currentMiniGameInstance = Instantiate(picked.catchMiniGamePrefabUI, instanceMinigameParent.transform);
         currentMiniGameUI = currentMiniGameInstance.GetComponent<MiniGameUI>();
+        
         currentMiniGameUI.Init(this, picked);
+
+        if (currentMiniGameUI.aiMovements != null)
+        {
+            currentMiniGameUI.aiMovements.InitializeInsect(this);
+        }
+
         currentMiniGameUI.loseInsectGo.SetActive(false);
         MiniGameUI.currentTryCount = picked.tryCount;
         

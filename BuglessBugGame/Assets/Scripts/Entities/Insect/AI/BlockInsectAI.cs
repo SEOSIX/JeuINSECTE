@@ -24,14 +24,13 @@ public class BlockInsectAI : InsectBase
         staminaProgress = 0f;
         noiseSeed = Random.Range(0f, 100f);
         wavePhase = Random.Range(0f, Mathf.PI * 2f);
-        
-        Rect zone = spawnRandomZone.rect;
-
-        float randomX = Random.Range(zone.xMin, zone.xMax);
-        float randomY = Random.Range(zone.yMin, zone.yMax);
-
+    
         RectTransform insectRect = miniGameManager.currentMiniGameUI.insectIconRect;
-        insectRect.anchoredPosition = new Vector2(randomX, randomY);
+
+        if (spawnRandomZone != null)
+        {
+            insectRect.anchoredPosition = Vector2.zero;
+        }
 
         direction = GetExitDirection(preferClosestEdge: true);
         currentMoveDirection = direction;
