@@ -22,8 +22,6 @@ public class GameManager : MonoBehaviour
     public Camera cam;
 
     [Header("Spawns")]
-    [Tooltip("Utilisé si la scène n'a pas de spawn dédié")]
-    public Transform playerSpawn;
     [SerializeField] private SceneSpawn[] sceneSpawns;
 
     [Header("ScenesName")]
@@ -64,7 +62,13 @@ public class GameManager : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        ViewManaging(scene.name);
+        StartCoroutine(ApplyAfterFrame(scene.name));
+    }
+
+    private System.Collections.IEnumerator ApplyAfterFrame(string sceneName)
+    {
+        yield return null;
+        ViewManaging(sceneName);
     }
 
     private Transform GetSpawn(string sceneName)
@@ -74,7 +78,7 @@ public class GameManager : MonoBehaviour
             if (s.sceneName == sceneName && s.spawnPoint != null)
                 return s.spawnPoint;
         }
-        return playerSpawn;
+        return null;
     }
 
     private void MovePlayerTo(Transform spawn)
@@ -84,16 +88,23 @@ public class GameManager : MonoBehaviour
         var cc = player.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
 
-        player.transform.SetPositionAndRotation(spawn.position, spawn.rotation);
+        var agent = player.GetComponent<UnityEngine.AI.NavMeshAgent>();
+        if (agent != null) agent.Warp(spawn.position);
 
-        if (cc != null) cc.enabled = true;
+        player.transform.SetPositionAndRotation(spawn.position, spawn.rotation);
 
         var rb = player.GetComponent<Rigidbody>();
         if (rb != null)
         {
+            rb.position = spawn.position;
+            rb.rotation = spawn.rotation;
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
+
+        Physics.SyncTransforms();
+
+        if (cc != null) cc.enabled = true;
     }
 
     private void ViewManaging(string sceneName)

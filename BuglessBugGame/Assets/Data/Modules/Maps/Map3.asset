@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Map3
   m_EditorClassIdentifier: Assembly-CSharp::MapData
   mapImage: {fileID: 0}
-  mapName: "Rivi\xE8re"
+  mapName: SC_TestBugs
   mapDescription: 
   insectsAvailable: []

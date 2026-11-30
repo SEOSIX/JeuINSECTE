@@ -209,13 +209,17 @@ public class UIJourney : MonoBehaviour
     
     private void ReturnLobby()
     {
-        GameManager.instance.M_UI.isUiActive = false;
-        _parentJourneySum.gameObject.SetActive(false);
-        GameManager.instance.player.enabled = true;
-        GameManager.instance.player.playerData.playerInventoryData.insects.Clear();
-        SceneManager.LoadScene(GameManager.instance._lobbySceneName);
+        _returnLobbyButton.interactable = false;
+
+        TransitionManager.Instance.LoadScene(GameManager.instance._lobbySceneName, () =>
+        {
+            _returnLobbyButton.interactable = true;
+            _parentJourneySum.SetActive(false);
+            GameManager.instance.player.enabled = true;
+            GameManager.instance.player.playerData.playerInventoryData.insects.Clear();
+            GameManager.instance.M_UI.isUiActive = false;
+        });
     }
-    
     private void SummaryJourney()
     {
         GameObject parent = GameManager.instance.M_UI.journey._parentJourneySum;

@@ -484,7 +484,6 @@ Transform:
   - {fileID: 111060363}
   - {fileID: 1858146294}
   - {fileID: 873772276}
-  - {fileID: 1717052505}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &18013509
@@ -8409,7 +8408,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 16600479}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 314971980053691041, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -8733,7 +8732,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6788290739259890020, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.03032
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6788290739259890020, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8741,7 +8740,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6788290739259890020, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.73524
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6788290739259890020, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_LocalRotation.w
@@ -35103,11 +35102,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3914033995224884530, guid: 31eba3ea58f378d4ca0bbabbbe8536c0, type: 3}
   m_PrefabInstance: {fileID: 876483824}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &1717052505 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6788290739259890020, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
-  m_PrefabInstance: {fileID: 395624142}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1717508693 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947621249807829262, guid: 8d070f66cd88343489dc4f751fcd405c, type: 3}
@@ -42910,4 +42904,5 @@ SceneRoots:
   - {fileID: 591060835}
   - {fileID: 34512368}
   - {fileID: 16600479}
+  - {fileID: 395624142}
   - {fileID: 1657062196}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Testings
   m_EditorClassIdentifier: Assembly-CSharp::MapData
   mapImage: {fileID: 0}
-  mapName: SC_Garden
+  mapName: Jardin
   mapDescription: "Le jardin de la maison ! L'endroit id\xE9al pour d\xE9buter ma
     collection."
   insectsAvailable:

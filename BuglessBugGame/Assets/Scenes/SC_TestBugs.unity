@@ -3205,6 +3205,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -0.0007324219
       objectReference: {fileID: 0}
+    - target: {fileID: 3011054945707162193, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: m_Name
+      value: PlayerSpawnTest1
+      objectReference: {fileID: 0}
     - target: {fileID: 3427955472491433001, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -3216,7 +3220,7 @@ PrefabInstance:
     - target: {fileID: 5039552167253802289, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: leftUI
       value: 
-      objectReference: {fileID: 755742069}
+      objectReference: {fileID: 0}
     - target: {fileID: 5039552167253802289, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: terrariumUI
       value: 
@@ -6829,11 +6833,6 @@ RectTransform:
   m_AnchoredPosition: {x: 18.490055, y: 2.8900394}
   m_SizeDelta: {x: 10.8014, y: 1.9718}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &755742069 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6103846211896040232, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
-  m_PrefabInstance: {fileID: 395624142}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &771928910 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1620162188458645773, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
