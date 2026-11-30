@@ -187,7 +187,16 @@ public class BlockInsectAI : InsectBase
         staminaProgress = 1f;
         caugth = true;
         yield return new WaitForSeconds(0.2f);
-        miniGameManager.OnMiniGameSuccess();
+        
+        var miniGameUI = miniGameManager.currentMiniGameUI;
+        if (miniGameUI != null)
+        {
+            StartCoroutine(miniGameUI.NetCatchCoroutine());
+        }
+        else
+        {
+            miniGameManager.OnMiniGameSuccess();
+        }
     }
 
     private bool CheckLineInFront(float stepLength)

@@ -384,7 +384,7 @@ public class MiniGameUI : MonoBehaviour
 
     #region FeedBack
 
-    private IEnumerator NetCatchCoroutine()
+    public IEnumerator NetCatchCoroutine()
     {
         isCatching = true;
         ResetDrawing();
