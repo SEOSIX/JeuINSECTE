@@ -13,9 +13,13 @@ MonoBehaviour:
   m_Name: AlphaTreeSpot
   m_EditorClassIdentifier: Assembly-CSharp::InsectSpot
   insectSpots:
-  - insectData: {fileID: 11400000, guid: 2a1334444768efb48899410935226a51, type: 2}
-    insectChanceSpawn: 0.3
+  - insectData: {fileID: 11400000, guid: 1e92b2e965359b94597e456ca37081b5, type: 2}
+    insectChanceSpawn: 0.1
   - insectData: {fileID: 11400000, guid: 0b7776b4a5eb03a48a30911955c25094, type: 2}
-    insectChanceSpawn: 0.35
+    insectChanceSpawn: 0.4
   - insectData: {fileID: 11400000, guid: 18ccfe6e45518f14aa3b4cf66be8ae45, type: 2}
     insectChanceSpawn: 0.35
+  - insectData: {fileID: 11400000, guid: 8471aa7b882e0f445af57a9fe93516d9, type: 2}
+    insectChanceSpawn: 0.1
+  - insectData: {fileID: 11400000, guid: 418c73fa9ca1eee459ceec390f35138f, type: 2}
+    insectChanceSpawn: 0.05
