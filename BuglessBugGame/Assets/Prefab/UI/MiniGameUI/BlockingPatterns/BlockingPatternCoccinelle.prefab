@@ -135,8 +135,39 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 6026120769206166874}
   swipeHitRadius: 40
+  flipDeadZone: 10
+  swipeSprite: {fileID: 0}
+  swipeTargetSprite: {fileID: 0}
+  netImage: {fileID: 0}
+  netDuration: 0.6
+  netWaitAfterAnim: 0.5
+  netCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   circleClosureThreshold: 200
   minCirclePoints: 10
 --- !u!222 &343543356304754656
@@ -161,6 +192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockInsectAI
   insectTransform: {fileID: 7331000014497779288}
   coefFuite: 2
+  spawnRandomZone: {fileID: 0}
 --- !u!1 &1928705202231719902
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,7 +607,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: abeda469f0f604d4fb48cfbfbfe441f6, type: 3}
+  m_Sprite: {fileID: -944380697, guid: 20662f93b67befa40ac095d3dcdc517a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
