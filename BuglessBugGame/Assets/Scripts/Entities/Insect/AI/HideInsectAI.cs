@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GamePlayCore;
 using UnityEngine;
 
@@ -13,16 +14,18 @@ public class HideInsectAI : InsectBase
 
     [Header("Cachette")]
     [SerializeField] private float arriveDistance = 5f;
+    [SerializeField] private bool debugLogs = false;
 
     private const float IntervalPickChance = 1.5f;
 
     private AiState aiState;
     private RectTransform targetSpot;
+    private RectTransform lastSpot;
+    private RectTransform parentRect;
     private bool arrivedAtSpot;
     private float hideTimer;
     private float directionChangeTimer;
     private float currentVelocity;
-    private Vector2 lastHideSpot;
     private Vector3 lastPosition;
 
     public AiState State => aiState;
@@ -31,6 +34,7 @@ public class HideInsectAI : InsectBase
     {
         base.Init();
 
+        parentRect = insectTransform.parent as RectTransform;
         directionChangeTimer = IntervalPickChance;
         lastPosition = insectTransform.position;
         aiState = AiState.InMovements;
@@ -38,8 +42,17 @@ public class HideInsectAI : InsectBase
 
     private void FixedUpdate()
     {
-        if (!isFleeing)
+        if (aiState == AiState.Catched || aiState == AiState.Idle)
+            return;
+        if (isFleeing)
+        {
+            if (aiState == AiState.Hide)
+                StopHiding();
+        }
+        else
+        {
             InsectMovements();
+        }
 
         CheckPosition();
     }
@@ -57,69 +70,126 @@ public class HideInsectAI : InsectBase
         {
             directionChangeTimer = IntervalPickChance;
 
-            if (Random.value < data.insectHideData.hideChance && TryGetNearestSpot(out targetSpot) && lastHideSpot != targetSpot.anchoredPosition)
-            {
-                lastHideSpot = targetSpot.anchoredPosition;
+            float roll = Random.value;
+            bool wantsToHide = roll < data.insectHideData.hideChance;
 
-                aiState = AiState.Hide;
-                arrivedAtSpot = false;
+            if (wantsToHide && TryGetNearestSpot(out RectTransform spot))
+            {
+                StartHiding(spot);
                 return;
             }
+
+            if (debugLogs)
+                Debug.Log($"[{name}] pas de cachette. roll={roll:F2} hideChance={data.insectHideData.hideChance}", this);
+
             if (Random.value < data.insectHideData.changeDirectionPercentage)
                 direction = GetRandomDirection();
         }
-        insectTransform.anchoredPosition += direction * data.bugSpeed * Time.fixedDeltaTime;
 
+        Move(direction * data.bugSpeed * Time.fixedDeltaTime);
         LimitToScreen();
-
-        currentVelocity = (insectTransform.position - lastPosition).magnitude / Time.fixedDeltaTime;
-        lastPosition = insectTransform.position;
+        UpdateVelocity();
     }
 
-    private bool TryGetNearestSpot(out RectTransform nearest)
+    private void StartHiding(RectTransform spot)
     {
-        nearest = null;
-        float best = float.MaxValue;
-        foreach (RectTransform spot in miniGameManager.currentMiniGameUI.hideSpot)
-        {
-            float d = (GetSpotPos(spot) - insectTransform.anchoredPosition).sqrMagnitude;
-            if (d < best) { best = d; nearest = spot; }
-        }
-        return nearest != null;
+        targetSpot = spot;
+        lastSpot = spot;
+        arrivedAtSpot = false;
+        aiState = AiState.Hide;
+
+        if (debugLogs)
+            Debug.Log($"[{name}] va se cacher dans {spot.name}", this);
     }
 
-    private Vector2 GetSpotPos(RectTransform spot)
+    private void StopHiding()
     {
-        return canvasRectTransform.InverseTransformPoint(spot.position);
+        aiState = AiState.InMovements;
+        targetSpot = null;
+        arrivedAtSpot = false;
+        direction = GetRandomDirection();
+        directionChangeTimer = IntervalPickChance;
     }
 
     private void HideBehaviour()
     {
-        currentVelocity = 0f;
+        if (targetSpot == null)
+        {
+            StopHiding();
+            return;
+        }
 
         if (!arrivedAtSpot)
         {
-            Vector2 toTarget = GetSpotPos(targetSpot) - insectTransform.anchoredPosition;
+            Vector2 toTarget = GetVectorToSpot(targetSpot);
+
             if (toTarget.magnitude <= arriveDistance)
             {
                 arrivedAtSpot = true;
                 hideTimer = data.insectHideData.hideTime;
+                currentVelocity = 0f;
+
+                if (debugLogs)
+                    Debug.Log($"[{name}] arrivé, caché pendant {hideTimer}s", this);
             }
             else
             {
-                insectTransform.anchoredPosition +=
-                    toTarget.normalized * data.bugSpeed * Time.fixedDeltaTime;
+                Move(Vector2.ClampMagnitude(toTarget, data.bugSpeed * Time.fixedDeltaTime));
+                UpdateVelocity();
             }
         }
         else
         {
+            currentVelocity = 0f;
             hideTimer -= Time.fixedDeltaTime;
+
             if (hideTimer <= 0f)
+                StopHiding();
+        }
+    }
+    private bool TryGetNearestSpot(out RectTransform nearest)
+    {
+        nearest = null;
+
+        RectTransform[] spots = miniGameManager?.currentMiniGameUI?.hideSpot;
+        if (spots == null || spots.Length == 0)
+            return false;
+
+        bool canExcludeLast = spots.Length > 1;
+        float best = float.MaxValue;
+
+        foreach (RectTransform spot in spots)
+        {
+            if (spot == null) continue;
+            if (canExcludeLast && spot == lastSpot) continue;
+
+            float d = GetVectorToSpot(spot).sqrMagnitude;
+            if (d < best)
             {
-                aiState = AiState.InMovements;
-                direction = GetRandomDirection();
-                directionChangeTimer = IntervalPickChance;
+                best = d;
+                nearest = spot;
             }
         }
+
+        return nearest != null;
+    }
+    private Vector2 GetVectorToSpot(RectTransform spot)
+    {
+        if (parentRect == null)
+            return spot.position - insectTransform.position;
+
+        Vector3 spotLocal = parentRect.InverseTransformPoint(spot.position);
+        Vector3 insectLocal = parentRect.InverseTransformPoint(insectTransform.position);
+        return spotLocal - insectLocal;
+    }
+    private void Move(Vector2 delta)
+    {
+        insectTransform.anchoredPosition += delta;
+    }
+
+    private void UpdateVelocity()
+    {
+        currentVelocity = (insectTransform.position - lastPosition).magnitude / Time.fixedDeltaTime;
+        lastPosition = insectTransform.position;
     }
 }

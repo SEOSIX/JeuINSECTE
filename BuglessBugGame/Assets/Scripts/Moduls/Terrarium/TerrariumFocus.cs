@@ -8,6 +8,7 @@ public class TerrariumFocus : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform terrariumsContainer;
     [SerializeField] private Camera cam;
+    [SerializeField] private GameObject containers;
 
     [Header("Focus")]
     [SerializeField] private float focusDuration = 0.4f;
@@ -21,7 +22,7 @@ public class TerrariumFocus : MonoBehaviour
     [SerializeField] private float orbitSmoothing = 12f;
     [SerializeField] private bool returnOnRelease = true;
 
-    [Header("Gyroscope")] 
+    [Header("Gyroscope")]
     [SerializeField] private bool useGyro = true;
     [SerializeField] private float gyroSensitivity = 1f;
     private bool isgyroActive;
@@ -31,19 +32,22 @@ public class TerrariumFocus : MonoBehaviour
     public event Action exited;
 
     private float baseOrthoSize;
-    private Vector3 restLocalPos;
     private readonly Dictionary<Transform, Vector3> itemsHomePos = new();
 
     private bool orbitActive;
     private float orbitYaw, orbitTargetYaw;
     private float orbitPitch, orbitTargetPitch;
-    private Vector3 orbitPivot, baseCamPos;
+    private Vector3 orbitPivot;
+    private Vector3 baseCamPos;
+    private Vector3 homeCamPos;
     private Quaternion baseCamRot;
+    private Tween camMoveTween;
 
     private void OnDestroy()
     {
         if (terrariumsContainer != null) terrariumsContainer.DOKill();
         if (cam != null) cam.DOKill();
+        camMoveTween?.Kill();
     }
 
     private void Update()
@@ -52,49 +56,48 @@ public class TerrariumFocus : MonoBehaviour
         {
             float rate = Input.gyro.rotationRateUnbiased.y * Mathf.Rad2Deg;
             orbitTargetYaw = Mathf.Clamp(orbitTargetYaw + rate * gyroSensitivity * Time.unscaledDeltaTime,
-                                         - maxOrbitAngle, maxOrbitAngle);
+                                         -maxOrbitAngle, maxOrbitAngle);
             orbitTargetPitch = Mathf.Clamp(orbitTargetPitch + rate * gyroSensitivity * Time.unscaledDeltaTime,
                 -maxOrbitAngle, maxOrbitAngle);
         }
         UpdateOrbit();
     }
-    
     public void Enter(Transform item, Vector3 restLocalPos)
     {
         if (orbitActive) cam.transform.SetPositionAndRotation(baseCamPos, baseCamRot);
+        else homeCamPos = cam.transform.position;
 
         baseCamPos = cam.transform.position;
         baseCamRot = cam.transform.rotation;
         orbitYaw = orbitTargetYaw = 0f;
         orbitPitch = orbitTargetPitch = 0f;
-        
+        containers.gameObject.SetActive(false);
+
         orbitActive = true;
 
         IsFocused = true;
         FocusedItem = item;
-        this.restLocalPos = restLocalPos;
 
-        terrariumsContainer.DOKill();
         cam.DOKill();
+        camMoveTween?.Kill();
         itemsHomePos.Clear();
 
         baseOrthoSize = cam.orthographicSize;
         float halfWidth = baseOrthoSize * cam.aspect;
-        
+
         Vector3 center = GetBounds(item).center;
         Vector3 toCenter = center - cam.transform.position;
         float dx = Vector3.Dot(toCenter, cam.transform.right);
         float dy = Vector3.Dot(toCenter, cam.transform.up);
 
-        orbitPivot = center - cam.transform.right * dx - cam.transform.up * dy;
+        orbitPivot = center;
+        Vector3 targetCamPos = cam.transform.position
+                               + cam.transform.right * dx
+                               + cam.transform.up * dy;
 
-        Vector3 targetPos = terrariumsContainer.position
-                            - cam.transform.right * dx
-                            - cam.transform.up * dy;
+        camMoveTween = DOTween.To(() => baseCamPos, v => baseCamPos = v, targetCamPos, focusDuration)
+            .SetEase(focusEase).SetUpdate(true).SetTarget(cam);
 
-        terrariumsContainer.DOMove(targetPos, focusDuration)
-            .SetEase(focusEase).SetUpdate(true);
-        
         foreach (Transform other in terrariumsContainer)
         {
             if (other == item || !other.gameObject.activeSelf) continue;
@@ -113,7 +116,7 @@ public class TerrariumFocus : MonoBehaviour
         }
         cam.DOOrthoSize(baseOrthoSize * focusZoomFactor, focusDuration)
             .SetEase(focusEase).SetUpdate(true);
-        
+
         isgyroActive = useGyro && SystemInfo.supportsGyroscope;
         if (isgyroActive) Input.gyro.enabled = true;
     }
@@ -127,6 +130,7 @@ public class TerrariumFocus : MonoBehaviour
         orbitTargetPitch = 0f;
 
         cam.DOKill();
+        camMoveTween?.Kill();
         cam.DOOrthoSize(baseOrthoSize, focusDuration).SetEase(focusEase).SetUpdate(true);
 
         foreach (var kv in itemsHomePos)
@@ -137,18 +141,17 @@ public class TerrariumFocus : MonoBehaviour
         }
         itemsHomePos.Clear();
 
-        terrariumsContainer.DOKill();
-        terrariumsContainer.DOLocalMove(restLocalPos, focusDuration)
-            .SetEase(focusEase).SetUpdate(true)
+        camMoveTween = DOTween.To(() => baseCamPos, v => baseCamPos = v, homeCamPos, focusDuration)
+            .SetEase(focusEase).SetUpdate(true).SetTarget(cam)
             .OnComplete(() => exited?.Invoke());
         
-        if (isgyroActive) {Input.gyro.enabled = true; isgyroActive = false; }
+        containers.gameObject.SetActive(true);
+
+        if (isgyroActive) { Input.gyro.enabled = false; isgyroActive = false; }
     }
-    
-    
+
     public void Drag(Vector2 deltaXPixels)
     {
-        Vector3 rate = Input.gyro.rotationRateUnbiased * Mathf.Rad2Deg;
         float dt = Time.unscaledDeltaTime;
 
         orbitTargetYaw = Mathf.Clamp(orbitTargetYaw + deltaXPixels.x * gyroSensitivity * dt,
@@ -156,6 +159,7 @@ public class TerrariumFocus : MonoBehaviour
         orbitTargetPitch = Mathf.Clamp(orbitTargetPitch + -deltaXPixels.y * gyroSensitivity * dt,
             -maxOrbitAngle, maxOrbitAngle);
     }
+
     public void ReleaseDrag()
     {
         if (IsFocused && returnOnRelease)
@@ -172,16 +176,17 @@ public class TerrariumFocus : MonoBehaviour
         float k = 1f - Mathf.Exp(-orbitSmoothing * Time.unscaledDeltaTime);
         orbitYaw = Mathf.Lerp(orbitYaw, orbitTargetYaw, k);
         orbitPitch = Mathf.Lerp(orbitPitch, orbitTargetPitch, k);
-        
-        if (!IsFocused && Mathf.Abs(orbitYaw) < 0.01f && Mathf.Abs(orbitPitch) < 0.01f)
+
+        bool camTweenRunning = camMoveTween != null && camMoveTween.IsActive();
+        if (!IsFocused && !camTweenRunning && Mathf.Abs(orbitYaw) < 0.01f && Mathf.Abs(orbitPitch) < 0.01f)
         {
             orbitYaw = orbitTargetYaw = 0f;
             orbitPitch = orbitTargetPitch = 0f;
             orbitActive = false;
         }
 
-        Quaternion yawRot   = Quaternion.AngleAxis(orbitYaw, Vector3.up);
-        Vector3 camRight    = baseCamRot * Vector3.right;
+        Quaternion yawRot = Quaternion.AngleAxis(orbitYaw, Vector3.up);
+        Vector3 camRight = baseCamRot * Vector3.right;
         Quaternion pitchRot = Quaternion.AngleAxis(orbitPitch, camRight);
 
         Quaternion rot = yawRot * pitchRot;
