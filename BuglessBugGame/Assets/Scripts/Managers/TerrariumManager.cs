@@ -3,6 +3,8 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using UnityEngine.EventSystems;
 
 public class TerrariumManager : MonoBehaviour
 {
@@ -10,6 +12,7 @@ public class TerrariumManager : MonoBehaviour
     
     [Header("UI")]
     [SerializeField] private GameObject leftUI;
+    [SerializeField] private GameObject slotsContainer;
 
     [Header("Animation")]
     [SerializeField] private float slideDuration = 0.3f;
@@ -36,6 +39,7 @@ public class TerrariumManager : MonoBehaviour
     public Action<Transform> terrariumSelected;
 
     public delegate void OnSwipe(Vector2 direction);
+    
     public event OnSwipe swipePerformed;
     [SerializeField] private InputAction position, press;
     [SerializeField] private float swipeResistance = 100;
@@ -47,6 +51,10 @@ public class TerrariumManager : MonoBehaviour
     private RectTransform leftUIRect;
     private float leftShownX, leftHiddenX;
     private Vector3 terrariumsShownPos, terrariumsHiddenPos;
+    
+    private bool pressBlocked;
+    private PointerEventData pointerData;
+    private readonly List<RaycastResult> uiHits = new();
 
     private bool isLeftUIOpen = true;
     private bool wasAtMaxOnPress;
@@ -118,6 +126,7 @@ public class TerrariumManager : MonoBehaviour
         {
             leftUI.SetActive(false);
             terrariumsContainer.gameObject.SetActive(false);
+            cam.gameObject.SetActive(false);
             canScroll = false;
             isDragging = false;
         }
@@ -127,7 +136,10 @@ public class TerrariumManager : MonoBehaviour
         leftUIRect.DOKill();
         terrariumsContainer.DOKill();
 
+        
+        slotsContainer.gameObject.SetActive(false);
         leftUI.SetActive(true);
+        cam.gameObject.SetActive(true);
         leftUIRect.anchoredPosition = new Vector2(leftShownX, leftUIRect.anchoredPosition.y);
 
         scroll = targetScroll = Mathf.Clamp(0f, minScroll, maxScroll);
@@ -198,13 +210,22 @@ public class TerrariumManager : MonoBehaviour
     private void OnPressStarted(InputAction.CallbackContext ctx)
     {
         initialPos = lastPos = currentPos;
-        isDragging = true;
+
+        pressBlocked = IsPointerOverInsect(initialPos);
+        isDragging = !pressBlocked;
 
         wasAtMaxOnPress = canScroll && targetScroll >= maxScroll - 0.01f;
     }
 
     private void OnPressEnded(InputAction.CallbackContext ctx)
     {
+        if (pressBlocked)
+        {
+            pressBlocked = false;
+            isDragging = false;
+            return;
+        }
+
         isDragging = false;
 
         bool isTap = (lastPos - initialPos).magnitude < tapThreshold;
@@ -236,6 +257,24 @@ public class TerrariumManager : MonoBehaviour
         }
 
         DetectSwipe();
+    }
+    
+    private bool IsPointerOverInsect(Vector2 screenPos)
+    {
+        if (EventSystem.current == null) return false;
+
+        pointerData ??= new PointerEventData(EventSystem.current);
+        pointerData.position = screenPos;
+
+        uiHits.Clear();
+        EventSystem.current.RaycastAll(pointerData, uiHits);
+
+        foreach (RaycastResult hit in uiHits)
+        {
+            Container c = hit.gameObject.GetComponentInParent<Container>();
+            if (c != null && !c.IsInTerrarium) return true;
+        }
+        return false;
     }
 
     private void DetectSwipe()
@@ -279,6 +318,7 @@ public class TerrariumManager : MonoBehaviour
         isDragging = false;
 
         leftUI.SetActive(true);
+        slotsContainer.gameObject.SetActive(false);
         leftUIRect.DOKill();
         leftUIRect.anchoredPosition = new Vector2(leftHiddenX, leftUIRect.anchoredPosition.y);
         leftUIRect.DOAnchorPosX(leftShownX, slideDuration)
@@ -296,7 +336,8 @@ public class TerrariumManager : MonoBehaviour
             .SetEase(slideEase)
             .SetUpdate(true)
             .OnComplete(() => leftUI.SetActive(false));
-
+        
+        slotsContainer.gameObject.SetActive(true);
         terrariumsContainer.gameObject.SetActive(true);
         terrariumsContainer.DOKill();
         terrariumsContainer.DOLocalMove(terrariumsShownPos + Vector3.right * scroll, slideDuration)

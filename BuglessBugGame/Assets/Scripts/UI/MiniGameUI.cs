@@ -1,8 +1,11 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using GamePlayCore;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class MiniGameUI : MonoBehaviour
 {
@@ -12,15 +15,24 @@ public class MiniGameUI : MonoBehaviour
     
     [Header("References")]
     [SerializeField] private TextMeshProUGUI tryCountTxt;
-    [SerializeField] private RectTransform insectIconRect;
+    [SerializeField] public RectTransform insectIconRect;
     [SerializeField] private UILineDrawer lineDrawer;
     [SerializeField] private RectTransform drawingArea;
     [SerializeField] private Canvas canvas;
     [SerializeField] public RectTransform[] hideSpot;
+    [SerializeField] public Slider staminaPreview;
     [SerializeField] public GameObject loseInsectGo;
 
     [Header("Swipe Settings")]
     [SerializeField] private float swipeHitRadius = 40f;
+    
+    [Header("Net Animation")]
+    [SerializeField] private RectTransform netImage;
+    [SerializeField] private float netDuration = 0.6f;
+    [SerializeField] private float netWaitAfterAnim = 0.5f;
+    [SerializeField] private AnimationCurve netCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
+    
+    private RectTransform netStartPosition;
 
     [Header("Circle Settings")]
     [SerializeField] private float circleClosureThreshold = 50f;
@@ -33,6 +45,7 @@ public class MiniGameUI : MonoBehaviour
     private List<Vector2> currentPoints = new List<Vector2>();
     private List<Vector2> currentLocalPoints = new List<Vector2>();
     private bool isDrawing;
+    private bool isCatching;
     
     public UILineDrawer LineDrawer => lineDrawer;
     public RectTransform DrawingArea => drawingArea;
@@ -51,10 +64,15 @@ public class MiniGameUI : MonoBehaviour
         miniGameManager = manager;
         typeCatch = bug.typeCatch;
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
-
+        
         SetupMovements(bug.typeMiniGame);
 
         tryCountTxt.enabled = true;
+        if (staminaPreview != null)
+        {
+            staminaPreview.maxValue = bug.insectBlockingData.staminaInsect;
+            staminaPreview.value = staminaPreview.maxValue;
+        }
     }
     private void SetupMovements(InsectData.TypeMiniGame type)
     {
@@ -92,6 +110,7 @@ public class MiniGameUI : MonoBehaviour
 
     private void Update()
     {
+        if (isCatching) return;
         if (aiMovements != null && aiMovements.isHidden) return;
         HandleInput();
         tryCountTxt.text = $"essais restant : {currentTryCount}";
@@ -211,7 +230,7 @@ public class MiniGameUI : MonoBehaviour
         Vector2 insectScreenPos = insectIconRect.position;
 
         if (IsPointInsidePolygon(insectScreenPos, currentPoints))
-            Success();
+            StartCoroutine(NetCatchCoroutine());
         else
         {
             CheckFail();
@@ -274,6 +293,39 @@ public class MiniGameUI : MonoBehaviour
         float t = Mathf.Clamp01(Vector2.Dot(point - a, ab) / sqrLen);
         Vector2 projection = a + t * ab;
         return Vector2.Distance(point, projection);
+    }
+
+    #endregion
+
+    #region FeedBack
+
+    private IEnumerator NetCatchCoroutine()
+    {
+        isCatching = true;
+        ResetDrawing();
+
+        if (aiMovements != null) aiMovements.enabled = false;
+    
+        netImage.gameObject.SetActive(true);
+        Vector2 startPos = netImage.anchoredPosition;
+        Vector2 targetPos = insectIconRect.anchoredPosition;
+        
+        float startAlpha = 0.25f;
+        float targetAlpha = 1f;
+
+        float t = 0f;
+        while (t < netDuration)
+        {
+            t += Time.deltaTime;
+            float k = netCurve.Evaluate(Mathf.Clamp01(t / netDuration));
+            netImage.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
+
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(netWaitAfterAnim);
+        netImage.gameObject.SetActive(false);
+        Success();
     }
 
     #endregion

@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class BlockInsectAI : InsectBase
 {
+    [SerializeField] public RectTransform spawnRandomZone;
     private UILineDrawer lineDrawer;
     private float bounceCooldown;
     private float wavePhase;
@@ -11,7 +12,8 @@ public class BlockInsectAI : InsectBase
     private bool hasEscaped;
     private bool caugth;
     private float staminaProgress;
-
+    private float currentStamina;
+    
     protected override void Init()
     {
         base.Init();
@@ -22,6 +24,14 @@ public class BlockInsectAI : InsectBase
         staminaProgress = 0f;
         noiseSeed = Random.Range(0f, 100f);
         wavePhase = Random.Range(0f, Mathf.PI * 2f);
+        
+        Rect zone = spawnRandomZone.rect;
+
+        float randomX = Random.Range(zone.xMin, zone.xMax);
+        float randomY = Random.Range(zone.yMin, zone.yMax);
+
+        RectTransform insectRect = miniGameManager.currentMiniGameUI.insectIconRect;
+        insectRect.anchoredPosition = new Vector2(randomX, randomY);
 
         direction = GetExitDirection(preferClosestEdge: true);
         currentMoveDirection = direction;
@@ -51,6 +61,7 @@ public class BlockInsectAI : InsectBase
         if (!isFleeing)
         {
             InsectMovements();
+            miniGameManager.currentMiniGameUI.staminaPreview.value = currentStamina;
         }
         else
         {
@@ -83,7 +94,7 @@ public class BlockInsectAI : InsectBase
         if (blockingData.speedVariations != null && blockingData.speedVariations.length > 0)
             curveMultiplier = Mathf.Max(0f, blockingData.speedVariations.Evaluate(staminaProgress));
         
-        float stepDistance = data.bugSpeed * curveMultiplier *Time.fixedDeltaTime;
+        float stepDistance = data.bugSpeed * curveMultiplier * Time.fixedDeltaTime;
         if (bounceCooldown <= 0f && CheckLineInFront(stepDistance))
         {
             BounceOffLine();
@@ -161,11 +172,12 @@ public class BlockInsectAI : InsectBase
     private IEnumerator CheckForVictory()
     {
         float maxStamina = Mathf.Max(0.01f, data.insectBlockingData.staminaInsect);
-        float currentStamina = maxStamina;
+        currentStamina = maxStamina;
 
         while (currentStamina > 0)
         {
             currentStamina -= Time.deltaTime;
+            
             staminaProgress = 1f - Mathf.Clamp01(currentStamina / maxStamina);
             yield return null;
         }
