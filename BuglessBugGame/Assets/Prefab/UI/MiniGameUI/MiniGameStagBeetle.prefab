@@ -219,8 +219,6 @@ MonoBehaviour:
   netImage: {fileID: 8367009768045728502}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
-  netStartAngleX: 0.25
-  netStartScale: {x: 1.25, y: 1.25, z: 1.25}
   netCurve:
     serializedVersion: 2
     m_Curve:
@@ -743,7 +741,7 @@ RectTransform:
   m_GameObject: {fileID: 6049961913169971483}
   m_LocalRotation: {x: 0.03148933, y: -0.011315435, z: 0.33798173, w: 0.9405577}
   m_LocalPosition: {x: 0, y: 0, z: -0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.0796, y: 1.0796, z: 1.0796}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3386458121910408532}
