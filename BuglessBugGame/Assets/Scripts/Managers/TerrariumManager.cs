@@ -9,17 +9,13 @@ using UnityEngine.EventSystems;
 public class TerrariumManager : MonoBehaviour
 {
     public static TerrariumManager Instance { get; private set; }
-    
+
     [Header("UI")]
-    [SerializeField] private GameObject leftUI;
     [SerializeField] private GameObject slotsContainer;
 
     [Header("Animation")]
     [SerializeField] private float slideDuration = 0.3f;
     [SerializeField] private Ease slideEase = Ease.OutCubic;
-
-    [Header("Left UI (2D)")]
-    [SerializeField] private float leftUIHiddenOffset = 600f;
 
     [Header("Terrariums")]
     [SerializeField] private Transform terrariumsContainer;
@@ -36,34 +32,27 @@ public class TerrariumManager : MonoBehaviour
     [SerializeField] private float tapThreshold = 20f;
     [SerializeField] private LayerMask terrariumsLayerMask;
 
-    public Action<Transform> terrariumSelected;
-
-    public delegate void OnSwipe(Vector2 direction);
-    
-    public event OnSwipe swipePerformed;
+    [Header("Input")]
     [SerializeField] private InputAction position, press;
-    [SerializeField] private float swipeResistance = 100;
+
+    public Action<Transform> terrariumSelected;
 
     private Vector2 initialPos;
     private Vector2 lastPos;
     private Vector2 currentPos => position.ReadValue<Vector2>();
 
-    private RectTransform leftUIRect;
-    private float leftShownX, leftHiddenX;
     private Vector3 terrariumsShownPos, terrariumsHiddenPos;
-    
+
     private bool pressBlocked;
     private PointerEventData pointerData;
     private readonly List<RaycastResult> uiHits = new();
 
-    private bool isLeftUIOpen = true;
     private bool wasAtMaxOnPress;
     private bool isDragging;
     public bool inLobby;
     private bool canScroll;
     private float scroll, targetScroll;
 
-    public bool IsLeftUIOpen => isLeftUIOpen;
     public bool WasAtMaxOnPress => wasAtMaxOnPress;
 
     private void Awake()
@@ -76,19 +65,9 @@ public class TerrariumManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        leftUIRect = leftUI.GetComponent<RectTransform>();
-        leftShownX = leftUIRect.anchoredPosition.x;
-        leftHiddenX = leftShownX - leftUIHiddenOffset;
-
         terrariumsShownPos = terrariumsContainer.localPosition;
         terrariumsHiddenPos = terrariumsShownPos + Vector3.left * terrariumsHiddenOffset;
-        leftUI.SetActive(true);
-        leftUIRect.anchoredPosition = new Vector2(leftShownX, leftUIRect.anchoredPosition.y);
 
-        scroll = targetScroll = Mathf.Clamp(0f, minScroll, maxScroll);
-        terrariumsContainer.localPosition = terrariumsHiddenPos;
-        terrariumsContainer.gameObject.SetActive(false);
-        canScroll = false;
         ResetLobbyState();
         inLobby = SceneManager.GetActiveScene().name == "SC_Lobby";
     }
@@ -121,40 +100,35 @@ public class TerrariumManager : MonoBehaviour
         if (inLobby)
         {
             ResetLobbyState();
+            OpenTerrariums();
         }
         else
         {
-            leftUI.SetActive(false);
             terrariumsContainer.gameObject.SetActive(false);
             cam.gameObject.SetActive(false);
             canScroll = false;
             isDragging = false;
         }
     }
+
     private void ResetLobbyState()
     {
-        leftUIRect.DOKill();
         terrariumsContainer.DOKill();
 
-        
-        slotsContainer.gameObject.SetActive(false);
-        leftUI.SetActive(true);
+        slotsContainer.SetActive(false);
         cam.gameObject.SetActive(true);
-        leftUIRect.anchoredPosition = new Vector2(leftShownX, leftUIRect.anchoredPosition.y);
 
         scroll = targetScroll = Mathf.Clamp(0f, minScroll, maxScroll);
         terrariumsContainer.localPosition = terrariumsHiddenPos;
         terrariumsContainer.gameObject.SetActive(false);
 
-        isLeftUIOpen = true;
         canScroll = false;
         isDragging = false;
     }
 
     private void OnDestroy()
     {
-        leftUIRect.DOKill();
-        terrariumsContainer.DOKill();
+        if (terrariumsContainer != null) terrariumsContainer.DOKill();
     }
 
     private void OnValidate()
@@ -204,7 +178,6 @@ public class TerrariumManager : MonoBehaviour
         return 2f * dist * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad) / Screen.height;
     }
 
-
     #region Input
 
     private void OnPressStarted(InputAction.CallbackContext ctx)
@@ -253,12 +226,9 @@ public class TerrariumManager : MonoBehaviour
                 focus.Enter(item, terrariumsShownPos + Vector3.right * scroll);
                 terrariumSelected?.Invoke(item);
             }
-            return;
         }
-
-        DetectSwipe();
     }
-    
+
     private bool IsPointerOverInsect(Vector2 screenPos)
     {
         if (EventSystem.current == null) return false;
@@ -277,25 +247,6 @@ public class TerrariumManager : MonoBehaviour
         return false;
     }
 
-    private void DetectSwipe()
-    {
-        Vector2 delta = currentPos - initialPos;
-        Vector2 direction = Vector2.zero;
-
-        if (Mathf.Abs(delta.x) > swipeResistance)
-            direction.x = Mathf.Sign(delta.x);
-        if (Mathf.Abs(delta.y) > swipeResistance)
-            direction.y = Mathf.Sign(delta.y);
-
-        if (direction != Vector2.zero)
-            swipePerformed?.Invoke(direction);
-    }
-
-    public void Swipe(InputAction.CallbackContext context)
-    {
-        swipePerformed?.Invoke(context.ReadValue<Vector2>());
-    }
-
     private Transform RaycastItem(Vector2 screenPos)
     {
         Ray ray = cam.ScreenPointToRay(screenPos);
@@ -309,35 +260,11 @@ public class TerrariumManager : MonoBehaviour
         return item;
     }
 
-    public void OpenLeftUI()
-    {
-        if (focus != null) focus.Exit();
-
-        isLeftUIOpen = true;
-        canScroll = false;
-        isDragging = false;
-
-        leftUI.SetActive(true);
-        slotsContainer.gameObject.SetActive(false);
-        leftUIRect.DOKill();
-        leftUIRect.anchoredPosition = new Vector2(leftHiddenX, leftUIRect.anchoredPosition.y);
-        leftUIRect.DOAnchorPosX(leftShownX, slideDuration)
-            .SetEase(slideEase)
-            .SetUpdate(true);
-    }
-
-    public void CloseLeftUI()
+    public void OpenTerrariums()
     {
         if (focus != null && focus.IsFocused) return;
 
-        isLeftUIOpen = false;
-        leftUIRect.DOKill();
-        leftUIRect.DOAnchorPosX(leftHiddenX, slideDuration)
-            .SetEase(slideEase)
-            .SetUpdate(true)
-            .OnComplete(() => leftUI.SetActive(false));
-        
-        slotsContainer.gameObject.SetActive(true);
+        slotsContainer.SetActive(true);
         terrariumsContainer.gameObject.SetActive(true);
         terrariumsContainer.DOKill();
         terrariumsContainer.DOLocalMove(terrariumsShownPos + Vector3.right * scroll, slideDuration)
@@ -346,9 +273,23 @@ public class TerrariumManager : MonoBehaviour
             .OnComplete(() => canScroll = true);
     }
 
+    public void CloseTerrariums()
+    {
+        if (focus != null && focus.IsFocused) focus.Exit();
+
+        canScroll = false;
+        isDragging = false;
+        slotsContainer.SetActive(false);
+        terrariumsContainer.DOKill();
+        terrariumsContainer.DOLocalMove(terrariumsHiddenPos, slideDuration)
+            .SetEase(slideEase)
+            .SetUpdate(true)
+            .OnComplete(() => terrariumsContainer.gameObject.SetActive(false));
+    }
+
     private void OnFocusExited()
     {
-        canScroll = !isLeftUIOpen;
+        canScroll = terrariumsContainer.gameObject.activeSelf;
     }
 
     #endregion

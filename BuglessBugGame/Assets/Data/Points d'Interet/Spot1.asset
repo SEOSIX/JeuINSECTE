@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Spot1
   m_EditorClassIdentifier: Assembly-CSharp::InsectSpot
   insectSpots:
-  - insectData: {fileID: 11400000, guid: 018326507c387bd49b4ff09323ecdf8a, type: 2}
+  - insectData: {fileID: 11400000, guid: 18ccfe6e45518f14aa3b4cf66be8ae45, type: 2}
     insectChanceSpawn: 1

@@ -11,20 +11,11 @@ public class PlayerController : MonoBehaviour
     private float currentSpeed;
     private Vector2 _moveInput;
     private PlayerInput playerInput;
-    private void OnDestroy()
-    {
-        if (TerrariumManager.Instance != null)
-            TerrariumManager.Instance.swipePerformed -= OnSwipeDetected;
-    }
 
     private void Start()
     {
         _player = GameManager.instance.player;
         currentSpeed = _player.playerData.playerControllerData.walkSpeed;
-        if (TerrariumManager.Instance.inLobby)
-        {
-            TerrariumManager.Instance.swipePerformed += OnSwipeDetected;
-        }
     }
 
 
@@ -64,22 +55,6 @@ public class PlayerController : MonoBehaviour
         {
             GameManager.instance.player.isInteracted = false;
         }
-    }
-    private void OnSwipeDetected(Vector2 direction)
-    {
-        if (direction.x < 0)
-        {
-            if (TerrariumManager.Instance.IsLeftUIOpen)
-                TerrariumManager.Instance.CloseLeftUI();
-        }
-        else if (direction.x > 0)
-        {
-            if (!TerrariumManager.Instance.IsLeftUIOpen && TerrariumManager.Instance.WasAtMaxOnPress)
-                TerrariumManager.Instance.OpenLeftUI();
-        }
-
-        // swipe haut if (direction.y > 0) 
-        //swipe bas else if (direction.y < 0)
     }
     
 

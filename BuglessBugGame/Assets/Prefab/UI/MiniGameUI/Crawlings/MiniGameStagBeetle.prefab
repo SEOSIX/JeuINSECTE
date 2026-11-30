@@ -215,6 +215,9 @@ MonoBehaviour:
   staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 6026120769206166874}
   swipeHitRadius: 40
+  flipDeadZone: 10
+  swipeSprite: {fileID: 0}
+  swipeTargetSprite: {fileID: 0}
   netImage: {fileID: 8367009768045728502}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
