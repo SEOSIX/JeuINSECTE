@@ -25,6 +25,9 @@ public class MiniGameUI : MonoBehaviour
 
     [Header("Swipe Settings")]
     [SerializeField] private float swipeHitRadius = 40f;
+    [SerializeField] private float flipDeadZone = 10f;
+    [SerializeField] private RectTransform swipeSprite;
+    [SerializeField] private RectTransform swipeTargetSprite;
     
     [Header("Net Animation")]
     [SerializeField] private RectTransform netImage;
@@ -40,12 +43,15 @@ public class MiniGameUI : MonoBehaviour
 
     private MiniGameManager miniGameManager;
     private InsectData.TypeCatch typeCatch;
+    private InsectData.TypeMiniGame typeMiniGame;
 
     private Canvas rootCanvas;
     private List<Vector2> currentPoints = new List<Vector2>();
     private List<Vector2> currentLocalPoints = new List<Vector2>();
     private bool isDrawing;
     private bool isCatching;
+    private float lastLocalY;
+    private bool isInputLock;
     
     public UILineDrawer LineDrawer => lineDrawer;
     public RectTransform DrawingArea => drawingArea;
@@ -63,6 +69,8 @@ public class MiniGameUI : MonoBehaviour
     {
         miniGameManager = manager;
         typeCatch = bug.typeCatch;
+        miniGameType = bug.typeMiniGame;
+        isInputLock = false;
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
         
         SetupMovements(bug.typeMiniGame);
@@ -124,6 +132,12 @@ public class MiniGameUI : MonoBehaviour
         Vector2 screenPos = pointer.position.ReadValue();
         bool pressed = pointer.press.isPressed;
 
+        if (isInputLock)
+        {
+            if (!pressed) isInputLock = false;
+            return;
+        }
+
         if (pressed)
         {
             if (!isDrawing) StartInput(screenPos);
@@ -144,7 +158,14 @@ public class MiniGameUI : MonoBehaviour
         currentPoints.Add(startScreenPos);
         AppendLocalPoint(startScreenPos);
 
-        lineDrawer.BeginLine(currentLocalPoints[0]);
+        if (UseNetSprite())
+        {
+            ShowSwipeSprite(currentLocalPoints[0]);
+        }
+        else
+        {
+            LineDrawer.BeginLine(currentLocalPoints[0]);
+        }
     }
 
     private void EndInput()
@@ -171,7 +192,16 @@ public class MiniGameUI : MonoBehaviour
         currentPoints.Add(screenPos);
         AppendLocalPoint(screenPos);
 
-        lineDrawer.SetPoints(currentLocalPoints);
+        if (UseNetSprite())
+        {
+            UpdateSwipeSprite(currentLocalPoints[^1]);
+        }
+        else
+        {
+            LineDrawer.SetPoints(currentLocalPoints);
+        }
+        if(typeCatch == InsectData.TypeCatch.Swipe)
+            CheckSwipeLive();
     }
 
     private void AppendLocalPoint(Vector2 screenPos)
@@ -191,6 +221,7 @@ public class MiniGameUI : MonoBehaviour
         currentPoints.Clear();
         currentLocalPoints.Clear();
         lineDrawer.ClearPoints();
+        if(swipeSprite != null) swipeSprite.gameObject.SetActive(false);
     }
 
     private void CheckFail()
@@ -205,6 +236,44 @@ public class MiniGameUI : MonoBehaviour
             Fail();
         }
     }
+    
+    #region Swipe Sprite
+
+    private void ShowSwipeSprite(Vector2 localPos)
+    {
+        swipeSprite.gameObject.SetActive(true);
+        swipeSprite.localPosition = localPos;
+        lastLocalY = localPos.y;
+        SetSpriteFlip(1f);
+    }
+
+    private void UpdateSwipeSprite(Vector2 localPos)
+    {
+        swipeSprite.localPosition = localPos;
+
+        float dy = localPos.y - lastLocalY;
+        if (Mathf.Abs(dy) >= flipDeadZone)
+        {
+            SetSpriteFlip(dy > 0f ? 1f : -1f);
+            lastLocalY = localPos.y;
+        }
+    }
+
+    private void SetSpriteFlip(float signY)
+    {
+        RectTransform target = swipeTargetSprite != null ? swipeTargetSprite : swipeSprite;
+        Vector3 s = target.localScale;
+        s.x = Mathf.Abs(s.x) * signY;
+        target.localScale = s;
+    }
+
+    private bool UseNetSprite() =>
+        swipeSprite != null
+        && lineDrawer.CurrentDrawMode != UILineDrawer.DrawMode.StraightLine
+        && (typeCatch == InsectData.TypeCatch.Swipe
+            || miniGameType == InsectData.TypeMiniGame.Line);
+
+    #endregion
 
     #region DrawCircle
 
@@ -282,6 +351,22 @@ public class MiniGameUI : MonoBehaviour
             }
         }
         CheckFail();
+    }
+
+    private void CheckSwipeLive()
+    {
+        if (currentLocalPoints.Count < 2 || insectIconRect == null) return;
+            
+        Vector2 insectScreenPos = insectIconRect.position;
+        Vector2 a = currentLocalPoints[^2];
+        Vector2 b = currentLocalPoints[^1];
+
+        if (DistancePointToSegment(insectScreenPos, a, b) <= swipeHitRadius)
+        {
+            isInputLock = true;
+            ResetDrawing();
+            Success();
+        }
     }
 
     private float DistancePointToSegment(Vector2 point, Vector2 a, Vector2 b)
