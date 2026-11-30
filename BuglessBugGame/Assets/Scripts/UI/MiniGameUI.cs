@@ -13,7 +13,7 @@ public class MiniGameUI : MonoBehaviour
     
     [Header("References")]
     [SerializeField] private TextMeshProUGUI tryCountTxt;
-    [SerializeField] private RectTransform insectIconRect;
+    [SerializeField] public RectTransform insectIconRect;
     [SerializeField] private UILineDrawer lineDrawer;
     [SerializeField] private RectTransform drawingArea;
     [SerializeField] private Canvas canvas;

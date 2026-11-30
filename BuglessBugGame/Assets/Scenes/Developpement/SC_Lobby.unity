@@ -596,6 +596,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 993813321}
+    - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
       propertyPath: insectSize.x
       value: 0.5
       objectReference: {fileID: 0}
@@ -887,6 +891,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3670173032405737654, guid: d07f765c8e7d53a4a887be016caca6a7, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 993813321}
     - target: {fileID: 3690929875630084905, guid: d07f765c8e7d53a4a887be016caca6a7, type: 3}
       propertyPath: m_Layer
       value: 3
@@ -974,6 +982,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 993813321}
     - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
       propertyPath: insectSize.x
       value: 0.5
@@ -1112,6 +1124,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 993813321}
     - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
       propertyPath: insectSize.x
       value: 0.5
