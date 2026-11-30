@@ -512,7 +512,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -3437,7 +3437,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -3579,7 +3579,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -3721,7 +3721,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -4289,7 +4289,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -5181,7 +5181,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -5323,7 +5323,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -5749,7 +5749,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -5891,7 +5891,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -6033,7 +6033,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -7254,7 +7254,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -7538,7 +7538,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -7817,7 +7817,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -8120,7 +8120,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Sauterelle
+  m_text: Bombyx
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8572,7 +8572,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -8856,7 +8856,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -9140,7 +9140,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -10864,7 +10864,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -11006,7 +11006,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -11437,7 +11437,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -11721,7 +11721,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -12005,7 +12005,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -12573,7 +12573,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -14032,7 +14032,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -14550,7 +14550,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -14829,7 +14829,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -14971,7 +14971,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 507cde0c6512e044fb58a16254695175, type: 2}
+      objectReference: {fileID: 11400000, guid: c6ac8749da579224ba2d603940fd240d, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -15255,7 +15255,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -15818,7 +15818,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -15960,7 +15960,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -16294,7 +16294,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -16578,7 +16578,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -16857,7 +16857,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: f1d9dbf89ac9c5b4ebb10be9334a3b26, type: 2}
+      objectReference: {fileID: 11400000, guid: 3b72c14cb576dc547b912470a623f3f1, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -17562,7 +17562,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: b640aacd2f9c60548bf1fe7e34b6f4d0, type: 2}
+      objectReference: {fileID: 11400000, guid: 24d4feb45b4df03418e0d006fe4fc91f, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
