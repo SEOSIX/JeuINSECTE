@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using GamePlayCore;
 using TMPro;
@@ -23,6 +25,14 @@ public class MiniGameUI : MonoBehaviour
 
     [Header("Swipe Settings")]
     [SerializeField] private float swipeHitRadius = 40f;
+    
+    [Header("Net Animation")]
+    [SerializeField] private RectTransform netImage;
+    [SerializeField] private float netDuration = 0.6f;
+    [SerializeField] private float netWaitAfterAnim = 0.5f;
+    [SerializeField] private float netStartAngleX = 90f;
+    [SerializeField] private Vector3 netStartScale;
+    [SerializeField] private AnimationCurve netCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     [Header("Circle Settings")]
     [SerializeField] private float circleClosureThreshold = 50f;
@@ -35,6 +45,7 @@ public class MiniGameUI : MonoBehaviour
     private List<Vector2> currentPoints = new List<Vector2>();
     private List<Vector2> currentLocalPoints = new List<Vector2>();
     private bool isDrawing;
+    private bool isCatching;
     
     public UILineDrawer LineDrawer => lineDrawer;
     public RectTransform DrawingArea => drawingArea;
@@ -99,6 +110,7 @@ public class MiniGameUI : MonoBehaviour
 
     private void Update()
     {
+        if (isCatching) return;
         if (aiMovements != null && aiMovements.isHidden) return;
         HandleInput();
         tryCountTxt.text = $"essais restant : {currentTryCount}";
@@ -218,7 +230,7 @@ public class MiniGameUI : MonoBehaviour
         Vector2 insectScreenPos = insectIconRect.position;
 
         if (IsPointInsidePolygon(insectScreenPos, currentPoints))
-            Success();
+            StartCoroutine(NetCatchCoroutne());
         else
         {
             CheckFail();
@@ -283,6 +295,44 @@ public class MiniGameUI : MonoBehaviour
         return Vector2.Distance(point, projection);
     }
 
+    #endregion
+
+    #region FeedBack
+
+    private IEnumerator NetCatchCoroutne()
+    {
+        isCatching = true;
+        ResetDrawing();
+
+        if (aiMovements != null) aiMovements.enabled = false;
+        
+        netImage.gameObject.SetActive(true);
+        netImage.position = insectIconRect.position;
+
+        float t = 0f;
+        while (t < netDuration)
+        {
+            t +=  Time.deltaTime;
+            float k = netCurve.Evaluate(Mathf.Clamp01(t / netDuration));
+            float targetAlpha = 1f;
+
+            netImage.localRotation = Quaternion.Euler(Mathf.Lerp(netStartAngleX, 0f, k), 0f, 45f);
+            netImage.localScale = Vector3.Lerp(netStartScale, new Vector3(0.65f, 0.65f, 0.65f), k);
+
+            Image alphaNet = netImage.GetComponent<Image>();
+            float startAlpha = 0.25f;
+            float newAlpha = Mathf.Lerp(startAlpha, targetAlpha, k);
+            
+            Color newColor = alphaNet.color;
+            newColor.a = newAlpha;
+            alphaNet.color = newColor;
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(netWaitAfterAnim);
+        netImage.gameObject.SetActive(false);
+        Success();
+    }
     #endregion
 
     private void Success() => miniGameManager?.OnMiniGameSuccess();
