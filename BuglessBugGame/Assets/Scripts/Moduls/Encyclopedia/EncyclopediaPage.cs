@@ -12,6 +12,7 @@ public class EncyclopediaPage : MonoBehaviour
 
     [Header("Panneau détail")]
     [SerializeField] private GameObject detailPanel;
+    [SerializeField] private Image typeImage;
     [SerializeField] private TextMeshProUGUI detailName;
     [SerializeField] private TextMeshProUGUI detailDescription;
     [SerializeField] private Button closeButton;
@@ -30,6 +31,7 @@ public class EncyclopediaPage : MonoBehaviour
         
         if (cellsContainer != null) cellsContainer.SetActive(false);
         if (detailPanel != null) detailPanel.SetActive(true);
+        if (typeImage != null) typeImage.sprite = insect.insectTypeIcon;
 
         if (detailName != null) detailName.text = insect.insectName;
         if (detailDescription != null) detailDescription.text = insect.insectDescription[0];

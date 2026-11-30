@@ -126,12 +126,12 @@ TextureImporter:
       name: UI_Icons_0
       rect:
         serializedVersion: 2
-        x: 283
-        y: 323
-        width: 91
-        height: 110
+        x: 276
+        y: 320
+        width: 232
+        height: 185
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -145,81 +145,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: UI_Icons_1
-      rect:
-        serializedVersion: 2
-        x: 306
-        y: 425
-        width: 62
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cc6034aec3abe5b4e9203be577dd8601
-      internalID: -1469330415
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_Icons_2
-      rect:
-        serializedVersion: 2
-        x: 380
-        y: 427
-        width: 70
-        height: 71
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 411f1bcb875227b45bb73ba68c8534c4
-      internalID: -1926180627
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_Icons_3
-      rect:
-        serializedVersion: 2
-        x: 414
-        y: 387
-        width: 25
-        height: 43
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7b0ea5e5243415345b562d2f3c7eaf4c
-      internalID: -800442109
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: UI_Icons_4
       rect:
         serializedVersion: 2
         x: 0
-        y: 383
-        width: 249
-        height: 38
+        y: 316
+        width: 260
+        height: 105
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -233,123 +167,13 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: UI_Icons_5
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 351
-        width: 249
-        height: 38
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 66835047b9fcbae43817fc0ad5da8020
-      internalID: -294206249
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_Icons_6
-      rect:
-        serializedVersion: 2
-        x: 366
-        y: 320
-        width: 64
-        height: 90
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 83ccbe852a848ce4ca5b1c30c8276b10
-      internalID: -299666038
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_Icons_7
-      rect:
-        serializedVersion: 2
-        x: 448
-        y: 358
-        width: 54
-        height: 52
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0d8e7a53e66439e47a86cf4f2abf08fa
-      internalID: -1426426257
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_Icons_8
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 320
-        width: 249
-        height: 38
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f77ada8b68d2c9b4b889b44e696719cc
-      internalID: -63199196
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: UI_Icons_9
-      rect:
-        serializedVersion: 2
-        x: 443
-        y: 332
-        width: 34
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 04a9ed347da487242a0239fe3ef39a61
-      internalID: -385150314
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: UI_Icons_12
       rect:
         serializedVersion: 2
         x: 0
         y: 36
         width: 280
-        height: 127
+        height: 156
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
