@@ -39,13 +39,13 @@ RectTransform:
   - {fileID: 7331000014497779288}
   - {fileID: 4175102602657193360}
   - {fileID: 7768477527333847901}
-  - {fileID: 5902291111143324749}
-  - {fileID: 5136411249750803695}
   - {fileID: 5702822195840291454}
   - {fileID: 4685356742487756669}
   - {fileID: 1914082914886192230}
   - {fileID: 1767200910511758524}
   - {fileID: 6432535919285964829}
+  - {fileID: 5902291111143324749}
+  - {fileID: 5136411249750803695}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -129,7 +129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniGameUI
   miniGameType: 2
-  catchType: 0
+  catchType: 1
   tryCountTxt: {fileID: 739963945671090636}
   insectIconRect: {fileID: 7331000014497779288}
   lineDrawer: {fileID: 5026399632722544364}
@@ -148,7 +148,7 @@ MonoBehaviour:
   flipDeadZone: 10
   swipeSprite: {fileID: 0}
   swipeTargetSprite: {fileID: 0}
-  netImage: {fileID: 0}
+  netImage: {fileID: 5902291111143324749}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
   netCurve:

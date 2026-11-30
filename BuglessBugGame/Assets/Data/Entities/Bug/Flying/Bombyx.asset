@@ -20,7 +20,7 @@ MonoBehaviour:
   insectIcon: {fileID: 21300000, guid: 01043d18dc5f2bf4aaf2475938f84f08, type: 3}
   insectPrefab: {fileID: 0}
   catchCount: 0
-  isUnlocked: 1
+  isUnlocked: 0
   coinValueOnResell: 5
   catchMiniGamePrefabUI: {fileID: 1636272333314486021, guid: 385be0bd9c7e4384cb530955117f768e, type: 3}
   bugSpeed: 955.6

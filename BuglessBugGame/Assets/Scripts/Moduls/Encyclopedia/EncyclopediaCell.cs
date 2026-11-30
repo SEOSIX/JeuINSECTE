@@ -27,13 +27,13 @@ namespace Moduls
         {
             if (!currentInsect.isUnlocked)
             {
-                icon.material = new Material(icon.material);
-                icon.material.SetFloat("_GrayscaleAmount", 1);
+                Color lockColor = Color.black;
+                icon.color = lockColor;
             }
             else
             {
-                icon.material = new Material(icon.material);
-                icon.material.SetFloat("_GrayscaleAmount", 0);
+                Color lockColor = Color.white;
+                icon.color = lockColor;
             }
         }
         public void SetupInsectEncyclopedia(InsectData bug)

@@ -1562,7 +1562,8 @@ PrefabInstance:
       value: GrassSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -4248,7 +4249,8 @@ PrefabInstance:
       value: BushSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -5031,7 +5033,8 @@ PrefabInstance:
       value: GrassSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -11466,7 +11469,8 @@ PrefabInstance:
       value: TreeSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -27191,7 +27195,8 @@ PrefabInstance:
       value: BushSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -27295,7 +27300,8 @@ PrefabInstance:
       value: BushSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -29309,7 +29315,8 @@ PrefabInstance:
       value: BushSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -44287,7 +44294,8 @@ PrefabInstance:
       value: TreeSpot (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1
@@ -44960,7 +44968,8 @@ PrefabInstance:
       value: GrassSpot
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 8714744394937545717, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1640879685052210082, guid: bc129b1eee3bea94bb514ffb99e2546f, type: 3}
       insertIndex: -1

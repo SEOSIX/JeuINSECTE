@@ -61,7 +61,10 @@ public class BlockInsectAI : InsectBase
         if (!isFleeing)
         {
             InsectMovements();
-            miniGameManager.currentMiniGameUI.staminaPreview.value = currentStamina;
+            if (miniGameManager.currentMiniGameUI.staminaPreview != null)
+            {
+                miniGameManager.currentMiniGameUI.staminaPreview.value = currentStamina;
+            }
         }
         else
         {

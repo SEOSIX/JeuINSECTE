@@ -24,10 +24,26 @@ MonoBehaviour:
   coinValueOnResell: 5
   catchMiniGamePrefabUI: {fileID: 6155119589516047154, guid: acf8ca56f19c33b42bd5fc106531f4d4, type: 3}
   bugSpeed: 518.3
-  changeDirectionPercentage: 0.01
-  hideTime: 0.75
-  hideChance: 1.16
-  stopTime: 0
   tryCount: 4
   typeCatch: 0
   typeMiniGame: 1
+  insectHideData:
+    changeDirectionPercentage: 0
+    hideTime: 0
+    hideChance: 0
+    stopTime: 0
+  insectBlockingData:
+    rayDistance: 80
+    bounceConeAngle: 45
+    staminaInsect: 7
+    speedVariations:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    zigzagAmplitude: 22
+    zigzagFrequency: 3
+    organicVariation: 0.35
+    rotationOffset: -90
+    rotationSpeed: 12
