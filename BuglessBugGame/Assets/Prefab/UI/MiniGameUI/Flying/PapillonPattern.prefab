@@ -799,8 +799,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 42.31714, y: 54.811584}
-  m_SizeDelta: {x: 184.6343, y: 209.6232}
+  m_AnchoredPosition: {x: 142.02087, y: 135.59204}
+  m_SizeDelta: {x: 384.0418, y: 371.1842}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2880026831579941106
 CanvasRenderer:
@@ -1152,8 +1152,39 @@ MonoBehaviour:
   - {fileID: 448107767722188093}
   - {fileID: 448107767722188093}
   - {fileID: 4558635262205044063}
+  staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 3409572194180287857}
   swipeHitRadius: 40
+  flipDeadZone: 10
+  swipeSprite: {fileID: 0}
+  swipeTargetSprite: {fileID: 0}
+  netImage: {fileID: 0}
+  netDuration: 0.6
+  netWaitAfterAnim: 0.5
+  netCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   circleClosureThreshold: 50
   minCirclePoints: 10
 --- !u!1 &6421791487486717466
