@@ -54,6 +54,15 @@ public class JumpingInsect : InsectBase
 
     private void Update()
     {
+        if (data == null || canvasRectTransform == null || insectTransform == null)
+            return;
+
+        if (isFleeing)
+        {
+            RunAway();
+            return;
+        }
+
         InsectMovements();
     }
 
