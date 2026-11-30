@@ -15,8 +15,15 @@ public class MiniGameUiEditor : Editor
     private SerializedProperty loseInsectGo;
 
     private SerializedProperty hideSpot;
-
+    private SerializedProperty sliderStamina;
     private SerializedProperty swipeHitRadius;
+    
+    private SerializedProperty netImage;
+    private SerializedProperty netDuration;
+    private SerializedProperty netWaitAfterAnim;
+    private SerializedProperty netStartAngleX;
+    private SerializedProperty netStartScale;
+    private SerializedProperty netCurve;
 
     private SerializedProperty circleClosureThreshold;
     private SerializedProperty minCirclePoints;
@@ -32,8 +39,16 @@ public class MiniGameUiEditor : Editor
         drawingArea = serializedObject.FindProperty("drawingArea");
         canvas = serializedObject.FindProperty("canvas");
         loseInsectGo = serializedObject.FindProperty("loseInsectGo");
+        
+        netImage = serializedObject.FindProperty("netImage");
+        netDuration = serializedObject.FindProperty("netDuration");
+        netWaitAfterAnim = serializedObject.FindProperty("netWaitAfterAnim");
+        netStartAngleX = serializedObject.FindProperty("netStartAngleX");
+        netStartScale = serializedObject.FindProperty("netStartScale");
+        netCurve = serializedObject.FindProperty("netCurve");
 
         hideSpot = serializedObject.FindProperty("hideSpot");
+        sliderStamina = serializedObject.FindProperty("staminaPreview");
 
         swipeHitRadius = serializedObject.FindProperty("swipeHitRadius");
 
@@ -57,6 +72,7 @@ public class MiniGameUiEditor : Editor
         EditorGUILayout.PropertyField(drawingArea);
         EditorGUILayout.PropertyField(canvas);
         EditorGUILayout.PropertyField(loseInsectGo);
+        EditorGUILayout.PropertyField(sliderStamina);
 
         DrawMiniGameTypeFields();
         DrawCatchTypeFields();
@@ -111,6 +127,18 @@ public class MiniGameUiEditor : Editor
             EditorGUILayout.LabelField("Circle Settings", EditorStyles.boldLabel);
             EditorGUILayout.PropertyField(circleClosureThreshold);
             EditorGUILayout.PropertyField(minCirclePoints);
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Net Animation", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(netImage);
+            EditorGUILayout.PropertyField(netDuration);
+            EditorGUILayout.PropertyField(netWaitAfterAnim);
+            EditorGUILayout.PropertyField(netStartAngleX);
+            EditorGUILayout.PropertyField(netStartScale);
+            EditorGUILayout.PropertyField(netCurve);
+
+            if (netImage.objectReferenceValue == null)
+                EditorGUILayout.HelpBox("No net image assigned: the catch animation will throw an error.", MessageType.Warning);
         }
     }
 

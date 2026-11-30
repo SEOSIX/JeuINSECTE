@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8034740080034127362}
   - component: {fileID: 2353052688873501013}
   - component: {fileID: 343543356304754656}
-  - component: {fileID: 827007164711094668}
+  - component: {fileID: 7287258476434815572}
   m_Layer: 0
   m_Name: MiniGameMantis
   m_TagString: Untagged
@@ -138,8 +138,38 @@ MonoBehaviour:
   - {fileID: 2677509045254086779}
   - {fileID: 4045102696541022982}
   - {fileID: 519059198042156874}
+  staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 6026120769206166874}
   swipeHitRadius: 40
+  netImage: {fileID: 0}
+  netDuration: 0.6
+  netWaitAfterAnim: 0.5
+  netStartAngleX: 90
+  netStartScale: 1.5
+  netCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   circleClosureThreshold: 200
   minCirclePoints: 10
 --- !u!222 &343543356304754656
@@ -150,7 +180,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008587590516538932}
   m_CullTransparentMesh: 1
---- !u!114 &827007164711094668
+--- !u!114 &7287258476434815572
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -159,9 +189,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1008587590516538932}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5c9e0fbc1d39b384d89ad42ef983cdc4, type: 3}
+  m_Script: {fileID: 11500000, guid: c9b40baa0ee709b4394678f77fbf42a2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::IncectAI
+  m_EditorClassIdentifier: Assembly-CSharp::HideInsectAI
   insectTransform: {fileID: 7331000014497779288}
   coefFuite: 2
   arriveDistance: 5
