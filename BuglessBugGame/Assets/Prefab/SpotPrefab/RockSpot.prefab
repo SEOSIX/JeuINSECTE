@@ -105,7 +105,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GamePlayCore.Insect
   spotInsect: {fileID: 11400000, guid: ca865bdba11a7584298cb15a1cf44b72, type: 2}
-  pickupTitle: {fileID: 0}
+  vfx: {fileID: 8295681405945173624, guid: 0e928c70182e9544ca56cbf36b279c80, type: 3}
+  detectionRadius: 5
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 0
   _insectPicked: {fileID: 0}
 --- !u!65 &857618295834290977
 BoxCollider:

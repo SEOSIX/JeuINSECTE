@@ -21,8 +21,7 @@ public class MiniGameUiEditor : Editor
     private SerializedProperty netImage;
     private SerializedProperty netDuration;
     private SerializedProperty netWaitAfterAnim;
-    private SerializedProperty netStartAngleX;
-    private SerializedProperty netStartScale;
+
     private SerializedProperty netCurve;
 
     private SerializedProperty circleClosureThreshold;
@@ -43,8 +42,6 @@ public class MiniGameUiEditor : Editor
         netImage = serializedObject.FindProperty("netImage");
         netDuration = serializedObject.FindProperty("netDuration");
         netWaitAfterAnim = serializedObject.FindProperty("netWaitAfterAnim");
-        netStartAngleX = serializedObject.FindProperty("netStartAngleX");
-        netStartScale = serializedObject.FindProperty("netStartScale");
         netCurve = serializedObject.FindProperty("netCurve");
 
         hideSpot = serializedObject.FindProperty("hideSpot");
@@ -133,8 +130,6 @@ public class MiniGameUiEditor : Editor
             EditorGUILayout.PropertyField(netImage);
             EditorGUILayout.PropertyField(netDuration);
             EditorGUILayout.PropertyField(netWaitAfterAnim);
-            EditorGUILayout.PropertyField(netStartAngleX);
-            EditorGUILayout.PropertyField(netStartScale);
             EditorGUILayout.PropertyField(netCurve);
 
             if (netImage.objectReferenceValue == null)
