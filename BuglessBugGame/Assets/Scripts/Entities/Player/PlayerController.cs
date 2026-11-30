@@ -12,6 +12,10 @@ public class PlayerController : MonoBehaviour
     private PlayerInput playerInput;
     private TerrariumManager _terrarium;
     
+    [Header("SFX")]
+    public AudioSource PlayerAudio;
+    public AudioClip GrassWalk;
+    
     private void OnDestroy()
     {
         if (_terrarium != null)
@@ -46,6 +50,8 @@ public class PlayerController : MonoBehaviour
         if (context.performed)
         {
             _moveInput = context.ReadValue<Vector2>();
+            PlayerAudio.clip = GrassWalk;
+            PlayerAudio.Play();
         }
         else if (context.canceled)
         {
@@ -120,6 +126,7 @@ public class PlayerController : MonoBehaviour
         {
             GameManager.instance.player._rb.angularVelocity = Vector3.zero;
             _player.animationManager.SetIdle();
+            PlayerAudio.Pause();
         }
     }
 

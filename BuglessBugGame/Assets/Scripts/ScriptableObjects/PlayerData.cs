@@ -17,6 +17,8 @@ public class PlayerControllerData
     public float runSpeed = 10f;
     public float CrouchSpeed = 4.0f;
     public float rotationSpeed = 15f;
+    
+    
     [Header("Pickup")]
     public float pickupDistance = 2f;
 }
