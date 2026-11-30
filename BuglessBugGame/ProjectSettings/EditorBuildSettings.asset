@@ -9,8 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Developpement/SC_Lobby.unity
     guid: 1078cf5f2e153a242830f5dee7c2b11f
   - enabled: 1
-    path: Assets/Scenes/SC_Garden.unity
+    path: Assets/Scenes/Jardin.unity
     guid: 154ef543e8a39b9499d858eb339f882d
+  - enabled: 1
+    path: "Assets/Scenes/For\xEAt.unity"
+    guid: 0f3a51790f9357045b42b1268ed98303
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -1917,6 +1917,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1209745438032648635, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: m_Name
+      value: PlayerSpawnLobby
+      objectReference: {fileID: 0}
     - target: {fileID: 1264343619303152527, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

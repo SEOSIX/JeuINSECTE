@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Map2
   m_EditorClassIdentifier: Assembly-CSharp::MapData
   mapImage: {fileID: 0}
-  mapName: SC_Forest
+  mapName: "For\xEAt"
   mapDescription: "La for\xEAt \xE0 cot\xE9 de chez moi ! Je vais pouvoir attraper
     des insectes plus rare l\xE0-bas."
   insectsAvailable:

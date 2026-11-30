@@ -271,6 +271,8 @@ Transform:
   - {fileID: 6495192618389812493}
   - {fileID: 7310740238821390375}
   - {fileID: 7403156134698894683}
+  - {fileID: 6525902044075129297}
+  - {fileID: 7175819521858147588}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7399422332740811005
@@ -288,8 +290,14 @@ MonoBehaviour:
   player: {fileID: 7987066572975972804}
   cam: {fileID: 1626397393175048642}
   playerSpawn: {fileID: 7403156134698894683}
+  sceneSpawns:
+  - sceneName: Garden
+    spawnPoint: {fileID: 6525902044075129297}
+  - sceneName: SC_Lobby
+    spawnPoint: {fileID: 7403156134698894683}
+  - sceneName: Forest
+    spawnPoint: {fileID: 7175819521858147588}
   _lobbySceneName: SC_Lobby
-  _testScene: SC_Garden
 --- !u!114 &2198945338293788783
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -403,6 +411,68 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniGameManager
   instanceMinigameParent: {fileID: 4230113851778678918}
+--- !u!1 &8739957061931007248
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7175819521858147588}
+  m_Layer: 0
+  m_Name: PlayerSpawnForest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7175819521858147588
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8739957061931007248}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -9.77, y: 0.13, z: -0.42000008}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6788290739259890020}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &9172661364004777328
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6525902044075129297}
+  m_Layer: 0
+  m_Name: PlayerSpawnGarden
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6525902044075129297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9172661364004777328}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -9.77, y: 0.13, z: -0.42000008}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6788290739259890020}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &359846645752222900
 PrefabInstance:
   m_ObjectHideFlags: 0
