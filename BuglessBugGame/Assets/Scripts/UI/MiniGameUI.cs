@@ -30,9 +30,9 @@ public class MiniGameUI : MonoBehaviour
     [SerializeField] private RectTransform netImage;
     [SerializeField] private float netDuration = 0.6f;
     [SerializeField] private float netWaitAfterAnim = 0.5f;
-    [SerializeField] private float netStartAngleX = 90f;
-    [SerializeField] private Vector3 netStartScale;
     [SerializeField] private AnimationCurve netCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
+    
+    private RectTransform netStartPosition;
 
     [Header("Circle Settings")]
     [SerializeField] private float circleClosureThreshold = 50f;
@@ -64,7 +64,7 @@ public class MiniGameUI : MonoBehaviour
         miniGameManager = manager;
         typeCatch = bug.typeCatch;
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
-
+        
         SetupMovements(bug.typeMiniGame);
 
         tryCountTxt.enabled = true;
@@ -230,7 +230,7 @@ public class MiniGameUI : MonoBehaviour
         Vector2 insectScreenPos = insectIconRect.position;
 
         if (IsPointInsidePolygon(insectScreenPos, currentPoints))
-            StartCoroutine(NetCatchCoroutne());
+            StartCoroutine(NetCatchCoroutine());
         else
         {
             CheckFail();
@@ -299,33 +299,27 @@ public class MiniGameUI : MonoBehaviour
 
     #region FeedBack
 
-    private IEnumerator NetCatchCoroutne()
+    private IEnumerator NetCatchCoroutine()
     {
         isCatching = true;
         ResetDrawing();
 
         if (aiMovements != null) aiMovements.enabled = false;
-        
+    
         netImage.gameObject.SetActive(true);
-        netImage.position = insectIconRect.position;
+        Vector2 startPos = netImage.anchoredPosition;
+        Vector2 targetPos = insectIconRect.anchoredPosition;
+        
+        float startAlpha = 0.25f;
+        float targetAlpha = 1f;
 
         float t = 0f;
         while (t < netDuration)
         {
-            t +=  Time.deltaTime;
+            t += Time.deltaTime;
             float k = netCurve.Evaluate(Mathf.Clamp01(t / netDuration));
-            float targetAlpha = 1f;
+            netImage.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
 
-            netImage.localRotation = Quaternion.Euler(Mathf.Lerp(netStartAngleX, 0f, k), 0f, 45f);
-            netImage.localScale = Vector3.Lerp(netStartScale, new Vector3(0.65f, 0.65f, 0.65f), k);
-
-            Image alphaNet = netImage.GetComponent<Image>();
-            float startAlpha = 0.25f;
-            float newAlpha = Mathf.Lerp(startAlpha, targetAlpha, k);
-            
-            Color newColor = alphaNet.color;
-            newColor.a = newAlpha;
-            alphaNet.color = newColor;
             yield return null;
         }
 
@@ -333,6 +327,7 @@ public class MiniGameUI : MonoBehaviour
         netImage.gameObject.SetActive(false);
         Success();
     }
+
     #endregion
 
     private void Success() => miniGameManager?.OnMiniGameSuccess();

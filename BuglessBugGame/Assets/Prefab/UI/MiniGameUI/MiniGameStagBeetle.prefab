@@ -219,7 +219,7 @@ MonoBehaviour:
   netImage: {fileID: 8367009768045728502}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
-  netStartAngleX: 30
+  netStartAngleX: 0.25
   netStartScale: {x: 1.25, y: 1.25, z: 1.25}
   netCurve:
     serializedVersion: 2
@@ -234,13 +234,13 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.5210323
-      value: 0.44613412
-      inSlope: 1.495427
-      outSlope: 1.495427
+      time: 0.46013317
+      value: 0.54060125
+      inSlope: 2.5569475
+      outSlope: 2.5569475
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0.08535788
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
@@ -741,17 +741,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6049961913169971483}
-  m_LocalRotation: {x: -0, y: -0, z: 0.39643592, w: 0.91806245}
-  m_LocalPosition: {x: 0, y: 0, z: -0.0011683119}
+  m_LocalRotation: {x: 0.03148933, y: -0.011315435, z: 0.33798173, w: 0.9405577}
+  m_LocalPosition: {x: 0, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3386458121910408532}
   m_Father: {fileID: 1383743099299724062}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 46.711}
+  m_LocalEulerAnglesHint: {x: 3.835, y: 0, z: 39.531}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1427.8152, y: -200.00397}
+  m_AnchoredPosition: {x: 1103, y: -447}
   m_SizeDelta: {x: 547.12, y: 527.7032}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4421625619339077875
