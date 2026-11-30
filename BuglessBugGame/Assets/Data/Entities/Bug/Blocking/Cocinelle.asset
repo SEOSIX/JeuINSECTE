@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f77218dc579aaa5439df1d39344dfb8d, type: 3}
+  m_Name: Cocinelle
+  m_EditorClassIdentifier: Assembly-CSharp::InsectData
+  insectName: Coccinelle
+  insectDescription:
+  - "Un petit col\xE9opt\xE8re tr\xE8s \xE9l\xE9gant \xE0 l'exosquelette tachet\xE9
+    que l'on peut apercevoir pr\xE8s des plantes. Il parait que les sp\xE9cimens
+    \xE0 7 points portent bonheur. "
+  insectIcon: {fileID: 21300000, guid: abeda469f0f604d4fb48cfbfbfe441f6, type: 3}
+  insectPrefab: {fileID: 0}
+  catchCount: 10
+  isUnlocked: 1
+  coinValueOnResell: 5
+  catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: 7f84467e9311cd340932b6b9a9c33b65, type: 3}
+  bugSpeed: 400
+  tryCount: 4
+  typeCatch: 0
+  typeMiniGame: 3
+  insectHideData:
+    changeDirectionPercentage: 0
+    hideTime: 0
+    hideChance: 0
+    stopTime: 0
+  insectBlockingData:
+    rayDistance: 80
+    bounceConeAngle: 45
+    staminaInsect: 15
+    speedVariations:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: -0.002247191
+        value: 0
+        inSlope: -5.022669
+        outSlope: -5.022669
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.14437175
+      - serializedVersion: 3
+        time: 0.18439308
+        value: 0.9932823
+        inSlope: -0.020268332
+        outSlope: -0.020268332
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 1
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.7867945
+        value: 0.9971065
+        inSlope: -0.067212895
+        outSlope: -0.067212895
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.16290604
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: -0.004173279
+        inSlope: -4.113232
+        outSlope: -4.113232
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.15678255
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    zigzagAmplitude: 98.7
+    zigzagFrequency: 1
+    organicVariation: 3.25
+    rotationOffset: -90
+    rotationSpeed: 12
