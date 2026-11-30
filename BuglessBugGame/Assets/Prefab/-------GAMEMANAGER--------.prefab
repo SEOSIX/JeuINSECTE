@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1209745438032648635}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.77, y: 0.13, z: 1.5799999}
+  m_LocalPosition: {x: -9.77, y: 0.13, z: -0.42000008}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -324,12 +324,12 @@ MonoBehaviour:
   sceneSpawns:
   - sceneName: Jardin
     spawnPoint: {fileID: 6525902044075129297}
-  - sceneName: SC_Lobby
-    spawnPoint: {fileID: 7403156134698894683}
   - sceneName: "For\xEAt"
     spawnPoint: {fileID: 7175819521858147588}
   - sceneName: SC_TestBugs
     spawnPoint: {fileID: 6402837013300793213}
+  - sceneName: SC_Lobby
+    spawnPoint: {fileID: 7403156134698894683}
   _lobbySceneName: SC_Lobby
 --- !u!114 &2198945338293788783
 MonoBehaviour:
@@ -540,7 +540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6835868143813943737, guid: 411ec6c0ce0725d44ae4ee696c896a25, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.03
+      value: -8.030001
       objectReference: {fileID: 0}
     - target: {fileID: 6835868143813943737, guid: 411ec6c0ce0725d44ae4ee696c896a25, type: 3}
       propertyPath: m_LocalPosition.y
@@ -548,7 +548,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6835868143813943737, guid: 411ec6c0ce0725d44ae4ee696c896a25, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.24
+      value: -3.76
       objectReference: {fileID: 0}
     - target: {fileID: 6835868143813943737, guid: 411ec6c0ce0725d44ae4ee696c896a25, type: 3}
       propertyPath: m_LocalRotation.w
