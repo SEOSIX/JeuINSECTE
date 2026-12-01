@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TerrariumFocus : MonoBehaviour
 {
@@ -54,14 +55,29 @@ public class TerrariumFocus : MonoBehaviour
     {
         if (IsFocused && isgyroActive)
         {
-            float rate = Input.gyro.rotationRateUnbiased.y * Mathf.Rad2Deg;
-            orbitTargetYaw = Mathf.Clamp(orbitTargetYaw + rate * gyroSensitivity * Time.unscaledDeltaTime,
+            Vector3 rotationRate = Vector3.zero;
+            
+            if (AttitudeSensor.current != null && AttitudeSensor.current.enabled)
+            {
+                // Quaternion attitude = AttitudeSensor.current.attitude.ReadValue();
+            }
+
+            if (UnityEngine.InputSystem.Gyroscope.current != null)
+            {
+                rotationRate = UnityEngine.InputSystem.Gyroscope.current.angularVelocity.ReadValue();
+            }
+
+            float rateY = rotationRate.y * Mathf.Rad2Deg;
+            float rateX = rotationRate.x * Mathf.Rad2Deg;
+
+            orbitTargetYaw = Mathf.Clamp(orbitTargetYaw + rateY * gyroSensitivity * Time.unscaledDeltaTime,
                                          -maxOrbitAngle, maxOrbitAngle);
-            orbitTargetPitch = Mathf.Clamp(orbitTargetPitch + rate * gyroSensitivity * Time.unscaledDeltaTime,
+            orbitTargetPitch = Mathf.Clamp(orbitTargetPitch + rateX * gyroSensitivity * Time.unscaledDeltaTime,
                 -maxOrbitAngle, maxOrbitAngle);
         }
         UpdateOrbit();
     }
+
     public void Enter(Transform item, Vector3 restLocalPos)
     {
         if (orbitActive) cam.transform.SetPositionAndRotation(baseCamPos, baseCamRot);
@@ -117,8 +133,11 @@ public class TerrariumFocus : MonoBehaviour
         cam.DOOrthoSize(baseOrthoSize * focusZoomFactor, focusDuration)
             .SetEase(focusEase).SetUpdate(true);
 
-        isgyroActive = useGyro && SystemInfo.supportsGyroscope;
-        if (isgyroActive) Input.gyro.enabled = true;
+        isgyroActive = useGyro;
+        if (isgyroActive && UnityEngine.InputSystem.Gyroscope.current != null)
+        {
+            InputSystem.EnableDevice(UnityEngine.InputSystem.Gyroscope.current);
+        }
     }
 
     public void Exit()
@@ -147,7 +166,11 @@ public class TerrariumFocus : MonoBehaviour
         
         containers.gameObject.SetActive(true);
 
-        if (isgyroActive) { Input.gyro.enabled = false; isgyroActive = false; }
+        if (isgyroActive && UnityEngine.InputSystem.Gyroscope.current != null)
+        {
+            InputSystem.DisableDevice(UnityEngine.InputSystem.Gyroscope.current);
+            isgyroActive = false;
+        }
     }
 
     public void Drag(Vector2 deltaXPixels)
