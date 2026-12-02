@@ -480,7 +480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2945597989ec4c4b905c694fd1a9fff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniGameUI
-  miniGameType: 1
+  miniGameType: 4
   catchType: 0
   tryCountTxt: {fileID: 4728328534459561492}
   insectIconRect: {fileID: 5133680740882570631}
