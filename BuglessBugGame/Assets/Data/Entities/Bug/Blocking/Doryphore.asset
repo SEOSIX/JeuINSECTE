@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f77218dc579aaa5439df1d39344dfb8d, type: 3}
-  m_Name: Phasme
+  m_Name: Doryphore
   m_EditorClassIdentifier: Assembly-CSharp::InsectData
-  insectName: Phasme
+  insectName: Doryphore
   insectDescription:
   - "Une dr\xF4le de b\xEAte semblable \xE0 une brindille. Son camouflage lui sert
     \xE0 se cacher des pr\xE9dateurs ; il peut imiter une branche dans le vent s'il
     se sent menac\xE9. "
+  insectTypeIcon: {fileID: 0}
   insectIcon: {fileID: 21300000, guid: 583b1b585c5082742b228ead9d69e360, type: 3}
   insectPrefab: {fileID: 0}
   catchCount: 0

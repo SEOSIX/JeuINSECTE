@@ -26,7 +26,7 @@ MonoBehaviour:
   bugSpeed: 392.2
   tryCount: 4
   typeCatch: 1
-  typeMiniGame: 1
+  typeMiniGame: 2
   insectHideData:
     changeDirectionPercentage: 0
     hideTime: 0

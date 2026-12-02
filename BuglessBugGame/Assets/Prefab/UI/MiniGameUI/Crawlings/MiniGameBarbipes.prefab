@@ -36,7 +36,6 @@ RectTransform:
   m_Children:
   - {fileID: 5527932014402874804}
   - {fileID: 6051454601731341775}
-  - {fileID: 7331000014497779288}
   - {fileID: 4175102602657193360}
   - {fileID: 7768477527333847901}
   - {fileID: 5702822195840291454}
@@ -44,6 +43,7 @@ RectTransform:
   - {fileID: 1914082914886192230}
   - {fileID: 1767200910511758524}
   - {fileID: 6432535919285964829}
+  - {fileID: 7331000014497779288}
   - {fileID: 5902291111143324749}
   - {fileID: 5136411249750803695}
   m_Father: {fileID: 0}
@@ -201,12 +201,12 @@ MonoBehaviour:
   coefFuite: 2
   jumpingState: 0
   jumpHeight: 300
-  jumpDuration: 0.6
+  jumpDuration: 0.3
   horizontalFactor: 2.94
-  waitRange: {x: 0.4, y: 1.2}
+  waitRange: {x: 0.8, y: 1}
   jumpHeightVariation: 0.1
-  groundDivisorRange: {x: 0.1, y: 10}
-  wallBounceJumps: {x: 3, y: 4}
+  groundDivisorRange: {x: 0.8, y: 3}
+  wallBounceJumps: {x: 6, y: 6}
   maxTilt: 30
 --- !u!1 &1569439630306456029
 GameObject:

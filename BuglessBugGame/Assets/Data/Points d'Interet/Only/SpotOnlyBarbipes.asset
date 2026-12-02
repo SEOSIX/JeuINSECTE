@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: SpotOnlyBarbipes
   m_EditorClassIdentifier: Assembly-CSharp::InsectSpot
   insectSpots:
-  - insectData: {fileID: 11400000, guid: 3c601bdc0a675a946a042e403052e5f3, type: 2}
+  - insectData: {fileID: 11400000, guid: fa8bd8f1a4175ff42832ffb2b84398a3, type: 2}
     insectChanceSpawn: 1
