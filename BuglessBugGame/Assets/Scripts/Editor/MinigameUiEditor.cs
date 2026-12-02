@@ -17,8 +17,11 @@ public class MiniGameUiEditor : Editor
     private SerializedProperty hideSpot;
     private SerializedProperty sliderStamina;
     private SerializedProperty swipeHitRadius;
+    private SerializedProperty flipDeadZone;
     private SerializedProperty swipeSprite;
     private SerializedProperty swipeTargetSprite;
+    private SerializedProperty rotationOffset;
+    private SerializedProperty rotationSmooth;
     
     private SerializedProperty netImage;
     private SerializedProperty netDuration;
@@ -49,8 +52,12 @@ public class MiniGameUiEditor : Editor
         sliderStamina = serializedObject.FindProperty("staminaPreview");
 
         swipeHitRadius = serializedObject.FindProperty("swipeHitRadius");
+        swipeHitRadius =  serializedObject.FindProperty("swipeHitRadius");
+        flipDeadZone = serializedObject.FindProperty("flipDeadZone");
         swipeSprite = serializedObject.FindProperty("swipeSprite");
         swipeTargetSprite = serializedObject.FindProperty("swipeTargetSprite");
+        rotationSmooth = serializedObject.FindProperty("rotationSmooth");
+        rotationOffset = serializedObject.FindProperty("rotationOffset");
 
         circleClosureThreshold = serializedObject.FindProperty("circleClosureThreshold");
         minCirclePoints = serializedObject.FindProperty("minCirclePoints");
@@ -122,6 +129,9 @@ public class MiniGameUiEditor : Editor
             EditorGUILayout.PropertyField(swipeHitRadius);
             EditorGUILayout.PropertyField(swipeSprite);
             EditorGUILayout.PropertyField(swipeTargetSprite);
+            EditorGUILayout.PropertyField(rotationSmooth);
+            EditorGUILayout.PropertyField(rotationOffset);
+            EditorGUILayout.PropertyField(flipDeadZone);
         }
         else if (IsEnum(catchType, nameof(InsectData.TypeCatch.DrawCircle)))
         {

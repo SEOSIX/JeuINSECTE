@@ -119,6 +119,8 @@ public class MiniGameManager : MonoBehaviour
 
         // Réouverture sur le jeu principal
         yield return TransitionManager.Instance.IrisIn();
+        
+        //TODO action pour jouer animation de getting
 
         isTransitioning = false;
     }

@@ -17,7 +17,8 @@ public class InsectData : ScriptableObject
         Hider,
         Line,
         Jumper,
-        Block
+        Block,
+        Flying
     }
     
     [Header("Infos générales")]
@@ -40,6 +41,7 @@ public class InsectData : ScriptableObject
     
     public InsectHideData insectHideData;
     public InsectBlockingData insectBlockingData;
+    public InsectFlyData insectFlyData;
 }
 
 [Serializable]
@@ -49,6 +51,20 @@ public class InsectHideData
     public float hideTime;
     public float hideChance;
     public float stopTime;
+}
+
+[Serializable]
+public class InsectFlyData
+{
+    [Header("Errance")]
+    public Vector2 directionChangeInterval = new Vector2(0.8f, 2.5f);
+    public float maxTurnAngle = 120f;// écart max d'un nouveau cap par rapport au cap actuel
+    public float turnSpeed = 180f;
+    public float screenMargin = 80f;// marge avant de revenir vers le centre
+
+    [Header("Pauses")]
+    public Vector2 pauseIntervalRange = new Vector2(1.5f, 3.5f);
+    public Vector2 pauseDurationRange = new Vector2(0.4f, 1.0f);
 }
 
 [Serializable]
