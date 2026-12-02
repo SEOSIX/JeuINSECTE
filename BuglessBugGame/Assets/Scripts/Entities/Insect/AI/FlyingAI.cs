@@ -179,6 +179,19 @@ public class FlyingAI : InsectBase
         float stepDistance = data.bugSpeed * curveMultiplier * Time.fixedDeltaTime;
 
         insectTransform.anchoredPosition += currentMoveDirection * stepDistance;
+
+        //ClampToScreen();
+    }
+
+    private void ClampToScreen()
+    {
+        Vector2 half = canvasRectTransform.rect.size * 0.5f;
+        Vector2 pos = insectTransform.anchoredPosition;
+
+        pos.x = Mathf.Clamp(pos.x, -half.x, half.x);
+        pos.y = Mathf.Clamp(pos.y, -half.y, half.y);
+
+        insectTransform.anchoredPosition = pos;
     }
 
     private void UpdateRotation(bool instant = false)

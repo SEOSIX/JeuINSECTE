@@ -192,9 +192,6 @@ public class MiniGameUI : MonoBehaviour
             case InsectData.TypeCatch.DrawCircle:
                 CheckCircle();
                 break;
-            case InsectData.TypeCatch.Swipe:
-                CheckSwipe();
-                break;
         }
 
         ResetDrawing();
@@ -273,6 +270,18 @@ public class MiniGameUI : MonoBehaviour
         Quaternion goal = Quaternion.Euler(0f, 0f, targetAngle);
         target.localRotation = rotationSmooth <= 0f ? goal : 
             Quaternion.Slerp(target.localRotation, goal, Time.deltaTime * rotationSmooth);
+        
+        Vector2 insectScreenPos = insectIconRect.position;
+
+        for (int i = 0; i < currentPoints.Count - 1; i++)
+        {
+            float dist = DistancePointToSegment(insectScreenPos, currentPoints[i], currentPoints[i + 1]);
+            if (dist <= swipeHitRadius)
+            {
+                Success();
+                return;
+            }
+        }
     }
 
     private bool UseNetSprite() =>
@@ -347,17 +356,7 @@ public class MiniGameUI : MonoBehaviour
             return;
         }
 
-        Vector2 insectScreenPos = insectIconRect.position;
-
-        for (int i = 0; i < currentPoints.Count - 1; i++)
-        {
-            float dist = DistancePointToSegment(insectScreenPos, currentPoints[i], currentPoints[i + 1]);
-            if (dist <= swipeHitRadius)
-            {
-                Success();
-                return;
-            }
-        }
+        
         CheckFail();
     }
 
@@ -425,4 +424,9 @@ public class MiniGameUI : MonoBehaviour
 
     private void Success() => miniGameManager?.OnMiniGameSuccess();
     private void Fail() => miniGameManager?.OnMiniGameFailed();
+
+    public void OnDrawGizmos()
+    {
+        Gizmos.DrawCube(swipeTargetSprite.position,  new Vector3(10f, swipeHitRadius, 10f));
+    }
 }
