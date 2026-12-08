@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Testings
   m_EditorClassIdentifier: Assembly-CSharp::MapData
   insectsNeededForUnlock: 0
-  isMapUnlocked: 0
+  isMapUnlocked: 1
   mapImage: {fileID: 0}
   mapName: SC_TestBugs
   mapDescription: 

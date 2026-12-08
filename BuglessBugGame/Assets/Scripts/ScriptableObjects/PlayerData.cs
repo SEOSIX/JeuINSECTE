@@ -29,15 +29,6 @@ public class PlayerInventoryData
     public List<InsectSlot> insects = new List<InsectSlot>();
     
     public List<InsectData> insectsOnInventory = new List<InsectData>();
-    
-    public int GetCount(InsectData item)
-    {
-        foreach (var slot in insects)
-        {
-            if (slot.insect == item) return slot.count;
-        }
-        return 0;
-    }
 }
 
 [Serializable]

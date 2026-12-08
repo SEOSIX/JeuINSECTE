@@ -2685,6 +2685,22 @@ PrefabInstance:
       propertyPath: m_fontColor32.rgba
       value: 4278190080
       objectReference: {fileID: 0}
+    - target: {fileID: 5437031085917732919, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: mapEntries.Array.data[1].textNeedToUnlock
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5437031085917732919, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: mapEntries.Array.data[2].textNeedToUnlock
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5437031085917732919, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: mapEntries.Array.data[1].sliderNeedToUnlock
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5437031085917732919, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: mapEntries.Array.data[2].sliderNeedToUnlock
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5779972751787539570, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 4

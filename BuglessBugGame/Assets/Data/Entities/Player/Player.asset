@@ -19,9 +19,8 @@ MonoBehaviour:
     rotationSpeed: 30
     pickupDistance: 2
   playerInventoryData:
-    coinsCount: 15
-    insects:
-    - insect: {fileID: 11400000, guid: 0b7776b4a5eb03a48a30911955c25094, type: 2}
-      count: 1
+    coinsCount: 25
+    insects: []
     insectsOnInventory:
     - {fileID: 11400000, guid: 0b7776b4a5eb03a48a30911955c25094, type: 2}
+    - {fileID: 11400000, guid: 18ccfe6e45518f14aa3b4cf66be8ae45, type: 2}
