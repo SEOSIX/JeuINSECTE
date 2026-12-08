@@ -6,6 +6,7 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using DG.Tweening;
 using DG.Tweening.Core;
+using TMPro;
 
 public class UIJourney : MonoBehaviour
 {
@@ -17,6 +18,10 @@ public class UIJourney : MonoBehaviour
     [SerializeField] private Transform _bugBannerSpawn;
     [SerializeField] private Button _returnLobbyButton;
     [SerializeField] private Button _leaveButton;
+
+    [Header("Get Insect UI")] 
+    [SerializeField] public TextMeshProUGUI getInsectText;
+    [SerializeField] public GameObject getInsectUI;
     
     [Header("RefPrefab")]
     [SerializeField] private GameObject bugSumPrefab;

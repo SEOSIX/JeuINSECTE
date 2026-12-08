@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e55534242fba99b479bed835769c215d, type: 3}
   m_Name: Map4
   m_EditorClassIdentifier: Assembly-CSharp::MapData
-  insectsNeededForUnlock: 9
+  insectsNeededForUnlock: 50
   isMapUnlocked: 0
   mapImage: {fileID: 0}
   mapName: Montagne

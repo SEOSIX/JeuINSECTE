@@ -106,6 +106,8 @@ public class MiniGameManager : MonoBehaviour
     {
         if (isTransitioning) yield break;
         isTransitioning = true;
+
+        GameManager gm = GameManager.instance;
         
         yield return TransitionManager.Instance.IrisOut();
 
@@ -115,11 +117,10 @@ public class MiniGameManager : MonoBehaviour
         }
         currentMiniGameInstance = null;
         currentMiniGameUI = null;
-        currentInsect = null;
     
-        GameManager.instance.M_UI.isUiActive = false;
-        GameManager.instance.player.isInteracted = false;
-        GameManager.instance.M_UI.journey._outMiniGame_UI.SetActive(true);
+        gm.M_UI.isUiActive = false;
+        gm.player.isInteracted = false;
+        gm.M_UI.journey._outMiniGame_UI.SetActive(true);
 
         // Réouverture sur le jeu principal
         yield return TransitionManager.Instance.IrisIn();
@@ -128,15 +129,27 @@ public class MiniGameManager : MonoBehaviour
         {
             isSucceced = false;
             
+            gm.player._rb.rotation = Quaternion.Euler(0f, 215f, 0f);
             yield return StartCoroutine(ZoomInPlayer());
             
             // add visual on insectHand
-            // add text that show up//
-            //yield return StartCoroutine(RevealTextCoroutine(insectNameText, 150))
+            
+            gm.M_UI.journey.getInsectUI.SetActive(true);
+            gm.M_UI.journey.getInsectText.text =
+                $"Vous avez attrappé un {currentInsect._insectPicked.insectName}!!\n" +
+                $"T'es null , t'avais qu'a etre meilleur t'aurai eu un shiny";
+            
+            yield return StartCoroutine(RevealTextCoroutine(gm.M_UI.journey.getInsectText, 2.5f));
+            
+            yield return new WaitForSeconds(3f);
+            
+            gm.M_UI.journey.getInsectUI.SetActive(false);
             
             yield return StartCoroutine(ZoomOutPlayer());
+            
+            currentInsect = null;
+            
         }
-
         isTransitioning = false;
     }
 
@@ -148,9 +161,10 @@ public class MiniGameManager : MonoBehaviour
             originalFov = cam.fieldOfView;
             fovSaved = true;
         }
+        GameManager.instance.M_UI.journey._outMiniGame_UI.SetActive(false);
         PlayerController.canMove = false;
-        float targetFov = 5f;
-        float durationZoomIn = 0.65f;
+        float targetFov = 4f;
+        float durationZoomIn = 0.45f;
         float startFov = cam.fieldOfView;
 
         float t = 0f;
@@ -180,13 +194,14 @@ public class MiniGameManager : MonoBehaviour
         cam.fieldOfView = originalFov;
         fovSaved = false;
         PlayerController.canMove = true;
+        GameManager.instance.M_UI.journey._outMiniGame_UI.SetActive(true);
     }
     private IEnumerator RunAwayCoroutine()
     {
         var ai = currentMiniGameUI.aiMovements;
 
         var text = currentMiniGameUI.loseInsectGo.GetComponent<TextMeshProUGUI>();
-        StartCoroutine(RevealTextCoroutine(text, text.textInfo.characterCount));
+        StartCoroutine(RevealTextCoroutine(text, 1f));
 
         if (ai != null)
         {
@@ -203,13 +218,17 @@ public class MiniGameManager : MonoBehaviour
         loseCoroutine = null;
     }
 
-    IEnumerator RevealTextCoroutine(TextMeshProUGUI text, int totalCharacters)
+    IEnumerator RevealTextCoroutine(TextMeshProUGUI text, float duration)
     {
-        currentMiniGameUI.loseInsectGo.SetActive(true);
+        if (currentMiniGameUI != null)
+        {
+            currentMiniGameUI.loseInsectGo.SetActive(true);
+        }
+
         text.maxVisibleCharacters = 0;
         text.ForceMeshUpdate();
-        totalCharacters = text.textInfo.characterCount;
-        float duration = 1f;
+
+        int totalCharacters = text.textInfo.characterCount;
         float t = 0f;
 
         while (text.maxVisibleCharacters < totalCharacters)
@@ -218,6 +237,7 @@ public class MiniGameManager : MonoBehaviour
             text.maxVisibleCharacters = Mathf.Min(totalCharacters, Mathf.FloorToInt(t / duration * totalCharacters));
             yield return null;
         }
+
         text.maxVisibleCharacters = totalCharacters;
     }
 }

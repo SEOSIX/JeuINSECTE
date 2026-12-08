@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e55534242fba99b479bed835769c215d, type: 3}
   m_Name: Map6
   m_EditorClassIdentifier: Assembly-CSharp::MapData
-  insectsNeededForUnlock: 50
+  insectsNeededForUnlock: 12
   isMapUnlocked: 0
   mapImage: {fileID: 0}
   mapName: SC_TestBugs
