@@ -12,22 +12,30 @@ public class PlayerAnimationManager : MonoBehaviour
         plAnimator = GetComponentInChildren<Animator>();
     }
 
+    //WalkCharacter
     public void SetWalk()
     {
         if (plAnimator == null) return;
         plAnimator.SetBool(IsRunHash, true);
     }
 
+    //IdleCharacter
     public void SetIdle()
     {
         if (plAnimator == null) return;
         plAnimator.SetBool(IsRunHash, false);
     }
 
+    //NetAnimation
     public void SetCatch()
     {
         if (plAnimator == null) return;
         plAnimator.SetBool(IsRunHash, false);
         plAnimator.SetTrigger(IsCatchHash);
+    }
+
+    public void SetGetInsect()
+    {
+        print("");
     }
 }

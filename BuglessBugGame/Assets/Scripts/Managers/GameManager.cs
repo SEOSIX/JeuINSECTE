@@ -117,5 +117,6 @@ public class GameManager : MonoBehaviour
         M_UI.journey._parentJourney.SetActive(!isLobby);
         M_UI.isUiActive = isLobby;
         cam.gameObject.SetActive(!isLobby);
+        PlayerController.canMove = !isLobby;
     }
 }

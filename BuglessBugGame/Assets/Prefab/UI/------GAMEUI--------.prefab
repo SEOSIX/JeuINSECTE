@@ -233,6 +233,11 @@ MonoBehaviour:
   detailName: {fileID: 3324885045870074973}
   detailDescription: {fileID: 4101959223808720634}
   closeButton: {fileID: 8266308582168886016}
+  zoomAnchor: {fileID: 0}
+  zoomScale: 3
+  duration: 0.65
+  ease: 27
+  easeBack: 7
 --- !u!1 &393400130473643480
 GameObject:
   m_ObjectHideFlags: 0
@@ -6786,6 +6791,11 @@ MonoBehaviour:
   detailName: {fileID: 773559166440213482}
   detailDescription: {fileID: 4261455174013819264}
   closeButton: {fileID: 3812032050446306160}
+  zoomAnchor: {fileID: 0}
+  zoomScale: 3
+  duration: 0.65
+  ease: 27
+  easeBack: 7
 --- !u!1 &7643991859816889753
 GameObject:
   m_ObjectHideFlags: 0
@@ -7900,7 +7910,7 @@ MonoBehaviour:
   m_Padding:
     m_Left: 30
     m_Right: 0
-    m_Top: 20
+    m_Top: 30
     m_Bottom: 0
   m_ChildAlignment: 0
   m_StartCorner: 0

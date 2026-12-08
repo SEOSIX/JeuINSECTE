@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using Moduls;
 using UnityEngine;
 using UnityEngine.UI;
@@ -39,6 +40,11 @@ public class Encyclopedia : MonoBehaviour
     private int currentSpread = 0;
 
     private readonly List<EncyclopediaCell> allCells = new List<EncyclopediaCell>();
+    
+    private EncyclopediaCell selectedCell;
+    private EncyclopediaPage ownerPage;
+    private EncyclopediaPage detailPage;
+    private bool isAnimating;
 
     private RectTransform uiRect;
     private Vector2 uiTargetPos;
@@ -60,6 +66,9 @@ public class Encyclopedia : MonoBehaviour
         closeBookButton.onClick.AddListener(CloseBook);
         nextPageBookButton.onClick.AddListener(NextSpread);
         previousPageBookButton.onClick.AddListener(PreviousSpread);
+        
+        leftPage.OnCloseRequested += CloseDetail;
+        rightPage.OnCloseRequested += CloseDetail;
 
         if (encyclopediaUI != null)
         {
@@ -165,13 +174,19 @@ public class Encyclopedia : MonoBehaviour
         GameObject newInsect = Instantiate(insectPrefab, cellPool);
         EncyclopediaCell cell = newInsect.GetComponent<EncyclopediaCell>();
         cell.SetupInsectEncyclopedia(insectData);
-        cell.OnCellClicked += (insect) => HandleCellClicked(insect, cell);
+        cell.OnCellClicked += HandleCellClicked;
 
         allCells.Add(cell);
     }
 
     private void RefreshCurrentSpread()
     {
+        foreach (var c in allCells) c.ResetVisual();
+        selectedCell = null;
+        ownerPage = null;
+        detailPage = null;
+        isAnimating = false;
+
         leftPage.ShowGrid();
         rightPage.ShowGrid();
 
@@ -200,12 +215,37 @@ public class Encyclopedia : MonoBehaviour
         UpdateNavigationButtons();
     }
 
-    private void HandleCellClicked(InsectData insect, EncyclopediaCell cell)
+    private void HandleCellClicked(EncyclopediaCell cell, InsectData insect)
     {
-        if (cell.transform.parent == leftPage.Container)
-            rightPage.ShowDetail(insect);
-        else if (cell.transform.parent == rightPage.Container)
-            leftPage.ShowDetail(insect);
+        if (isAnimating || selectedCell != null) return;
+
+        bool isLeft = cell.transform.parent == leftPage.Container;
+        bool isRight = cell.transform.parent == rightPage.Container;
+        if (!isLeft && !isRight) return;
+
+        isAnimating = true;
+        selectedCell = cell;
+        ownerPage = isLeft ? leftPage : rightPage;
+        detailPage = isLeft ? rightPage : leftPage;
+
+        detailPage.ShowDetailPanel(insect);
+        ownerPage.ZoomCell(cell).OnComplete(() => isAnimating = false);
+    }
+
+    private void CloseDetail()
+    {
+        if (isAnimating || selectedCell == null) return;
+
+        isAnimating = true;
+        detailPage.HideDetailPanel();
+
+        ownerPage.UnzoomCell(selectedCell, () =>
+        {
+            selectedCell = null;
+            ownerPage = null;
+            detailPage = null;
+            isAnimating = false;
+        });
     }
 
     private int MaxSpread => allCells.Count == 0 ? 0 : (allCells.Count - 1) / InsectsPerSpread;

@@ -15,6 +15,9 @@ public class MiniGameManager : MonoBehaviour
 
     public bool IsMiniGameActive => currentMiniGameInstance != null;
     private bool isTransitioning = false;
+    private bool isSucceced;
+    private float originalFov;
+    private bool fovSaved;
 
     [HideInInspector]public Coroutine loseCoroutine;
 
@@ -85,6 +88,7 @@ public class MiniGameManager : MonoBehaviour
 
         Player player = GameManager.instance.player;
         player.isInteracted = false;
+        isSucceced = true;
 
         StartCoroutine(CloseMiniGameRoutine());
     }
@@ -120,7 +124,62 @@ public class MiniGameManager : MonoBehaviour
         // Réouverture sur le jeu principal
         yield return TransitionManager.Instance.IrisIn();
 
+        if (isSucceced)
+        {
+            isSucceced = false;
+            
+            yield return StartCoroutine(ZoomInPlayer());
+            
+            // add visual on insectHand
+            // add text that show up//
+            //yield return StartCoroutine(RevealTextCoroutine(insectNameText, 150))
+            
+            yield return StartCoroutine(ZoomOutPlayer());
+        }
+
         isTransitioning = false;
+    }
+
+    private IEnumerator ZoomInPlayer()
+    {
+        Camera cam = GameManager.instance.cam;
+        if (!fovSaved)
+        {
+            originalFov = cam.fieldOfView;
+            fovSaved = true;
+        }
+        PlayerController.canMove = false;
+        float targetFov = 5f;
+        float durationZoomIn = 0.65f;
+        float startFov = cam.fieldOfView;
+
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / durationZoomIn;
+            cam.fieldOfView = Mathf.Lerp(startFov, targetFov, t);
+            yield return null;
+        }
+        cam.fieldOfView = targetFov;
+    }
+
+    private IEnumerator ZoomOutPlayer()
+    {
+        Camera cam = GameManager.instance.cam;
+
+        float startFov = cam.fieldOfView;
+        float duration = 0.65f;
+        float t = 0f;
+
+        while (t < 1f)
+        {
+            t += Time.deltaTime / duration;
+            cam.fieldOfView = Mathf.Lerp(startFov, originalFov, t);
+            yield return null;
+        }
+        cam.fieldOfView = originalFov;
+        fovSaved = false;
+        PlayerController.canMove = true;
     }
     private IEnumerator RunAwayCoroutine()
     {
