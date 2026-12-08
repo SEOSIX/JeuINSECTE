@@ -13,7 +13,7 @@ public class UIJourney : MonoBehaviour
     [SerializeField] public GameObject _parentJourney;
     [SerializeField] public GameObject _outMiniGame_UI;
     [SerializeField] public GameObject _parentJourneySum;
-    [SerializeField] private Transform bugSumContainer;
+    [SerializeField] public Transform bugSumContainer;
     [SerializeField] private Transform _bugBannerSpawn;
     [SerializeField] private Button _returnLobbyButton;
     [SerializeField] private Button _leaveButton;
@@ -213,6 +213,10 @@ public class UIJourney : MonoBehaviour
 
         TransitionManager.Instance.LoadScene(GameManager.instance._lobbySceneName, () =>
         {
+            foreach (Transform child in bugSumContainer)
+            {
+                Destroy(child.gameObject);
+            }
             _returnLobbyButton.interactable = true;
             _parentJourneySum.SetActive(false);
             GameManager.instance.player.enabled = true;
@@ -222,7 +226,7 @@ public class UIJourney : MonoBehaviour
     }
     private void SummaryJourney()
     {
-        GameObject parent = GameManager.instance.M_UI.journey._parentJourneySum;
+        GameObject parent = _parentJourneySum;
 
         if (!_summaryParentScaleCached)
         {
