@@ -12,13 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e55534242fba99b479bed835769c215d, type: 3}
   m_Name: Testings
   m_EditorClassIdentifier: Assembly-CSharp::MapData
+  insectsNeededForUnlock: 0
+  isMapUnlocked: 0
   mapImage: {fileID: 0}
-  mapName: Jardin
-  mapDescription: "Le jardin de la maison ! L'endroit id\xE9al pour d\xE9buter ma
-    collection."
-  insectsAvailable:
-  - {fileID: 11400000, guid: 1e92b2e965359b94597e456ca37081b5, type: 2}
-  - {fileID: 11400000, guid: 18ccfe6e45518f14aa3b4cf66be8ae45, type: 2}
-  - {fileID: 11400000, guid: 418c73fa9ca1eee459ceec390f35138f, type: 2}
-  - {fileID: 11400000, guid: 0b7776b4a5eb03a48a30911955c25094, type: 2}
-  - {fileID: 11400000, guid: 8471aa7b882e0f445af57a9fe93516d9, type: 2}
+  mapName: SC_TestBugs
+  mapDescription: 
+  insectsAvailable: []

@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e55534242fba99b479bed835769c215d, type: 3}
   m_Name: Map2
   m_EditorClassIdentifier: Assembly-CSharp::MapData
+  insectsNeededForUnlock: 0
+  isMapUnlocked: 1
   mapImage: {fileID: 0}
   mapName: "For\xEAt"
   mapDescription: "La for\xEAt \xE0 cot\xE9 de chez moi ! Je vais pouvoir attraper
