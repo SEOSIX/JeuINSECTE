@@ -96,7 +96,7 @@ public class HideInsectAI : InsectBase
         targetSpot = spot;
         lastSpot = spot;
         arrivedAtSpot = false;
-        aiState = AiState.Hide;
+        //aiState = AiState.Hide;
 
         if (debugLogs)
             Debug.Log($"[{name}] va se cacher dans {spot.name}", this);

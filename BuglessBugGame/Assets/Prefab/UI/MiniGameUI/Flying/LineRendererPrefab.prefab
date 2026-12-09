@@ -61,5 +61,10 @@ MonoBehaviour:
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  drawMode: 0
   lineThickness: 15
   maxLineLength: 2000
+  fadeDuration: 0.4
+  curveSubdivisions: 5
+  tailFadeRatio: 0.35
+  minPointDistance: 4

@@ -322,7 +322,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   circleClosureThreshold: 200
-  minCirclePoints: 10
+  minCirclePoints: 75
 --- !u!222 &343543356304754656
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1379,10 +1379,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1383743099299724062}
     m_Modifications:
-    - target: {fileID: 5118011640802245011, guid: 68db7cba6f1995543adcdd9af0bae68c, type: 3}
-      propertyPath: lineThickness
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 5853723253047640752, guid: 68db7cba6f1995543adcdd9af0bae68c, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
