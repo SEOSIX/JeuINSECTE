@@ -2,10 +2,14 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] private float smoothTime = 0.3f;
+    [SerializeField] public float smoothTime = 0.3f;
     [SerializeField] private Transform target;
-    [SerializeField] private Vector3 offset;
-    [SerializeField] private Vector3 camRotation;
+    [SerializeField] public Vector3 offset;
+    [SerializeField] public Vector3 camRotation;
+
+    [Header("Focus Zoom")]
+    public bool lookAtTarget = false;
+    public float lookAtHeight = 1.0f; // Hauteur sur le joueur (1m = torse/tête)
 
     private Vector3 _velocity;
 
@@ -16,26 +20,40 @@ public class CameraFollow : MonoBehaviour
         if (target)
             transform.position = TargetToCam(target.position);
         else
-        {
             target = GameManager.instance.player.transform;
-
-        }
     }
 
-    void FixedUpdate()
+    // LateUpdate au lieu de FixedUpdate pour être synchronisé avec les coroutines et animations
+    void LateUpdate()
     {
         if (!target) return;
 
         Vector3 desiredPosition = TargetToCam(target.position);
 
-        transform.position = Vector3.SmoothDamp(
-            transform.position,
-            desiredPosition,
-            ref _velocity,
-            smoothTime
-        );
+        if (smoothTime <= 0.001f)
+        {
+            transform.position = desiredPosition;
+            _velocity = Vector3.zero;
+        }
+        else
+        {
+            transform.position = Vector3.SmoothDamp(
+                transform.position,
+                desiredPosition,
+                ref _velocity,
+                smoothTime
+            );
+        }
 
-
+        if (lookAtTarget)
+        {
+            Vector3 focusPoint = target.position + Vector3.up * lookAtHeight;
+            transform.LookAt(focusPoint);
+        }
+        else
+        {
+            transform.rotation = Quaternion.Euler(camRotation);
+        }
     }
 
     public float GetPlayerToTargetLerp(Vector3 target)

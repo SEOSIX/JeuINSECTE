@@ -179,7 +179,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -214,8 +214,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   smoothTime: 0.3
   target: {fileID: 0}
-  offset: {x: -25, y: 36.7, z: -25}
-  camRotation: {x: 34.916214, y: -42.37244, z: 0}
+  offset: {x: -24.7, y: 35.6, z: -25}
+  camRotation: {x: 45, y: 45, z: 0}
+  lookAtTarget: 0
+  lookAtHeight: 0.34
 --- !u!1 &5654377739893558427
 GameObject:
   m_ObjectHideFlags: 0
@@ -367,6 +369,18 @@ MonoBehaviour:
   _leaveButton: {fileID: 7053585240548745777}
   getInsectText: {fileID: 7376309521572535262}
   getInsectUI: {fileID: 5776997082496007741}
+  zoomInSpeedCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  zoomOutSpeedCurve:
+    serializedVersion: 2
+    m_Curve: []
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
   bugSumPrefab: {fileID: 1215134386896462433, guid: a31804faed9adf64abad05875675c175, type: 3}
   bugSumBannerPrefab: {fileID: 1958959054571406276, guid: 733585aa89ceb714fa9e25cc7222550a, type: 3}
   bannerLifetime: 3

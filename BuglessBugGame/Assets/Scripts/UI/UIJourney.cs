@@ -22,6 +22,8 @@ public class UIJourney : MonoBehaviour
     [Header("Get Insect UI")] 
     [SerializeField] public TextMeshProUGUI getInsectText;
     [SerializeField] public GameObject getInsectUI;
+    [SerializeField] public AnimationCurve zoomInSpeedCurve;
+    [SerializeField] public AnimationCurve zoomOutSpeedCurve;
     
     [Header("RefPrefab")]
     [SerializeField] private GameObject bugSumPrefab;

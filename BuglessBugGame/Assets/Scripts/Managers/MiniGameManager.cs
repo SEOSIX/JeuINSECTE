@@ -17,7 +17,10 @@ public class MiniGameManager : MonoBehaviour
     private bool isTransitioning = false;
     private bool isSucceced;
     private float originalFov;
-    private bool fovSaved;
+    private bool cameraStateSaved;
+    private float originalSmoothTime;
+    private Vector3 originalOffset;
+    private Vector3 originalCamRotation;
 
     [HideInInspector]public Coroutine loseCoroutine;
 
@@ -129,7 +132,8 @@ public class MiniGameManager : MonoBehaviour
         {
             isSucceced = false;
             
-            gm.player._rb.rotation = Quaternion.Euler(0f, 215f, 0f);
+            gm.player._rb.rotation = Quaternion.Euler(0f, 245f, 0f);
+            gm.player.animationManager.SetGetInsect(true);
             yield return StartCoroutine(ZoomInPlayer());
             
             // add visual on insectHand
@@ -137,7 +141,7 @@ public class MiniGameManager : MonoBehaviour
             gm.M_UI.journey.getInsectUI.SetActive(true);
             gm.M_UI.journey.getInsectText.text =
                 $"Vous avez attrappé un {currentInsect._insectPicked.insectName}!!\n" +
-                $"T'es null , t'avais qu'a etre meilleur t'aurai eu un shiny";
+                $"t'avais qu'a etre meilleur t'aurai eu un shiny";
             
             yield return StartCoroutine(RevealTextCoroutine(gm.M_UI.journey.getInsectText, 2.5f));
             
@@ -147,55 +151,92 @@ public class MiniGameManager : MonoBehaviour
             
             yield return StartCoroutine(ZoomOutPlayer());
             
+            gm.player.animationManager.SetGetInsect(false);
+            
             currentInsect = null;
             
         }
         isTransitioning = false;
     }
-
     private IEnumerator ZoomInPlayer()
     {
         Camera cam = GameManager.instance.cam;
-        if (!fovSaved)
+        CameraFollow cameraFollow = cam.GetComponent<CameraFollow>();
+
+        if (!cameraStateSaved)
         {
             originalFov = cam.fieldOfView;
-            fovSaved = true;
+            originalOffset = cameraFollow.offset;
+            originalCamRotation = cameraFollow.camRotation;
+            originalSmoothTime = cameraFollow.smoothTime;
+            cameraStateSaved = true;
         }
+
         GameManager.instance.M_UI.journey._outMiniGame_UI.SetActive(false);
         PlayerController.canMove = false;
-        float targetFov = 4f;
-        float durationZoomIn = 0.45f;
+        
+        cameraFollow.smoothTime = 0f;
+        cameraFollow.lookAtTarget = true;
+
+        float durationZoomIn = 0.85f;
         float startFov = cam.fieldOfView;
+        Vector3 startOffset = cameraFollow.offset;
+
+        float targetFov = 16f; 
+        Vector3 targetOffset = new Vector3(-4.75f, 1.75f, -5f);
 
         float t = 0f;
         while (t < 1f)
         {
             t += Time.deltaTime / durationZoomIn;
-            cam.fieldOfView = Mathf.Lerp(startFov, targetFov, t);
+            float v = GameManager.instance.M_UI.journey.zoomInSpeedCurve.Evaluate(Mathf.Clamp01(t));
+            
+            cam.fieldOfView = Mathf.Lerp(startFov, targetFov, v);
+            cameraFollow.offset = Vector3.Lerp(startOffset, targetOffset, v);
+            
             yield return null;
         }
+
         cam.fieldOfView = targetFov;
+        cameraFollow.offset = targetOffset;
+        cameraFollow.camRotation = new Vector3(10f, 45f, 0f);
     }
 
     private IEnumerator ZoomOutPlayer()
     {
         Camera cam = GameManager.instance.cam;
-
+        CameraFollow cameraFollow = cam.GetComponent<CameraFollow>();
+        
         float startFov = cam.fieldOfView;
-        float duration = 0.65f;
+        Vector3 startOffset = cameraFollow.offset;
+
+        float duration = 0.85f;
         float t = 0f;
 
         while (t < 1f)
         {
             t += Time.deltaTime / duration;
-            cam.fieldOfView = Mathf.Lerp(startFov, originalFov, t);
+            float v = GameManager.instance.M_UI.journey.zoomOutSpeedCurve.Evaluate(Mathf.Clamp01(t));
+            
+            cam.fieldOfView = Mathf.Lerp(startFov, originalFov, v);
+            cameraFollow.offset = Vector3.Lerp(startOffset, originalOffset, v);
+            
             yield return null;
         }
+
         cam.fieldOfView = originalFov;
-        fovSaved = false;
+        cameraFollow.offset = originalOffset;
+        cameraFollow.camRotation = originalCamRotation;
+        cameraFollow.lookAtTarget = false;
+        cameraFollow.smoothTime = originalSmoothTime;
+
+        cameraStateSaved = false;
         PlayerController.canMove = true;
         GameManager.instance.M_UI.journey._outMiniGame_UI.SetActive(true);
     }
+
+
+
     private IEnumerator RunAwayCoroutine()
     {
         var ai = currentMiniGameUI.aiMovements;

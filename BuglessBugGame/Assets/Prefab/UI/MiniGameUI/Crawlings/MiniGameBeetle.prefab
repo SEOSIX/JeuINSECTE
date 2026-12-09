@@ -1381,7 +1381,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5118011640802245011, guid: 68db7cba6f1995543adcdd9af0bae68c, type: 3}
       propertyPath: lineThickness
-      value: 50
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 5853723253047640752, guid: 68db7cba6f1995543adcdd9af0bae68c, type: 3}
       propertyPath: m_Pivot.x

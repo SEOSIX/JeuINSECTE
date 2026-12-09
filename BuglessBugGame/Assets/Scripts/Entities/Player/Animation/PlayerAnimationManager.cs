@@ -6,6 +6,7 @@ public class PlayerAnimationManager : MonoBehaviour
 
     private static readonly int IsRunHash = Animator.StringToHash("isRun");
     private static readonly int IsCatchHash = Animator.StringToHash("isCatch");
+    private static readonly int IsWin = Animator.StringToHash("isWin");
 
     private void Start()
     {
@@ -34,8 +35,9 @@ public class PlayerAnimationManager : MonoBehaviour
         plAnimator.SetTrigger(IsCatchHash);
     }
 
-    public void SetGetInsect()
+    public void SetGetInsect(bool isCatch)
     {
-        print("");
+        if (plAnimator == null) return;
+        plAnimator.SetBool(IsWin, isCatch);
     }
 }
