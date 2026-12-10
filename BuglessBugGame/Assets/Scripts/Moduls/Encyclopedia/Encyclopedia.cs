@@ -10,6 +10,9 @@ public class Encyclopedia : MonoBehaviour
 {
     [Header("Data")]
     [SerializeField] private EncyclopediaData data;
+    [SerializeField] private AudioSource EncAudio;
+    [SerializeField] private AudioClip TurnPage;
+    [SerializeField] private AudioClip CloseEnc;
 
     [Header("ParentsUI")]
     [SerializeField] private GameObject encyclopediaUI;
@@ -104,6 +107,8 @@ public class Encyclopedia : MonoBehaviour
             Canvas.ForceUpdateCanvases();
             from = uiTargetPos + Vector2.down * GetSlideDistance();
             uiRect.anchoredPosition = from;
+            EncAudio.clip = TurnPage;
+            EncAudio.Play();
         }
 
         leftPage.ShowGrid();
@@ -118,6 +123,8 @@ public class Encyclopedia : MonoBehaviour
         if (encyclopediaUI == null || !encyclopediaUI.activeSelf) return;
 
         Vector2 offscreen = uiTargetPos + Vector2.down * GetSlideDistance();
+        EncAudio.clip = CloseEnc;
+        EncAudio.Play();
 
         StartSlide(uiRect.anchoredPosition, offscreen, () =>
         {
@@ -263,6 +270,8 @@ public class Encyclopedia : MonoBehaviour
             currentSpread++;
             RefreshCurrentSpread();
         }
+        EncAudio.clip = TurnPage;
+        EncAudio.Play();
     }
 
     public void PreviousSpread()
@@ -272,5 +281,7 @@ public class Encyclopedia : MonoBehaviour
             currentSpread--;
             RefreshCurrentSpread();
         }
+        EncAudio.clip = TurnPage;
+        EncAudio.Play();
     }
 }

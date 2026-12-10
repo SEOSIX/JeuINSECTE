@@ -20,13 +20,13 @@ MonoBehaviour:
   insectIcon: {fileID: 21300000, guid: 9225c1555effbb0498996b34eb52901c, type: 3}
   insectPrefab: {fileID: 0}
   catchCount: 0
-  isUnlocked: 0
+  isUnlocked: 1
   coinValueOnResell: 5
-  catchMiniGamePrefabUI: {fileID: 5296745754159146623, guid: e77cd6ebe1e4d1b4c990783de2e01f5d, type: 3}
-  bugSpeed: 650
+  catchMiniGamePrefabUI: {fileID: 5850878375986154784, guid: a806e665127ed7a44b75bfe3d9f50131, type: 3}
+  bugSpeed: 3000
   tryCount: 4
   typeCatch: 0
-  typeMiniGame: 1
+  typeMiniGame: 4
   insectHideData:
     changeDirectionPercentage: 0
     hideTime: 0
@@ -47,3 +47,10 @@ MonoBehaviour:
     organicVariation: 0.35
     rotationOffset: -90
     rotationSpeed: 12
+  insectFlyData:
+    directionChangeInterval: {x: 0, y: 0}
+    maxTurnAngle: 120
+    turnSpeed: 999
+    screenMargin: 0
+    pauseIntervalRange: {x: 1.5, y: 3.5}
+    pauseDurationRange: {x: 0.5, y: 0.5}

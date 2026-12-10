@@ -2279,7 +2279,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Scarab\xE9e"
+  m_text: Barbipes
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3724,7 +3724,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -8099,7 +8099,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -8712,7 +8712,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -10812,7 +10812,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -11572,7 +11572,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -13134,7 +13134,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -13951,7 +13951,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -15032,7 +15032,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -16021,7 +16021,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -17060,7 +17060,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -17339,7 +17339,7 @@ PrefabInstance:
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: spotInsect
       value: 
-      objectReference: {fileID: 11400000, guid: 445145b4d72c5274fb25a8566ba09b42, type: 2}
+      objectReference: {fileID: 11400000, guid: 784a1b1c017a85c47bfcb3d975fc3e75, type: 2}
     - target: {fileID: 1069925377436665913, guid: 061c4c4a1e497be4ca8ae15a13073bc8, type: 3}
       propertyPath: drops.Array.size
       value: 1
@@ -18063,7 +18063,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Mante '
+  m_text: "Scarab\xE9e Color\xE9e\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -18823,7 +18823,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Phasme
+  m_text: Doryphore
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

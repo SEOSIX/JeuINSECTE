@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d560cd0bb155e264eb37c60f3229c944, type: 3}
-  m_Name: SpotOnlyMantis
+  m_Name: SpotOnlyBarbipes
   m_EditorClassIdentifier: Assembly-CSharp::InsectSpot
   insectSpots:
-  - insectData: {fileID: 11400000, guid: 418c73fa9ca1eee459ceec390f35138f, type: 2}
+  - insectData: {fileID: 11400000, guid: fa8bd8f1a4175ff42832ffb2b84398a3, type: 2}
     insectChanceSpawn: 1

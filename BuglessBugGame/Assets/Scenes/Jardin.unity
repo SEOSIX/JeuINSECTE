@@ -8802,6 +8802,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5518892362407217434, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: GrassWalk
+      value: 
+      objectReference: {fileID: 8300000, guid: 6b489bd5703e6024d87e82c0fcda5499, type: 3}
+    - target: {fileID: 5518892362407217434, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: PlayerAudio
+      value: 
+      objectReference: {fileID: 1797536117}
     - target: {fileID: 5975401048561546027, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -37156,6 +37164,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 4604160431604355519, guid: bf862d2a297eae8408f0b90d7a8b98e1, type: 3}
   m_PrefabInstance: {fileID: 1791568173}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &1797536117 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2406400825837431426, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+  m_PrefabInstance: {fileID: 395624142}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1800937190
 GameObject:

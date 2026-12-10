@@ -28,6 +28,12 @@ public class MiniGameUI : MonoBehaviour
     [SerializeField] private float flipDeadZone = 10f;
     [SerializeField] private RectTransform swipeSprite;
     [SerializeField] private RectTransform swipeTargetSprite;
+    [SerializeField] private float rotationOffset;
+    [SerializeField] private float rotationSmooth;
+
+    private Vector2 lastDirectionPoint;
+    private float targetAngle;
+    
     
     [Header("Net Animation")]
     [SerializeField] private RectTransform netImage;
@@ -62,6 +68,8 @@ public class MiniGameUI : MonoBehaviour
     public HideInsectAI hideAiMovements { get; private set; }
     public LineInsectAI lineAiMovements { get; private set; }
     public JumpingInsect jumpingAiMovements { get; private set; }
+    
+    public FlyingAI flyingAiMovements { get; private set; }
 
     public TextMeshProUGUI countTryText => tryCountTxt;
 
@@ -106,6 +114,11 @@ public class MiniGameUI : MonoBehaviour
                 aiMovements = jumpingAiMovements;
                 break;
             
+            case InsectData.TypeMiniGame.Flying :
+                flyingAiMovements = GetComponent<FlyingAI>();
+                aiMovements = flyingAiMovements;
+                break;
+            
             case InsectData.TypeMiniGame.Block:
                 blockAiMovements = GetComponent<BlockInsectAI>();
                 aiMovements = blockAiMovements;
@@ -113,7 +126,7 @@ public class MiniGameUI : MonoBehaviour
         }
 
         if (aiMovements == null)
-            Debug.LogWarning($"MiniGameUI : aucune IA trouvée pour le type {type}", this);
+            Debug.LogWarning($"aucune IA trouvée pour le type {type}", this);
     }
 
     private void Update()
@@ -179,9 +192,6 @@ public class MiniGameUI : MonoBehaviour
             case InsectData.TypeCatch.DrawCircle:
                 CheckCircle();
                 break;
-            case InsectData.TypeCatch.Swipe:
-                CheckSwipe();
-                break;
         }
 
         ResetDrawing();
@@ -243,28 +253,35 @@ public class MiniGameUI : MonoBehaviour
     {
         swipeSprite.gameObject.SetActive(true);
         swipeSprite.localPosition = localPos;
-        lastLocalY = localPos.y;
-        SetSpriteFlip(1f);
+        lastDirectionPoint = localPos;
     }
 
     private void UpdateSwipeSprite(Vector2 localPos)
     {
         swipeSprite.localPosition = localPos;
 
-        float dy = localPos.y - lastLocalY;
-        if (Mathf.Abs(dy) >= flipDeadZone)
+        Vector2 delta = localPos - lastDirectionPoint;
+        if (delta.magnitude >= flipDeadZone)
         {
-            SetSpriteFlip(dy > 0f ? 1f : -1f);
-            lastLocalY = localPos.y;
+            targetAngle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg + rotationOffset;
+            lastDirectionPoint = localPos;
         }
-    }
-
-    private void SetSpriteFlip(float signY)
-    {
         RectTransform target = swipeTargetSprite != null ? swipeTargetSprite : swipeSprite;
-        Vector3 s = target.localScale;
-        s.x = Mathf.Abs(s.x) * signY;
-        target.localScale = s;
+        Quaternion goal = Quaternion.Euler(0f, 0f, targetAngle);
+        target.localRotation = rotationSmooth <= 0f ? goal : 
+            Quaternion.Slerp(target.localRotation, goal, Time.deltaTime * rotationSmooth);
+        
+        Vector2 insectScreenPos = insectIconRect.position;
+
+        for (int i = 0; i < currentPoints.Count - 1; i++)
+        {
+            float dist = DistancePointToSegment(insectScreenPos, currentPoints[i], currentPoints[i + 1]);
+            if (dist <= swipeHitRadius)
+            {
+                Success();
+                return;
+            }
+        }
     }
 
     private bool UseNetSprite() =>
@@ -339,17 +356,7 @@ public class MiniGameUI : MonoBehaviour
             return;
         }
 
-        Vector2 insectScreenPos = insectIconRect.position;
-
-        for (int i = 0; i < currentPoints.Count - 1; i++)
-        {
-            float dist = DistancePointToSegment(insectScreenPos, currentPoints[i], currentPoints[i + 1]);
-            if (dist <= swipeHitRadius)
-            {
-                Success();
-                return;
-            }
-        }
+        
         CheckFail();
     }
 
@@ -417,4 +424,9 @@ public class MiniGameUI : MonoBehaviour
 
     private void Success() => miniGameManager?.OnMiniGameSuccess();
     private void Fail() => miniGameManager?.OnMiniGameFailed();
+
+    public void OnDrawGizmos()
+    {
+        Gizmos.DrawCube(swipeTargetSprite.position,  new Vector3(10f, swipeHitRadius, 10f));
+    }
 }
