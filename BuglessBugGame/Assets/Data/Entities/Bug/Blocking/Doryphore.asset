@@ -138,3 +138,10 @@ MonoBehaviour:
     organicVariation: 2.98
     rotationOffset: -90
     rotationSpeed: 12
+  insectFlyData:
+    directionChangeInterval: {x: 0.8, y: 2.5}
+    maxTurnAngle: 120
+    turnSpeed: 180
+    screenMargin: 80
+    pauseIntervalRange: {x: 1.5, y: 3.5}
+    pauseDurationRange: {x: 0.4, y: 1}
