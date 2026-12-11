@@ -1,8 +1,13 @@
+using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
+[RequireComponent(typeof(InsectStamina))]
 public class FlyingAI : InsectBase
 {
+    private InsectStamina stamina;
     private float wavePhase;
     private float noiseSeed;
     private Vector2 currentMoveDirection;
@@ -11,8 +16,6 @@ public class FlyingAI : InsectBase
     private bool hasEscaped;
     private bool caugth;
     private bool fleeDirectionSet;
-    private float staminaProgress;
-    private float currentStamina;
 
     // Pauses
     private bool isPaused;
@@ -26,7 +29,6 @@ public class FlyingAI : InsectBase
         hasEscaped = false;
         caugth = false;
         fleeDirectionSet = false;
-        staminaProgress = 0f;
         noiseSeed = Random.Range(0f, 100f);
         wavePhase = Random.Range(0f, Mathf.PI * 2f);
 
@@ -39,6 +41,22 @@ public class FlyingAI : InsectBase
         ScheduleNextDirectionChange();
 
         UpdateRotation(instant: true);
+
+        if (stamina == null) stamina = GetComponent<InsectStamina>();
+        stamina.OnDepleted -= HandleStaminaDepleted;
+        stamina.OnDepleted += HandleStaminaDepleted;
+        stamina.Begin(data.insectBlockingData.staminaInsect);
+    }
+
+    private void HandleStaminaDepleted()
+    {
+        if (hasEscaped || caugth || isFleeing) return;
+        miniGameManager?.OnMiniGameFailed();
+    }
+
+    private void OnDestroy()
+    {
+        if (stamina != null) stamina.OnDepleted -= HandleStaminaDepleted;
     }
 
     private void FixedUpdate()
@@ -46,7 +64,11 @@ public class FlyingAI : InsectBase
         if (hasEscaped) return;
         if (caugth) return;
 
-        if (!isFleeing)
+        if (isFleeing)
+        {
+            if (stamina.IsRunning) stamina.Stop();
+        }
+        else
         {
             UpdatePause();
 
@@ -55,14 +77,10 @@ public class FlyingAI : InsectBase
                 UpdateWanderDirection();
                 InsectMovements();
             }
-
-            var ui = miniGameManager.currentMiniGameUI;
-            
-            if (ui != null && ui.staminaPreview != null)
-                ui.staminaPreview.value = currentStamina;
         }
 
         UpdateRotation();
+
         if (isFleeing && IsOutsideScreen())
         {
             hasEscaped = true;
@@ -160,6 +178,7 @@ public class FlyingAI : InsectBase
 
     #endregion
 
+    //Mouvements de l'insect
     public override void InsectMovements()
     {
         var blockingData = miniGameManager.currentInsect._insectPicked.insectBlockingData;
@@ -174,7 +193,7 @@ public class FlyingAI : InsectBase
 
         float curveMultiplier = 1f;
         if (blockingData.speedVariations != null && blockingData.speedVariations.length > 0)
-            curveMultiplier = Mathf.Max(0f, blockingData.speedVariations.Evaluate(staminaProgress));
+            curveMultiplier = Mathf.Max(0f, blockingData.speedVariations.Evaluate(stamina.Progress));
 
         float stepDistance = data.bugSpeed * curveMultiplier * Time.fixedDeltaTime;
 
@@ -194,6 +213,7 @@ public class FlyingAI : InsectBase
         insectTransform.anchoredPosition = pos;
     }
 
+    //rotation selon la direction de l'insect
     private void UpdateRotation(bool instant = false)
     {
         Vector2 lookDir = isFleeing ? direction : currentMoveDirection;
@@ -214,6 +234,7 @@ public class FlyingAI : InsectBase
         }
     }
 
+    //rotate le sprite de l'insecte
     private Vector2 RotateVector(Vector2 v, float degrees)
     {
         float rad = degrees * Mathf.Deg2Rad;
@@ -221,4 +242,5 @@ public class FlyingAI : InsectBase
         float sin = Mathf.Sin(rad);
         return new Vector2(v.x * cos - v.y * sin, v.x * sin + v.y * cos);
     }
+    
 }

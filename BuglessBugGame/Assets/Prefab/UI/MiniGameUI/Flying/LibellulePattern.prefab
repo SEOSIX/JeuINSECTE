@@ -435,6 +435,7 @@ GameObject:
   - component: {fileID: 7843396214219374481}
   - component: {fileID: 8922225667636996325}
   - component: {fileID: 4599566792245217253}
+  - component: {fileID: 244416189015614882}
   m_Layer: 0
   m_Name: LibellulePattern
   m_TagString: Untagged
@@ -490,12 +491,14 @@ MonoBehaviour:
   hideSpot: []
   staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 3409572194180287857}
-  swipeHitRadius: 75
   flipDeadZone: 10
   swipeSprite: {fileID: 3346420575508263150}
   swipeTargetSprite: {fileID: 2176170216777970016}
   rotationOffset: 0
   rotationSmooth: 30
+  netLineLength: 311.01
+  netLineForwardOffset: 0
+  insectDetectRadius: 80.3
   netImage: {fileID: 0}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
@@ -525,6 +528,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   circleClosureThreshold: 50
   minCirclePoints: 10
+  showGizmos: 1
+  insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
+  lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  arrowGizmoColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &4599566792245217253
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -539,6 +546,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ButterflyAI
   insectTransform: {fileID: 5133680740882570631}
   coefFuite: 2
+--- !u!114 &244416189015614882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5850878375986154784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce1a477b4d15405687949370f1611ec8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InsectStamina
 --- !u!1 &6631971447052257501
 GameObject:
   m_ObjectHideFlags: 0

@@ -127,10 +127,8 @@ public class MiniGameManager : MonoBehaviour
 
         // Réouverture sur le jeu principal
         yield return TransitionManager.Instance.IrisIn();
-        
-        //TODO action pour jouer animation de getting
 
-        if (isSucceced)
+        if (isSucceced && !_currentInsectData.isUnlocked)
         {
             isSucceced = false;
             
