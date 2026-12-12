@@ -110,7 +110,7 @@ public class MiniGameUI : MonoBehaviour
 
         currentStamina = GetComponent<InsectStamina>();
         bool hasStamina = currentStamina != null && staminaPreview != null 
-                                                 && bug.insectBlockingData.staminaInsect == 0f;
+                                                 && bug.insectBlockingData.staminaInsect > 0f;
 
         if (staminaPreview != null)
             staminaPreview.gameObject.SetActive(hasStamina);
@@ -166,7 +166,6 @@ public class MiniGameUI : MonoBehaviour
         if (isCatching) return;
         if (aiMovements != null && aiMovements.isHidden) return;
         HandleInput();
-        //tryCountTxt.text = $"essais restant : {currentTryCount}";
     }
 
     private void RefreshStaminaUI(float current, float max)
@@ -282,12 +281,15 @@ public class MiniGameUI : MonoBehaviour
     {
         if (miniGameManager.loseCoroutine != null) return;
 
-        currentTryCount--;
-        tryCountTxt.text = $"essais restant : {currentTryCount}";
-        if (currentTryCount <= 0)
+        if (miniGameManager.currentInsect._insectPicked.insectBlockingData.staminaInsect <= 0)
         {
-            tryCountTxt.enabled = false;
-            Fail();
+            currentTryCount--;
+            tryCountTxt.text = $"essais restant : {currentTryCount}";
+            if (currentTryCount <= 0)
+            {
+                tryCountTxt.enabled = false;
+                Fail();
+            }
         }
     }
     
