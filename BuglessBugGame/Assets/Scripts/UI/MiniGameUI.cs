@@ -79,8 +79,6 @@ public class MiniGameUI : MonoBehaviour
     private Vector2 prevNetPos;
     private Vector2 prevInsectPos;
     
-    public UILineDrawer LineDrawer => lineDrawer;
-    public RectTransform DrawingArea => drawingArea;
     [HideInInspector] public static int currentTryCount;
     //Insect AI types
     public InsectBase aiMovements { get; private set; }
@@ -95,6 +93,9 @@ public class MiniGameUI : MonoBehaviour
     public TextMeshProUGUI countTryText => tryCountTxt;
     
     private Vector2 InsectLocalPos => drawingArea.InverseTransformPoint(insectIconRect.position);
+    public UILineDrawer LineDrawer => lineDrawer;
+    public RectTransform DrawingArea => drawingArea;
+    public bool IsDrawing => isDrawing;
 
     public void Init(MiniGameManager manager, InsectData bug)
     {

@@ -21,6 +21,8 @@ public class BlockInsectAI : InsectBase
         base.Init();
         TryCacheReferences();
 
+        stamina = GetComponent<InsectStamina>();
+
         hasEscaped = false;
         caugth = false;
         noiseSeed = Random.Range(0f, 100f);
@@ -186,13 +188,14 @@ public class BlockInsectAI : InsectBase
         if (ui != null) StartCoroutine(ui.NetCatchCoroutine());
         else miniGameManager.OnMiniGameSuccess();
     }
-
     
-    //CheckForLine in front of insect
-    // TODO besoin de revoir le check uniquement quand la ligne est posée
     private bool CheckLineInFront(float stepLength)
     {
         if (!TryCacheReferences() || !lineDrawer.HasActiveLine)
+            return false;
+        
+        var ui = miniGameManager.currentMiniGameUI;
+        if (ui == null || ui.IsDrawing)
             return false;
 
         RectTransform lineRect = lineDrawer.rectTransform;
