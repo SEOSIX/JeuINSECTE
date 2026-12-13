@@ -47,16 +47,36 @@ public class InsectData : ScriptableObject
 [Serializable]
 public class InsectHideData
 {
-    [Range(0f, 1f)]public float changeDirectionPercentage;
+    [Range(0f, 1f)] public float changeDirectionPercentage;
     public float hideTime;
     public float hideChance;
-    public float stopTime;
+
+    [Header("Organic moves")]
+    public float organicVariation = 0.5f;
+    [Tooltip("Zigzag oscillation speed")]
+    public float zigzagFrequency = 3f;
+    [Tooltip("Zigzag amplitude in degrees")]
+    public float zigzagAmplitude = 25f;
+    [Tooltip("Zigzag amplitude multiplier while the insect is heading to a hiding spot")]
+    [Range(0f, 1f)] public float hideZigzagFactor = 0.3f;
+    [Tooltip("Speed curve played in a loop (X = 0..1 over speedCycleDuration)")]
+    public AnimationCurve speedVariations = AnimationCurve.Linear(0f, 1f, 1f, 1f);
+    public float speedCycleDuration = 2f;
+
+    [Header("Turning")]
+    [Tooltip("Turn speed (degrees/s) toward the new direction")]
+    public float turnSpeed = 180f;
+
+    [Header("Visual rotation")]
+    public bool rotateToDirection = true;
+    public float rotationOffset = 0f;
+    public float rotationSpeed = 8f;
 }
 
 [Serializable]
 public class InsectFlyData
 {
-    [Header("Errance")]
+    [Header("Direcion variation")]
     public Vector2 directionChangeInterval = new Vector2(0.8f, 2.5f);
     public float maxTurnAngle = 120f;// écart max d'un nouveau cap par rapport au cap actuel
     public float turnSpeed = 180f;
