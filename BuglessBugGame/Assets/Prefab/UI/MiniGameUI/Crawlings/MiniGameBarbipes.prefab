@@ -180,7 +180,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   circleClosureThreshold: 200
-  minCirclePoints: 75
+  minCirclePoints: 10
   showGizmos: 1
   insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
   lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}

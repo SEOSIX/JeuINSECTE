@@ -290,10 +290,14 @@ MonoBehaviour:
   - {fileID: 4045102696541022982}
   staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 6026120769206166874}
-  swipeHitRadius: 40
   flipDeadZone: 10
   swipeSprite: {fileID: 0}
   swipeTargetSprite: {fileID: 0}
+  rotationOffset: 0
+  rotationSmooth: 0
+  netLineLength: 0
+  netLineForwardOffset: 0
+  insectDetectRadius: 0
   netImage: {fileID: 2158484674578551036}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
@@ -322,7 +326,11 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   circleClosureThreshold: 200
-  minCirclePoints: 75
+  minCirclePoints: 10
+  showGizmos: 1
+  insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
+  lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  arrowGizmoColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!222 &343543356304754656
 CanvasRenderer:
   m_ObjectHideFlags: 0

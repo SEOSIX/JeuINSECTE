@@ -138,10 +138,14 @@ MonoBehaviour:
   - {fileID: 519059198042156874}
   staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 6026120769206166874}
-  swipeHitRadius: 40
   flipDeadZone: 10
   swipeSprite: {fileID: 0}
   swipeTargetSprite: {fileID: 0}
+  rotationOffset: 0
+  rotationSmooth: 0
+  netLineLength: 0
+  netLineForwardOffset: 0
+  insectDetectRadius: 0
   netImage: {fileID: 8367009768045728502}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
@@ -180,6 +184,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   circleClosureThreshold: 200
   minCirclePoints: 10
+  showGizmos: 1
+  insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
+  lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  arrowGizmoColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!222 &343543356304754656
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1143,7 +1151,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -3, y: 222}
+  m_AnchoredPosition: {x: -319, y: -81}
   m_SizeDelta: {x: 174.1678, y: 174.1678}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7440062958745456226

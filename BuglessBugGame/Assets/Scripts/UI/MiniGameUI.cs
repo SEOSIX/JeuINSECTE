@@ -233,6 +233,8 @@ public class MiniGameUI : MonoBehaviour
         switch (typeCatch)
         {
             case InsectData.TypeCatch.DrawCircle:
+                if (currentLocalPoints.Count >= minCirclePoints)
+                    CheckFail();
                 CheckCircle();
                 break;
         }
