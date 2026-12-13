@@ -17,5 +17,3 @@ MonoBehaviour:
     insectChanceSpawn: 0.4
   - insectData: {fileID: 11400000, guid: bdee23dc84f7fdd4b9fc4aa279ada3f9, type: 2}
     insectChanceSpawn: 0.3
-  - insectData: {fileID: 11400000, guid: 018326507c387bd49b4ff09323ecdf8a, type: 2}
-    insectChanceSpawn: 0.3
