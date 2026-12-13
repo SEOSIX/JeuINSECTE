@@ -91,6 +91,7 @@ GameObject:
   - component: {fileID: 2353052688873501013}
   - component: {fileID: 343543356304754656}
   - component: {fileID: 4272126016674177679}
+  - component: {fileID: 5500129261180112459}
   m_Layer: 0
   m_Name: BlockingPatternCoccinelle
   m_TagString: Untagged
@@ -114,10 +115,10 @@ RectTransform:
   - {fileID: 6051454601731341775}
   - {fileID: 7331000014497779288}
   - {fileID: 8328739936476250610}
-  - {fileID: 4175102602657193360}
   - {fileID: 7768477527333847901}
   - {fileID: 3401051529589043908}
   - {fileID: 1351019101464682634}
+  - {fileID: 4175102602657193360}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -202,7 +203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MiniGameUI
   miniGameType: 3
   catchType: 1
-  tryCountTxt: {fileID: 739963945671090636}
+  tryCountTxt: {fileID: 0}
   insectIconRect: {fileID: 7331000014497779288}
   lineDrawer: {fileID: 5026399632722544364}
   drawingArea: {fileID: 1383743099299724062}
@@ -216,10 +217,14 @@ MonoBehaviour:
   - {fileID: 0}
   staminaPreview: {fileID: 376970197719943891}
   loseInsectGo: {fileID: 6026120769206166874}
-  swipeHitRadius: 40
   flipDeadZone: 10
   swipeSprite: {fileID: 0}
   swipeTargetSprite: {fileID: 0}
+  rotationOffset: 0
+  rotationSmooth: 0
+  netLineLength: 0
+  netLineForwardOffset: 0
+  insectDetectRadius: 0
   netImage: {fileID: 8328739936476250610}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
@@ -249,6 +254,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   circleClosureThreshold: 200
   minCirclePoints: 10
+  showGizmos: 1
+  insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
+  lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  arrowGizmoColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!222 &343543356304754656
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -271,7 +280,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BlockInsectAI
   insectTransform: {fileID: 7331000014497779288}
   coefFuite: 2
-  spawnRandomZone: {fileID: 3401051529589043908}
+--- !u!114 &5500129261180112459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008587590516538932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce1a477b4d15405687949370f1611ec8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InsectStamina
 --- !u!1 &1928705202231719902
 GameObject:
   m_ObjectHideFlags: 0
@@ -918,12 +938,12 @@ GameObject:
   - component: {fileID: 7553309751690918682}
   - component: {fileID: 739963945671090636}
   m_Layer: 0
-  m_Name: TryCount
+  m_Name: ExplanationTitle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4175102602657193360
 RectTransform:
   m_ObjectHideFlags: 0
@@ -940,7 +960,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -40, y: -43}
+  m_AnchoredPosition: {x: -227, y: -43}
   m_SizeDelta: {x: 319.8575, y: 79.9644}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &7553309751690918682
@@ -971,7 +991,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'essais restant - '
+  m_text: "Emp\xEAche l'insecte de sortir de l'\xE9cran "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -998,7 +1018,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 47
+  m_fontSize: 45.85
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1037,7 +1057,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: -442.20972, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
