@@ -343,8 +343,9 @@ public class MiniGameUI : MonoBehaviour
     {
         if (typeCatch != InsectData.TypeCatch.DrawCircle) return;
 
-        if (currentPoints.Count < minCirclePoints || insectIconRect == null)
+        if (currentLocalPoints.Count < minCirclePoints || insectIconRect == null)
         {
+            Debug.Log($"fail A : points={currentLocalPoints.Count}");
             CheckFail();
             ResetDrawing();
             return;
@@ -353,16 +354,20 @@ public class MiniGameUI : MonoBehaviour
         float distStartEnd = Vector2.Distance(currentPoints[0], currentPoints[^1]);
         if (distStartEnd > circleClosureThreshold)
         {
+            Debug.Log($"fail B : distStartEnd={distStartEnd}");
             CheckFail();
             ResetDrawing();
             return;
         }
-        insectScreenPos = insectIconRect.position / 2f;
 
-        if (IsPointInsidePolygon(insectScreenPos, currentPoints))
+        Vector2 insectPos = InsectLocalPos;
+        if (IsPointInsidePolygon(insectPos, currentLocalPoints))
+        {
             StartCoroutine(NetCatchCoroutine());
+        }
         else
         {
+            Debug.Log($"fail C : insect={insectPos}, first={currentLocalPoints[0]}");
             CheckFail();
             ResetDrawing();
         }
@@ -388,22 +393,7 @@ public class MiniGameUI : MonoBehaviour
     #endregion
 
     #region Swipe
-
-    private void CheckSwipe()
-    {
-        if (typeCatch != InsectData.TypeCatch.Swipe) return;
-
-        if (currentPoints.Count < 2 || insectIconRect == null)
-        {
-            ResetDrawing();
-            CheckFail();
-            return;
-        }
-
-        
-        CheckFail();
-    }
-
+    
     private void CheckNetLine()
     {
         if (insectIconRect == null || currentLocalPoints.Count < 2) return;

@@ -35,7 +35,7 @@ MonoBehaviour:
   insectBlockingData:
     rayDistance: 80
     bounceConeAngle: 45
-    staminaInsect: 7
+    staminaInsect: 0
     speedVariations:
       serializedVersion: 2
       m_Curve: []

@@ -496,9 +496,9 @@ MonoBehaviour:
   swipeTargetSprite: {fileID: 2176170216777970016}
   rotationOffset: 0
   rotationSmooth: 30
-  netLineLength: 311.01
+  netLineLength: 306.54
   netLineForwardOffset: 0
-  insectDetectRadius: 80.3
+  insectDetectRadius: 70.1
   netImage: {fileID: 0}
   netDuration: 0.6
   netWaitAfterAnim: 0.5

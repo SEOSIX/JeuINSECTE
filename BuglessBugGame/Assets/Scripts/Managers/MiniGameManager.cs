@@ -131,6 +131,7 @@ public class MiniGameManager : MonoBehaviour
         if (isSucceced && !_currentInsectData.isUnlocked)
         {
             isSucceced = false;
+            _currentInsectData.isUnlocked = true;
             
             gm.player._rb.rotation = Quaternion.Euler(0f, 245f, 0f);
             gm.player.animationManager.SetGetInsect(true);
