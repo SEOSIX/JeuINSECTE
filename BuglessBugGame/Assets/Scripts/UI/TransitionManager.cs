@@ -22,8 +22,6 @@ public class TransitionManager : MonoBehaviour
 
     void Awake()
     {
-        if (instance != null && instance != this) { Destroy(gameObject); return; }
-        instance = this;
         DontDestroyOnLoad(gameObject);
 
         canvas = new GameObject("IrisCanvas", typeof(Canvas), typeof(GraphicRaycaster));

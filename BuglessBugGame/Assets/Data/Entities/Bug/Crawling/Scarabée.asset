@@ -16,12 +16,11 @@ MonoBehaviour:
   insectDescription:
   - "Un col\xE9opt\xE8re dot\xE9 d\u2019un exosquelette r\xE9sistant.\r\nIl poss\xE8de
     une imposante corne dont il se sert pour posser ses rivaux par-dessus les troncs
-    d'arbre o\xF9 on peut l'apercevoir."
-  insectTypeIcon: {fileID: 0}
+    d'arbre."
   insectIcon: {fileID: 21300000, guid: 922da4bdd85a17d49acd02f90e175537, type: 3}
   insectPrefab: {fileID: 0}
   catchCount: 0
-  isUnlocked: 0
+  isUnlocked: 1
   coinValueOnResell: 5
   catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: c286d7ed90900da4d9c0e19b3f38db27, type: 3}
   bugSpeed: 467.2
@@ -36,7 +35,7 @@ MonoBehaviour:
   insectBlockingData:
     rayDistance: 80
     bounceConeAngle: 45
-    staminaInsect: 0
+    staminaInsect: 7
     speedVariations:
       serializedVersion: 2
       m_Curve: []
@@ -48,10 +47,3 @@ MonoBehaviour:
     organicVariation: 0.35
     rotationOffset: -90
     rotationSpeed: 12
-  insectFlyData:
-    directionChangeInterval: {x: 0.8, y: 2.5}
-    maxTurnAngle: 120
-    turnSpeed: 180
-    screenMargin: 80
-    pauseIntervalRange: {x: 1.5, y: 3.5}
-    pauseDurationRange: {x: 0.4, y: 1}

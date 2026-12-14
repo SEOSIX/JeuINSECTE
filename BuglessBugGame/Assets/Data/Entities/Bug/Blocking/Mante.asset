@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f77218dc579aaa5439df1d39344dfb8d, type: 3}
+  m_Name: Mante
+  m_EditorClassIdentifier: Assembly-CSharp::InsectData
+  insectName: Mante religieuse
+  insectDescription:
+  - "Un insecte souple et gracieux, r\xE9put\xE9e pour d\xE9vorer ses pairs masculins.
+    On dit de cet insecte qu'il est pieux."
+  insectIcon: {fileID: 3407487874569032938, guid: 9e74dd7b77a99fd49a77810b4f364aa7, type: 3}
+  insectPrefab: {fileID: 0}
+  catchCount: 0
+  isUnlocked: 1
+  coinValueOnResell: 5
+  catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: b849ed2fe5887ab47b3e610c961128b3, type: 3}
+  bugSpeed: 300
+  tryCount: 4
+  typeCatch: 1
+  typeMiniGame: 3
+  insectHideData:
+    changeDirectionPercentage: 0.51
+    hideTime: 1.02
+    hideChance: 4.88
+    stopTime: 0
+  insectBlockingData:
+    rayDistance: 80
+    bounceConeAngle: 45
+    staminaInsect: 20
+    speedVariations:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 7.5488358
+        outSlope: 7.5488358
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.0661948
+        value: 0.4996937
+        inSlope: 5.472202
+        outSlope: 5.472202
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.35666496
+        outWeight: 0.11655246
+      - serializedVersion: 3
+        time: 0.88583326
+        value: 2.9928775
+        inSlope: -0.71780246
+        outSlope: -0.71780246
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.03188035
+        outWeight: 0.7552979
+      - serializedVersion: 3
+        time: 1.0000947
+        value: 0.0029482841
+        inSlope: -26.16745
+        outSlope: -26.16745
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    zigzagAmplitude: 15
+    zigzagFrequency: 2
+    organicVariation: 0.3
+    rotationOffset: -90
+    rotationSpeed: 5
