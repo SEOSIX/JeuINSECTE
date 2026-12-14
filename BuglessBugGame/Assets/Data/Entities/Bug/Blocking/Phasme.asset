@@ -31,7 +31,39 @@ MonoBehaviour:
     changeDirectionPercentage: 0
     hideTime: 0
     hideChance: 0
-    stopTime: 0
+    organicVariation: 0.5
+    zigzagFrequency: 3
+    zigzagAmplitude: 25
+    hideZigzagFactor: 0.3
+    speedVariations:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    speedCycleDuration: 2
+    turnSpeed: 180
+    rotateToDirection: 1
+    rotationOffset: 0
+    rotationSpeed: 8
   insectBlockingData:
     rayDistance: 80
     bounceConeAngle: 45
