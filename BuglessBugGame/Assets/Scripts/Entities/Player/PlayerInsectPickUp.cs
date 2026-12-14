@@ -24,13 +24,14 @@ public class PlayerInsectPickUp : MonoBehaviour
         
         LastPickedInsect = insect;
         LastPickedInsectCount = count;
-        if (insect.isUnlocked)
+        if (!insect.isUnlocked)
+            insect.isUnlocked = true;
+        else
         {
             inventoryData.coinsCount += insect.coinValueOnResell;
             Debug.Log(inventoryData.coinsCount);
             return;
         }
-        
         Debug.Log(LastPickedInsect);
         
         List<InsectSlot> insects = inventoryData.insects;

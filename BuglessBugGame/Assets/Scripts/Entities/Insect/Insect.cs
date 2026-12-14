@@ -1,7 +1,7 @@
-using System.Collections;
+using System;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 namespace GamePlayCore
@@ -10,43 +10,23 @@ namespace GamePlayCore
     {
         [Header("Item")]
         public InsectSpot spotInsect;
-
+        
         [Header("Visual")]
         public GameObject vfx;
-
-        [Header("UI")]
-        [SerializeField] private Button catchButton;
-        [SerializeField] private float catchDelay = 0.7f;
 
         [Header("Detection")]
         [SerializeField] private float detectionRadius = 5f;
         [SerializeField] private LayerMask playerLayer;
 
         private bool isInside;
-        private bool isCatching;
+        private bool isAimedAt;
         private bool wasPlayerInSphere;
-        private Coroutine catchCoroutine;
-
+        
         [HideInInspector] public InsectData _insectPicked;
         private static readonly List<InsectData> _candidates = new List<InsectData>();
         private static readonly Collider[] _overlapBuffer = new Collider[8];
 
-        private void Start()
-        {
-            if (catchButton != null)
-            {
-                catchButton.onClick.AddListener(OnCatchButtonClicked);
-                catchButton.gameObject.SetActive(false);
-            }
-        }
-
-        private void OnDestroy()
-        {
-            if (catchButton != null)
-                catchButton.onClick.RemoveListener(OnCatchButtonClicked);
-        }
-
-        private void Update()
+        void Update()
         {
             CheckForInteract();
             DetectionInsect();
@@ -69,7 +49,6 @@ namespace GamePlayCore
             return _insectPicked;
         }
 
-        // Interaction via input (clavier / manette)
         private void CheckForInteract()
         {
             if (GameManager.instance.player.isInteracted && isInside)
@@ -77,57 +56,19 @@ namespace GamePlayCore
                 GameManager.instance.M_MiniGameManager.DetectForInteraction(this);
             }
         }
-
-        // Interaction via le bouton de CET insecte
-        private void OnCatchButtonClicked()
-        {
-            if (isCatching || !isInside) return;
-            catchCoroutine = StartCoroutine(CatchRoutine());
-        }
-
-        private IEnumerator CatchRoutine()
-        {
-            isCatching = true;
-
-            Player player = GameManager.instance.player;
-            player.animationManager.SetCatch();
-
-            yield return new WaitForSeconds(catchDelay);
-
-            // Le joueur est peut-être sorti de la zone pendant l'animation
-            if (isInside)
-                GameManager.instance.M_MiniGameManager.DetectForInteraction(this);
-
-            isCatching = false;
-            catchCoroutine = null;
-        }
-
+        
         private void OnTriggerEnter(Collider other)
         {
             if (!other.CompareTag("Player")) return;
-
-            GameManager.instance.player.isInteracted = false;
+            Player player = GameManager.instance.player;
+            player.isInteracted = false;
             isInside = true;
-
-            if (catchButton != null)
-                catchButton.gameObject.SetActive(true);
         }
 
         private void OnTriggerExit(Collider other)
         {
-            if (!other.CompareTag("Player")) return;
-
+            if (!other.CompareTag("Player")) return; 
             isInside = false;
-
-            if (catchCoroutine != null)
-            {
-                StopCoroutine(catchCoroutine);
-                catchCoroutine = null;
-                isCatching = false;
-            }
-
-            if (catchButton != null)
-                catchButton.gameObject.SetActive(false);
         }
 
         private void DetectionInsect()
@@ -146,7 +87,9 @@ namespace GamePlayCore
 
             if (playerInSphere && !wasPlayerInSphere)
             {
-                
+#if UNITY_ANDROID || UNITY_IOS
+                Handheld.Vibrate();
+#endif
             }
 
             wasPlayerInSphere = playerInSphere;
