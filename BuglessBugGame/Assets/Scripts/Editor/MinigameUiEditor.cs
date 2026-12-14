@@ -15,11 +15,28 @@ public class MiniGameUiEditor : Editor
     private SerializedProperty loseInsectGo;
 
     private SerializedProperty hideSpot;
-
-    private SerializedProperty swipeHitRadius;
+    private SerializedProperty sliderStamina;
+    private SerializedProperty insectDetectRadius;
+    private SerializedProperty netLineLength;
+    private SerializedProperty netLineForwardOffset;
+    private SerializedProperty flipDeadZone;
+    private SerializedProperty swipeSprite;
+    private SerializedProperty swipeTargetSprite;
+    private SerializedProperty rotationOffset;
+    private SerializedProperty rotationSmooth;
+    
+    private SerializedProperty netImage;
+    private SerializedProperty netDuration;
+    private SerializedProperty netWaitAfterAnim;
+    private SerializedProperty netCurve;
 
     private SerializedProperty circleClosureThreshold;
     private SerializedProperty minCirclePoints;
+
+    private SerializedProperty showGizmos;
+    private SerializedProperty insectGizmoColor;
+    private SerializedProperty lineGizmoColor;
+    private SerializedProperty arrowGizmoColor;
 
     private void OnEnable()
     {
@@ -32,13 +49,31 @@ public class MiniGameUiEditor : Editor
         drawingArea = serializedObject.FindProperty("drawingArea");
         canvas = serializedObject.FindProperty("canvas");
         loseInsectGo = serializedObject.FindProperty("loseInsectGo");
-
         hideSpot = serializedObject.FindProperty("hideSpot");
+        sliderStamina = serializedObject.FindProperty("staminaPreview");
 
-        swipeHitRadius = serializedObject.FindProperty("swipeHitRadius");
+        netImage = serializedObject.FindProperty("netImage");
+        netDuration = serializedObject.FindProperty("netDuration");
+        netWaitAfterAnim = serializedObject.FindProperty("netWaitAfterAnim");
+        netCurve = serializedObject.FindProperty("netCurve");
+
+        flipDeadZone = serializedObject.FindProperty("flipDeadZone");
+        swipeSprite = serializedObject.FindProperty("swipeSprite");
+        swipeTargetSprite = serializedObject.FindProperty("swipeTargetSprite");
+        rotationSmooth = serializedObject.FindProperty("rotationSmooth");
+        rotationOffset = serializedObject.FindProperty("rotationOffset");
+
+        netLineLength = serializedObject.FindProperty("netLineLength");
+        netLineForwardOffset = serializedObject.FindProperty("netLineForwardOffset");
+        insectDetectRadius = serializedObject.FindProperty("insectDetectRadius");
 
         circleClosureThreshold = serializedObject.FindProperty("circleClosureThreshold");
         minCirclePoints = serializedObject.FindProperty("minCirclePoints");
+
+        showGizmos = serializedObject.FindProperty("showGizmos");
+        insectGizmoColor = serializedObject.FindProperty("insectGizmoColor");
+        lineGizmoColor = serializedObject.FindProperty("lineGizmoColor");
+        arrowGizmoColor = serializedObject.FindProperty("arrowGizmoColor");
     }
 
     public override void OnInspectorGUI()
@@ -57,9 +92,20 @@ public class MiniGameUiEditor : Editor
         EditorGUILayout.PropertyField(drawingArea);
         EditorGUILayout.PropertyField(canvas);
         EditorGUILayout.PropertyField(loseInsectGo);
+        EditorGUILayout.PropertyField(sliderStamina);
 
         DrawMiniGameTypeFields();
         DrawCatchTypeFields();
+
+        EditorGUILayout.Space(6);
+        EditorGUILayout.LabelField("Gizmos", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(showGizmos);
+        if (showGizmos.boolValue)
+        {
+            EditorGUILayout.PropertyField(insectGizmoColor);
+            EditorGUILayout.PropertyField(lineGizmoColor);
+            EditorGUILayout.PropertyField(arrowGizmoColor);
+        }
 
         serializedObject.ApplyModifiedProperties();
     }
@@ -102,8 +148,16 @@ public class MiniGameUiEditor : Editor
         if (IsEnum(catchType, nameof(InsectData.TypeCatch.Swipe)))
         {
             EditorGUILayout.Space(6);
-            EditorGUILayout.LabelField("Swipe Settings", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(swipeHitRadius);
+            EditorGUILayout.PropertyField(swipeSprite);
+            EditorGUILayout.PropertyField(swipeTargetSprite);
+            EditorGUILayout.PropertyField(rotationSmooth);
+            EditorGUILayout.PropertyField(rotationOffset);
+            EditorGUILayout.PropertyField(flipDeadZone);
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.PropertyField(netLineLength);
+            EditorGUILayout.PropertyField(netLineForwardOffset);
+            EditorGUILayout.PropertyField(insectDetectRadius);
         }
         else if (IsEnum(catchType, nameof(InsectData.TypeCatch.DrawCircle)))
         {
@@ -111,6 +165,16 @@ public class MiniGameUiEditor : Editor
             EditorGUILayout.LabelField("Circle Settings", EditorStyles.boldLabel);
             EditorGUILayout.PropertyField(circleClosureThreshold);
             EditorGUILayout.PropertyField(minCirclePoints);
+
+            EditorGUILayout.Space(6);
+            EditorGUILayout.LabelField("Net Animation", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(netImage);
+            EditorGUILayout.PropertyField(netDuration);
+            EditorGUILayout.PropertyField(netWaitAfterAnim);
+            EditorGUILayout.PropertyField(netCurve);
+
+            if (netImage.objectReferenceValue == null)
+                EditorGUILayout.HelpBox("No net image assigned: the catch animation will throw an error.", MessageType.Warning);
         }
     }
 

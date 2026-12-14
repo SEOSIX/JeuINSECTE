@@ -1,8 +1,15 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using GamePlayCore;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using Quaternion = UnityEngine.Quaternion;
+using Vector2 = UnityEngine.Vector2;
+using Vector3 = UnityEngine.Vector3;
 
 public class MiniGameUI : MonoBehaviour
 {
@@ -12,49 +19,109 @@ public class MiniGameUI : MonoBehaviour
     
     [Header("References")]
     [SerializeField] private TextMeshProUGUI tryCountTxt;
-    [SerializeField] private RectTransform insectIconRect;
+    [SerializeField] public RectTransform insectIconRect;
     [SerializeField] private UILineDrawer lineDrawer;
     [SerializeField] private RectTransform drawingArea;
     [SerializeField] private Canvas canvas;
     [SerializeField] public RectTransform[] hideSpot;
+    [SerializeField] public Slider staminaPreview;
     [SerializeField] public GameObject loseInsectGo;
 
     [Header("Swipe Settings")]
-    [SerializeField] private float swipeHitRadius = 40f;
+    [SerializeField] private float flipDeadZone = 10f;
+    [SerializeField] private RectTransform swipeSprite;
+    [SerializeField] private RectTransform swipeTargetSprite;
+    [SerializeField] private float rotationOffset;
+    [SerializeField] private float rotationSmooth;
+
+    [Header("Net Line")] 
+    [SerializeField] private float netLineLength;
+    [SerializeField] private float netLineForwardOffset = 0f;
+    [SerializeField] private float insectDetectRadius;
+
+    private Vector2 lastDirectionPoint;
+    private float targetAngle;
+    
+    
+    [Header("Net Animation")]
+    [SerializeField] private RectTransform netImage;
+    [SerializeField] private float netDuration = 0.6f;
+    [SerializeField] private float netWaitAfterAnim = 0.5f;
+    [SerializeField] private AnimationCurve netCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
+    
+    private RectTransform netStartPosition;
 
     [Header("Circle Settings")]
     [SerializeField] private float circleClosureThreshold = 50f;
     [SerializeField] private int minCirclePoints = 10;
+    
+    [Header("Gizmos")]
+    [SerializeField] private bool showGizmos = true;
+    [SerializeField] private Color insectGizmoColor = Color.green;
+    [SerializeField] private Color lineGizmoColor = Color.yellow;
+    [SerializeField] private Color arrowGizmoColor = Color.red;
 
     private MiniGameManager miniGameManager;
     private InsectData.TypeCatch typeCatch;
+    private InsectData.TypeMiniGame typeMiniGame;
 
     private Canvas rootCanvas;
     private List<Vector2> currentPoints = new List<Vector2>();
     private List<Vector2> currentLocalPoints = new List<Vector2>();
     private bool isDrawing;
-    
-    public UILineDrawer LineDrawer => lineDrawer;
-    public RectTransform DrawingArea => drawingArea;
-    public BlockInsectAI blockAiMovements { get; private set; }
+    private bool isCatching;
+    private float lastLocalY;
+    private bool isInputLock;
 
+    private Vector2 insectScreenPos;
+    private Vector2 swipeForward;
+    private Vector2 forwardRefPoint;
+    private Vector2 prevNetPos;
+    private Vector2 prevInsectPos;
+    
     [HideInInspector] public static int currentTryCount;
+    //Insect AI types
     public InsectBase aiMovements { get; private set; }
     public HideInsectAI hideAiMovements { get; private set; }
     public LineInsectAI lineAiMovements { get; private set; }
     public JumpingInsect jumpingAiMovements { get; private set; }
+    public FlyingAI flyingAiMovements { get; private set; }
+    public BlockInsectAI blockAiMovements { get; private set; }
+    
+    private InsectStamina currentStamina;
 
     public TextMeshProUGUI countTryText => tryCountTxt;
+    
+    private Vector2 InsectLocalPos => drawingArea.InverseTransformPoint(insectIconRect.position);
+    public UILineDrawer LineDrawer => lineDrawer;
+    public RectTransform DrawingArea => drawingArea;
+    public bool IsDrawing => isDrawing;
 
     public void Init(MiniGameManager manager, InsectData bug)
     {
         miniGameManager = manager;
         typeCatch = bug.typeCatch;
+        miniGameType = bug.typeMiniGame;
+        isInputLock = false;
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
-
+        
         SetupMovements(bug.typeMiniGame);
 
-        tryCountTxt.enabled = true;
+        if (currentStamina != null) currentStamina.OnChanged -= RefreshStaminaUI;
+
+        currentStamina = GetComponent<InsectStamina>();
+        bool hasStamina = currentStamina != null && staminaPreview != null 
+                                                 && bug.insectBlockingData.staminaInsect > 0f;
+
+        if (staminaPreview != null)
+            staminaPreview.gameObject.SetActive(hasStamina);
+
+        if (hasStamina)
+        {
+            staminaPreview.maxValue = bug.insectBlockingData.staminaInsect;
+            staminaPreview.value = staminaPreview.maxValue;
+            currentStamina.OnChanged += RefreshStaminaUI;
+        }
     }
     private void SetupMovements(InsectData.TypeMiniGame type)
     {
@@ -80,6 +147,11 @@ public class MiniGameUI : MonoBehaviour
                 aiMovements = jumpingAiMovements;
                 break;
             
+            case InsectData.TypeMiniGame.Flying :
+                flyingAiMovements = GetComponent<FlyingAI>();
+                aiMovements = flyingAiMovements;
+                break;
+            
             case InsectData.TypeMiniGame.Block:
                 blockAiMovements = GetComponent<BlockInsectAI>();
                 aiMovements = blockAiMovements;
@@ -87,14 +159,25 @@ public class MiniGameUI : MonoBehaviour
         }
 
         if (aiMovements == null)
-            Debug.LogWarning($"MiniGameUI : aucune IA trouvée pour le type {type}", this);
+            Debug.LogWarning($"aucune IA trouvée pour le type {type}", this);
     }
 
     private void Update()
     {
+        if (isCatching) return;
         if (aiMovements != null && aiMovements.isHidden) return;
         HandleInput();
-        tryCountTxt.text = $"essais restant : {currentTryCount}";
+    }
+
+    private void RefreshStaminaUI(float current, float max)
+    {
+        staminaPreview.maxValue = max;
+        staminaPreview.value = current;
+    }
+
+    private void OnDisable()
+    {
+        if (currentStamina != null) currentStamina.OnChanged -= RefreshStaminaUI;
     }
 
     private void HandleInput()
@@ -104,6 +187,12 @@ public class MiniGameUI : MonoBehaviour
 
         Vector2 screenPos = pointer.position.ReadValue();
         bool pressed = pointer.press.isPressed;
+
+        if (isInputLock)
+        {
+            if (!pressed) isInputLock = false;
+            return;
+        }
 
         if (pressed)
         {
@@ -125,7 +214,15 @@ public class MiniGameUI : MonoBehaviour
         currentPoints.Add(startScreenPos);
         AppendLocalPoint(startScreenPos);
 
-        lineDrawer.BeginLine(currentLocalPoints[0]);
+        if (UseNetSprite())
+        {
+            ShowSwipeSprite(currentLocalPoints[0]);
+            BeginNetLine(currentLocalPoints[0]);
+        }
+        else
+        {
+            LineDrawer.BeginLine(currentLocalPoints[0]);
+        }
     }
 
     private void EndInput()
@@ -137,10 +234,9 @@ public class MiniGameUI : MonoBehaviour
         switch (typeCatch)
         {
             case InsectData.TypeCatch.DrawCircle:
+                if (currentLocalPoints.Count >= minCirclePoints)
+                    CheckFail();
                 CheckCircle();
-                break;
-            case InsectData.TypeCatch.Swipe:
-                CheckSwipe();
                 break;
         }
 
@@ -152,7 +248,16 @@ public class MiniGameUI : MonoBehaviour
         currentPoints.Add(screenPos);
         AppendLocalPoint(screenPos);
 
-        lineDrawer.SetPoints(currentLocalPoints);
+        if (UseNetSprite())
+        {
+            UpdateSwipeSprite(currentLocalPoints[^1]);
+        }
+        else
+        {
+            LineDrawer.SetPoints(currentLocalPoints);
+        }
+        if(typeCatch == InsectData.TypeCatch.Swipe)
+            CheckNetLine();
     }
 
     private void AppendLocalPoint(Vector2 screenPos)
@@ -172,20 +277,68 @@ public class MiniGameUI : MonoBehaviour
         currentPoints.Clear();
         currentLocalPoints.Clear();
         lineDrawer.ClearPoints();
+        if(swipeSprite != null) swipeSprite.gameObject.SetActive(false);
     }
 
     private void CheckFail()
     {
         if (miniGameManager.loseCoroutine != null) return;
 
-        currentTryCount--;
-        tryCountTxt.text = $"essais restant : {currentTryCount}";
-        if (currentTryCount <= 0)
+        if (miniGameManager.currentInsect._insectPicked.insectBlockingData.staminaInsect <= 0)
         {
-            tryCountTxt.enabled = false;
-            Fail();
+            currentTryCount--;
+            tryCountTxt.text = $"essais restant : {currentTryCount}";
+            if (currentTryCount <= 0)
+            {
+                tryCountTxt.enabled = false;
+                Fail();
+            }
         }
     }
+    
+    #region Swipe Sprite
+
+    private void ShowSwipeSprite(Vector2 localPos)
+    {
+        swipeSprite.gameObject.SetActive(true);
+        swipeSprite.localPosition = localPos;
+        lastDirectionPoint = localPos;
+    }
+
+    private void BeginNetLine(Vector2 netLocalPos)
+    {
+        swipeForward = Vector2.zero;
+        forwardRefPoint = netLocalPos;
+        prevNetPos = netLocalPos;
+        prevInsectPos = insectIconRect != null ? InsectLocalPos : netLocalPos;
+    }
+
+    private void UpdateSwipeSprite(Vector2 localPos)
+    {
+        swipeSprite.localPosition = localPos;
+
+        Vector2 delta = localPos - lastDirectionPoint;
+        if (delta.magnitude >= flipDeadZone)
+        {
+            targetAngle = Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg + rotationOffset;
+            lastDirectionPoint = localPos;
+        }
+
+        RectTransform target = swipeTargetSprite != null ? swipeTargetSprite : swipeSprite;
+        Quaternion goal = Quaternion.Euler(0f, 0f, targetAngle);
+        target.localRotation = rotationSmooth <= 0f ? goal : 
+            Quaternion.Slerp(target.localRotation, goal, Time.deltaTime * rotationSmooth);
+        float currentRad = (target.localEulerAngles.z - rotationOffset) * Mathf.Deg2Rad;
+        swipeForward = new Vector2(Mathf.Cos(currentRad), Mathf.Sin(currentRad));
+    }
+
+    private bool UseNetSprite() =>
+        swipeSprite != null
+        && lineDrawer.CurrentDrawMode != UILineDrawer.DrawMode.StraightLine
+        && (typeCatch == InsectData.TypeCatch.Swipe
+            || miniGameType == InsectData.TypeMiniGame.Line);
+
+    #endregion
 
     #region DrawCircle
 
@@ -193,8 +346,9 @@ public class MiniGameUI : MonoBehaviour
     {
         if (typeCatch != InsectData.TypeCatch.DrawCircle) return;
 
-        if (currentPoints.Count < minCirclePoints || insectIconRect == null)
+        if (currentLocalPoints.Count < minCirclePoints || insectIconRect == null)
         {
+            Debug.Log($"fail A : points={currentLocalPoints.Count}");
             CheckFail();
             ResetDrawing();
             return;
@@ -203,17 +357,20 @@ public class MiniGameUI : MonoBehaviour
         float distStartEnd = Vector2.Distance(currentPoints[0], currentPoints[^1]);
         if (distStartEnd > circleClosureThreshold)
         {
+            Debug.Log($"fail B : distStartEnd={distStartEnd}");
             CheckFail();
             ResetDrawing();
             return;
         }
 
-        Vector2 insectScreenPos = insectIconRect.position;
-
-        if (IsPointInsidePolygon(insectScreenPos, currentPoints))
-            Success();
+        Vector2 insectPos = InsectLocalPos;
+        if (IsPointInsidePolygon(insectPos, currentLocalPoints))
+        {
+            StartCoroutine(NetCatchCoroutine());
+        }
         else
         {
+            Debug.Log($"fail C : insect={insectPos}, first={currentLocalPoints[0]}");
             CheckFail();
             ResetDrawing();
         }
@@ -239,30 +396,42 @@ public class MiniGameUI : MonoBehaviour
     #endregion
 
     #region Swipe
-
-    private void CheckSwipe()
+    
+    private void CheckNetLine()
     {
-        if (typeCatch != InsectData.TypeCatch.Swipe) return;
+        if (insectIconRect == null || currentLocalPoints.Count < 2) return;
 
-        if (currentPoints.Count < 2 || insectIconRect == null)
+        Vector2 netPos = currentLocalPoints[^1];
+        Vector2 insectPos = InsectLocalPos;
+
+        bool hit = false;
+        if (swipeForward != Vector2.zero)
         {
+            Vector2 forward = swipeForward;
+            Vector2 side = new Vector2(-forward.y, forward.x);
+
+            Vector2 prevLine = prevNetPos + forward * netLineForwardOffset;
+            Vector2 curLine = netPos + forward * netLineForwardOffset;
+        
+            float prevForward = Vector2.Dot(prevInsectPos - prevLine, forward);
+            float currentForward = Vector2.Dot(insectPos - curLine, forward);
+            float lateral = Vector2.Dot(insectPos - curLine, side);
+
+            bool crossFromFront = prevForward > 0f && currentForward <= 0f;
+            bool insideLine = Mathf.Abs(lateral) <= netLineLength * 0.5f + insectDetectRadius;
+        
+            hit = crossFromFront && insideLine;
+        }
+    
+        prevNetPos = netPos;
+        prevInsectPos = insectPos;
+
+        if (hit)
+        {
+            isInputLock = true;
             ResetDrawing();
-            CheckFail();
-            return;
+            Success();
         }
-
-        Vector2 insectScreenPos = insectIconRect.position;
-
-        for (int i = 0; i < currentPoints.Count - 1; i++)
-        {
-            float dist = DistancePointToSegment(insectScreenPos, currentPoints[i], currentPoints[i + 1]);
-            if (dist <= swipeHitRadius)
-            {
-                Success();
-                return;
-            }
-        }
-        CheckFail();
     }
 
     private float DistancePointToSegment(Vector2 point, Vector2 a, Vector2 b)
@@ -278,6 +447,93 @@ public class MiniGameUI : MonoBehaviour
 
     #endregion
 
+    #region FeedBack
+
+    public IEnumerator NetCatchCoroutine()
+    {
+        isCatching = true;
+        ResetDrawing();
+
+        if (aiMovements != null) aiMovements.enabled = false;
+    
+        netImage.gameObject.SetActive(true);
+        Vector2 startPos = netImage.anchoredPosition;
+        Vector2 targetPos = insectIconRect.anchoredPosition;
+        
+        float startAlpha = 0.25f;
+        float targetAlpha = 1f;
+
+        float t = 0f;
+        while (t < netDuration)
+        {
+            t += Time.deltaTime;
+            float k = netCurve.Evaluate(Mathf.Clamp01(t / netDuration));
+            netImage.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
+
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(netWaitAfterAnim);
+        netImage.gameObject.SetActive(false);
+        Success();
+    }
+
+    #endregion
+
     private void Success() => miniGameManager?.OnMiniGameSuccess();
     private void Fail() => miniGameManager?.OnMiniGameFailed();
+    
+    private void OnDrawGizmos()
+    {
+        if (!showGizmos || drawingArea == null) return;
+
+        float scale = drawingArea.lossyScale.x;
+
+        if (insectIconRect != null)
+        {
+            Gizmos.color = insectGizmoColor;
+            Gizmos.DrawWireSphere(insectIconRect.position, insectDetectRadius * scale);
+        }
+
+        Vector3 center;
+        Vector3 fwd;
+
+        if (Application.isPlaying && isDrawing && swipeForward != Vector2.zero && currentLocalPoints.Count > 0)
+        {
+            center = drawingArea.TransformPoint(currentLocalPoints[^1]);
+            fwd = drawingArea.TransformDirection(swipeForward).normalized;
+        }
+        else if (swipeSprite != null)
+        {
+            center = swipeSprite.position;
+            fwd = swipeSprite.right;
+        }
+        else return;
+
+        Vector3 side = new Vector3(-fwd.y, fwd.x, 0f);
+        float half = netLineLength * 0.5f * scale;
+        center += fwd * netLineForwardOffset * scale;
+
+        if (Application.isPlaying && isDrawing && swipeForward != Vector2.zero && currentLocalPoints.Count > 0)
+        {
+            center = drawingArea.TransformPoint(currentLocalPoints[^1]);
+            fwd = drawingArea.TransformDirection(swipeForward).normalized;
+        }
+        else if (swipeSprite != null)
+        {
+            RectTransform target = swipeTargetSprite != null ? swipeTargetSprite : swipeSprite;
+            center = swipeSprite.position;
+            fwd = Quaternion.Euler(0f, 0f, -rotationOffset) * target.right;
+        }
+        else return;
+        Gizmos.color = lineGizmoColor;
+        Gizmos.DrawLine(center - side * half, center + side * half);
+
+        float len = half;
+        Vector3 start = center + fwd * len;
+        Gizmos.color = arrowGizmoColor;
+        Gizmos.DrawLine(start, center);
+        Gizmos.DrawLine(center, center + (fwd * 0.3f + side * 0.2f) * len);
+        Gizmos.DrawLine(center, center + (fwd * 0.3f - side * 0.2f) * len);
+    }
 }

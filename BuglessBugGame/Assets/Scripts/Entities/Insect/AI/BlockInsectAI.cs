@@ -1,9 +1,12 @@
 using System.Collections;
+using GamePlayCore;
 using UnityEngine;
 
+[RequireComponent(typeof(InsectStamina))]
 public class BlockInsectAI : InsectBase
 {
     private UILineDrawer lineDrawer;
+    private InsectStamina stamina;
     private float bounceCooldown;
     private float wavePhase;
     private float noiseSeed;
@@ -11,15 +14,18 @@ public class BlockInsectAI : InsectBase
     private bool hasEscaped;
     private bool caugth;
     private float staminaProgress;
-
+    public static float currentStamina;
+    
     protected override void Init()
     {
         base.Init();
         TryCacheReferences();
 
+        stamina = GetComponent<InsectStamina>();
+        
+
         hasEscaped = false;
         caugth = false;
-        staminaProgress = 0f;
         noiseSeed = Random.Range(0f, 100f);
         wavePhase = Random.Range(0f, Mathf.PI * 2f);
 
@@ -27,7 +33,22 @@ public class BlockInsectAI : InsectBase
         currentMoveDirection = direction;
 
         UpdateRotation(instant: true);
-        StartCoroutine(CheckForVictory());
+        stamina.OnDepleted += HandleStaminaDepleted;
+        stamina.OnChanged += HandleStaminaChanged;
+        stamina.Begin(data.insectBlockingData.staminaInsect);
+    }
+    
+    private void OnDestroy()
+    {
+        if (stamina == null) return;
+        stamina.OnDepleted -= HandleStaminaDepleted;
+        stamina.OnChanged -= HandleStaminaChanged;
+    }
+    
+    private void HandleStaminaChanged(float current, float max)
+    {
+        currentStamina = current;
+        staminaProgress = max > 0f ? 1f - current / max : 0f; 
     }
 
     private bool TryCacheReferences()
@@ -51,6 +72,10 @@ public class BlockInsectAI : InsectBase
         if (!isFleeing)
         {
             InsectMovements();
+            if (miniGameManager.currentMiniGameUI.staminaPreview != null)
+            {
+                miniGameManager.currentMiniGameUI.staminaPreview.value = currentStamina;
+            }
         }
         else
         {
@@ -83,7 +108,7 @@ public class BlockInsectAI : InsectBase
         if (blockingData.speedVariations != null && blockingData.speedVariations.length > 0)
             curveMultiplier = Mathf.Max(0f, blockingData.speedVariations.Evaluate(staminaProgress));
         
-        float stepDistance = data.bugSpeed * curveMultiplier *Time.fixedDeltaTime;
+        float stepDistance = data.bugSpeed * curveMultiplier * Time.fixedDeltaTime;
         if (bounceCooldown <= 0f && CheckLineInFront(stepDistance))
         {
             BounceOffLine();
@@ -157,28 +182,30 @@ public class BlockInsectAI : InsectBase
             insectTransform.localEulerAngles = new Vector3(0f, 0f, smoothAngle);
         }
     }
+    
+    //Checking for stamina handling
 
-    private IEnumerator CheckForVictory()
+    private void HandleStaminaDepleted()
     {
-        float maxStamina = Mathf.Max(0.01f, data.insectBlockingData.staminaInsect);
-        float currentStamina = maxStamina;
-
-        while (currentStamina > 0)
-        {
-            currentStamina -= Time.deltaTime;
-            staminaProgress = 1f - Mathf.Clamp01(currentStamina / maxStamina);
-            yield return null;
-        }
-
-        staminaProgress = 1f;
         caugth = true;
-        yield return new WaitForSeconds(0.2f);
-        miniGameManager.OnMiniGameSuccess();
+        StartCoroutine(CatchRoutine());
     }
 
+    private IEnumerator CatchRoutine()
+    {
+        yield return new WaitForSeconds(0.2f);
+        var ui = miniGameManager.currentMiniGameUI;
+        if (ui != null) StartCoroutine(ui.NetCatchCoroutine());
+        else miniGameManager.OnMiniGameSuccess();
+    }
+    
     private bool CheckLineInFront(float stepLength)
     {
         if (!TryCacheReferences() || !lineDrawer.HasActiveLine)
+            return false;
+        
+        var ui = miniGameManager.currentMiniGameUI;
+        if (ui == null || ui.IsDrawing)
             return false;
 
         RectTransform lineRect = lineDrawer.rectTransform;

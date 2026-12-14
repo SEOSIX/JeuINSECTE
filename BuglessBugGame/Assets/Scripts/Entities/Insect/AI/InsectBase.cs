@@ -14,19 +14,18 @@ public abstract class InsectBase : MonoBehaviour, IInsect
     public bool isHidden { get; protected set; }
     public bool isFleeing { get; protected set; }
 
-    protected virtual void OnEnable()
+    public virtual void InitializeInsect(MiniGameManager manager)
     {
+        miniGameManager = manager;
+        data = miniGameManager.currentInsect._insectPicked;
+        canvasRectTransform = GetComponent<RectTransform>();
+        direction = GetRandomDirection();
         Init();
     }
 
     protected virtual void Init()
     {
-        miniGameManager = GameManager.instance.M_MiniGameManager;
-        data = miniGameManager.currentInsect._insectPicked;
-        canvasRectTransform = GetComponent<RectTransform>();
-        direction = GetRandomDirection();
     }
-
     public virtual void InsectMovements()
     {
         throw new System.NotImplementedException();
