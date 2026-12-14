@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Moduls.Map;
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -10,8 +9,6 @@ public struct MapButtonEntry
 {
     public Button button;
     public MapData mapPreviewData;
-    public Slider sliderNeedToUnlock;
-    public TextMeshProUGUI textNeedToUnlock;
 }
 public class JourneyMapManage : MonoBehaviour
 {
@@ -23,26 +20,14 @@ public class JourneyMapManage : MonoBehaviour
     private GameObject currentPreviewInstance;
     private MapData currentSelectedMapData;
     
-    private void Start()
+    private void Awake()
     {
-        int count = GameManager.instance.player.playerData.playerInventoryData.insectsOnInventory.Count;
         foreach (var entry in mapEntries)
         {
             MapData data = entry.mapPreviewData;
-            if (data == null) continue;
-            
-            if (!data.isMapUnlocked && entry.sliderNeedToUnlock != null && entry.textNeedToUnlock != null)
-            {
-                entry.sliderNeedToUnlock.maxValue = data.insectsNeededForUnlock;
-                entry.sliderNeedToUnlock.value = count;
-
-                entry.textNeedToUnlock.text = $"{count} / {data.insectsNeededForUnlock.ToString()}";
-            }
-            else if (entry.button != null)
-            {
-                entry.button.onClick.AddListener(() => OnMapButtonClicked(data));
-            }
+            entry.button.onClick.AddListener(() => OnMapButtonClicked(data));
         }
+
         returnToLobbyButton.onClick.AddListener(() => ReturnToLobby());
     }
 

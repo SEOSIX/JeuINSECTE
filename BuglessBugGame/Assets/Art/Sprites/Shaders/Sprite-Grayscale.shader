@@ -1,11 +1,13 @@
-﻿Shader "Sprites-BlackSilhouette"
+﻿// Upgrade NOTE: replaced 'mul(UNITY_MATRIX_MVP,*)' with 'UnityObjectToClipPos(*)'
+
+Shader "Sprites-GrayScale"
 {
     Properties
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         [MaterialToggle] PixelSnap ("Pixel snap", Float) = 0
-        _BlackAmount ("Black Amount", Range (0, 1)) = 1.0
+        _GrayscaleAmount ("Grayscale Amount", Range (0, 1)) = 1.0
     }
  
     SubShader
@@ -63,14 +65,13 @@
             }
  
             sampler2D _MainTex;
-            uniform float _BlackAmount;
+            uniform float _GrayscaleAmount;
  
-            fixed4 frag(v2f IN) : SV_Target
+            fixed4 frag(v2f IN) : COLOR
             {
-                half4 texcol = tex2D (_MainTex, IN.texcoord);
-                texcol.rgb = lerp(texcol.rgb, float3(0, 0, 0), _BlackAmount);
+                half4 texcol = tex2D (_MainTex, IN.texcoord);              
+                texcol.rgb = lerp(texcol.rgb, dot(texcol.rgb, float3(0.3, 0.59, 0.11)), _GrayscaleAmount);
                 texcol = texcol * IN.color;
-                
                 return texcol;
             }
         ENDCG

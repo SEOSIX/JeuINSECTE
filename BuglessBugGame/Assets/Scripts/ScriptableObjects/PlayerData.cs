@@ -17,8 +17,6 @@ public class PlayerControllerData
     public float runSpeed = 10f;
     public float CrouchSpeed = 4.0f;
     public float rotationSpeed = 15f;
-    
-    
     [Header("Pickup")]
     public float pickupDistance = 2f;
 }
@@ -31,6 +29,15 @@ public class PlayerInventoryData
     public List<InsectSlot> insects = new List<InsectSlot>();
     
     public List<InsectData> insectsOnInventory = new List<InsectData>();
+    
+    public int GetCount(InsectData item)
+    {
+        foreach (var slot in insects)
+        {
+            if (slot.insect == item) return slot.count;
+        }
+        return 0;
+    }
 }
 
 [Serializable]

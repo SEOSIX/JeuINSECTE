@@ -11,8 +11,6 @@ public class PlayerController : MonoBehaviour
     private float currentSpeed;
     private Vector2 _moveInput;
     private PlayerInput playerInput;
-    
-    public static bool canMove;
 
     private void Start()
     {
@@ -24,7 +22,6 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         if (GameManager.instance.M_UI.isUiActive) return;
-        if (!canMove) return;
         
         Movement();
         if (GameManager.instance.player._rb.linearVelocity.y > 0f)

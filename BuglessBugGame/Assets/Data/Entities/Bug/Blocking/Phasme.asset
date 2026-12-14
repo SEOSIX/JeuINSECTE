@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f77218dc579aaa5439df1d39344dfb8d, type: 3}
+  m_Name: Phasme
+  m_EditorClassIdentifier: Assembly-CSharp::InsectData
+  insectName: Phasme
+  insectDescription:
+  - "Une dr\xF4le de b\xEAte semblable \xE0 une brindille. Son camouflage lui sert
+    \xE0 se cacher des pr\xE9dateurs ; il peut imiter une branche dans le vent s'il
+    se sent menac\xE9. "
+  insectIcon: {fileID: 21300000, guid: 583b1b585c5082742b228ead9d69e360, type: 3}
+  insectPrefab: {fileID: 0}
+  catchCount: 0
+  isUnlocked: 1
+  coinValueOnResell: 5
+  catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: a8d897f6d9e8c094c8c47186597f5e0e, type: 3}
+  bugSpeed: 400
+  tryCount: 4
+  typeCatch: 1
+  typeMiniGame: 3
+  insectHideData:
+    changeDirectionPercentage: 0
+    hideTime: 0
+    hideChance: 0
+    stopTime: 0
+  insectBlockingData:
+    rayDistance: 80
+    bounceConeAngle: 45
+    staminaInsect: 20
+    speedVariations:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0.15617026
+        outSlope: 0.15617026
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 1
+      - serializedVersion: 3
+        time: 0.09544486
+        value: 0.99635434
+        inSlope: 0.013539793
+        outSlope: 0.013539793
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.596679
+      - serializedVersion: 3
+        time: 0.25073475
+        value: 1.4995211
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.35141546
+        value: 0.9974109
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5029612
+        value: 1.9958035
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.5971063
+        value: 1.0006932
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.80080307
+        value: 1.999302
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.9204755
+        value: 1.0003185
+        inSlope: Infinity
+        outSlope: Infinity
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.94028926
+        value: 0.99726677
+        inSlope: -0.010852363
+        outSlope: -0.010852363
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 1
+        outWeight: 1
+      - serializedVersion: 3
+        time: 1
+        value: 0.0055538714
+        inSlope: 3.4551532
+        outSlope: 3.4551532
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.30494165
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    zigzagAmplitude: 84.4
+    zigzagFrequency: 1
+    organicVariation: 2.98
+    rotationOffset: -90
+    rotationSpeed: 12
