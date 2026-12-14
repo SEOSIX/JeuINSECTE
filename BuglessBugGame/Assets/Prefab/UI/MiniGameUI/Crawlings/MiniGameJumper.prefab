@@ -35,17 +35,18 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5527932014402874804}
+  - {fileID: 5702822195840291454}
+  - {fileID: 4685356742487756669}
+  - {fileID: 1914082914886192230}
+  - {fileID: 1767200910511758524}
+  - {fileID: 6432535919285964829}
   - {fileID: 6051454601731341775}
   - {fileID: 7331000014497779288}
   - {fileID: 4175102602657193360}
   - {fileID: 7768477527333847901}
   - {fileID: 5902291111143324749}
   - {fileID: 5136411249750803695}
-  - {fileID: 5702822195840291454}
-  - {fileID: 4685356742487756669}
-  - {fileID: 1914082914886192230}
-  - {fileID: 1767200910511758524}
-  - {fileID: 6432535919285964829}
+  - {fileID: 7405095885685719751}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -220,7 +221,7 @@ GameObject:
   - component: {fileID: 6811906638437243434}
   - component: {fileID: 675457622910280074}
   m_Layer: 0
-  m_Name: Image (4)
+  m_Name: Rocks_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -370,7 +371,7 @@ GameObject:
   - component: {fileID: 6765158677827753764}
   - component: {fileID: 950019253342962499}
   m_Layer: 0
-  m_Name: Image
+  m_Name: Rocks_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -385,14 +386,14 @@ RectTransform:
   m_GameObject: {fileID: 2359790407406695051}
   m_LocalRotation: {x: -0, y: -0, z: -0.7183897, w: 0.6956409}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2474, y: -1.2474, z: 1.2474}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1383743099299724062}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -91.843}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -916, y: -204}
+  m_AnchoredPosition: {x: -1158, y: -350}
   m_SizeDelta: {x: 292, y: 496}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6765158677827753764
@@ -671,7 +672,7 @@ GameObject:
   - component: {fileID: 7539195366970204718}
   - component: {fileID: 8615023126451461064}
   m_Layer: 0
-  m_Name: Image (2)
+  m_Name: Rocks_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -684,16 +685,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4451860395045887633}
-  m_LocalRotation: {x: -0, y: -0, z: -0.99627215, w: -0.086265884}
+  m_LocalRotation: {x: -0, y: -0, z: -0.99891895, w: 0.04648554}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.79967, y: -0.7277796, z: 0.79967}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1383743099299724062}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -189.898}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -174.671}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 354, y: 422}
+  m_AnchoredPosition: {x: -1070, y: 349}
   m_SizeDelta: {x: 288, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7539195366970204718
@@ -746,7 +747,7 @@ GameObject:
   - component: {fileID: 3417170440223912824}
   - component: {fileID: 7787385918848554076}
   m_Layer: 0
-  m_Name: Image (3)
+  m_Name: Rocks_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -821,7 +822,7 @@ GameObject:
   - component: {fileID: 5141057626572828314}
   - component: {fileID: 3251547419308818143}
   m_Layer: 0
-  m_Name: Image (1)
+  m_Name: Rocks_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1194,6 +1195,81 @@ RectTransform:
   m_AnchoredPosition: {x: 870, y: -332}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &7387675169051125872
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7405095885685719751}
+  - component: {fileID: 3893635381926117849}
+  - component: {fileID: 7449267505481923653}
+  m_Layer: 0
+  m_Name: BackGround (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7405095885685719751
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7387675169051125872}
+  m_LocalRotation: {x: 0.000025669966, y: -0.000034939505, z: 0.0004863348, w: 0.9999999}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.104796, y: 1.1944, z: 1.1944}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1383743099299724062}
+  m_LocalEulerAnglesHint: {x: 0.003, y: -0.004, z: 0.056}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3893635381926117849
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7387675169051125872}
+  m_CullTransparentMesh: 1
+--- !u!114 &7449267505481923653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7387675169051125872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 824479d9dca9de3459df64bbb44210eb, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &9210721442260436611
 GameObject:
   m_ObjectHideFlags: 0
