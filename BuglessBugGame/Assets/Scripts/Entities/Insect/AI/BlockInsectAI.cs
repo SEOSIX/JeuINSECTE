@@ -22,6 +22,7 @@ public class BlockInsectAI : InsectBase
         TryCacheReferences();
 
         stamina = GetComponent<InsectStamina>();
+        
 
         hasEscaped = false;
         caugth = false;
@@ -33,12 +34,21 @@ public class BlockInsectAI : InsectBase
 
         UpdateRotation(instant: true);
         stamina.OnDepleted += HandleStaminaDepleted;
+        stamina.OnChanged += HandleStaminaChanged;
         stamina.Begin(data.insectBlockingData.staminaInsect);
     }
     
     private void OnDestroy()
     {
-        if (stamina != null) stamina.OnDepleted -= HandleStaminaDepleted;
+        if (stamina == null) return;
+        stamina.OnDepleted -= HandleStaminaDepleted;
+        stamina.OnChanged -= HandleStaminaChanged;
+    }
+    
+    private void HandleStaminaChanged(float current, float max)
+    {
+        currentStamina = current;
+        staminaProgress = max > 0f ? 1f - current / max : 0f; 
     }
 
     private bool TryCacheReferences()
