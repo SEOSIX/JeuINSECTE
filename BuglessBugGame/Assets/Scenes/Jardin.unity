@@ -8600,6 +8600,86 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -470.63
       objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[0].time
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[1].time
+      value: 0.29258686
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[2].time
+      value: 0.4848191
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[3].time
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[0].value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[1].value
+      value: 0.70654845
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[2].value
+      value: 0.8808041
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[3].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[1].inSlope
+      value: 0.7269359
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[2].inSlope
+      value: 0.0030014156
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[3].inSlope
+      value: 0.86022997
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[1].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[1].outSlope
+      value: 0.7269359
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[2].inWeight
+      value: 0.33333334
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[2].outSlope
+      value: 0.0030014156
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[3].inWeight
+      value: 0.079567134
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[3].outSlope
+      value: 0.86022997
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[1].outWeight
+      value: 0.17755164
+      objectReference: {fileID: 0}
+    - target: {fileID: 2264575523076893744, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: zoomOutSpeedCurve.m_Curve.Array.data[2].outWeight
+      value: 0.10420845
+      objectReference: {fileID: 0}
     - target: {fileID: 2568829150798848958, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 199.13277

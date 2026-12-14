@@ -369,7 +369,43 @@ MonoBehaviour:
   getInsectUI: {fileID: 5776997082496007741}
   zoomInSpeedCurve:
     serializedVersion: 2
-    m_Curve: []
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.6948757
+      value: 0.7191055
+      inSlope: 0.0802209
+      outSlope: 0.0802209
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.21714906
+    - serializedVersion: 3
+      time: 0.81777364
+      value: 0.9404782
+      inSlope: 1.0081683
+      outSlope: 1.0081683
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.2835903
+    - serializedVersion: 3
+      time: 1.0019531
+      value: 1
+      inSlope: -0
+      outSlope: -0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.21414658
+      outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
