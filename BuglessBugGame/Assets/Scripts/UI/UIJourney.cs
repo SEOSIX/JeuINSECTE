@@ -37,9 +37,8 @@ public class UIJourney : MonoBehaviour
     [SerializeField] private float startRotationZ = -15f;
     [SerializeField] private float punchRotationStrength = 8f;
     [SerializeField] private float punchRotationDuration = 0.25f;
-    
+
     private bool _summaryParentScaleCached = false;
-    private string bannerVisualChildName = "Visual";
     
     private Coroutine _summaryRoutine;
     private Vector3 _summaryParentOriginalScale;
