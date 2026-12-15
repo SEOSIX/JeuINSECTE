@@ -54,6 +54,15 @@ public class JumpingInsect : InsectBase
 
     private void Update()
     {
+        if (data == null || canvasRectTransform == null || insectTransform == null)
+            return;
+
+        if (isFleeing)
+        {
+            RunAway();
+            return;
+        }
+
         InsectMovements();
     }
 
@@ -85,7 +94,6 @@ public class JumpingInsect : InsectBase
         if (lockedJumpsRemaining > 0)
             lockedJumpsRemaining--;
 
-        // Le sol d'arrivée est tiré UNE SEULE FOIS par saut
         startGroundY = targetGroundY;
         targetGroundY = PickRandomGroundY();
 
@@ -119,7 +127,6 @@ public class JumpingInsect : InsectBase
             Turn(-1);
         }
 
-        // Le "sol" glisse du départ vers l'arrivée, l'arc symétrique s'ajoute par-dessus
         float baseY = Mathf.Lerp(startGroundY, targetGroundY, t);
         pos.y = baseY + currentHeight * 4f * t * (1f - t);
 
