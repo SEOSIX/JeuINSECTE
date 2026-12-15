@@ -22,10 +22,6 @@ public class TerrariumManager : MonoBehaviour
     [SerializeField] private float terrariumsHiddenOffset = 6f;
     [SerializeField] private TerrariumFocus focus;
 
-    [Header("Background Parallax")]
-    [SerializeField] private Transform backgroundTransform;
-    [SerializeField] private float backgroundParallaxFactor = 0.5f;
-
     [Header("Terrariums Scroll")]
     [SerializeField] private float minScroll = 0f;
     [SerializeField] private float maxScroll = 10f;
@@ -46,7 +42,6 @@ public class TerrariumManager : MonoBehaviour
     private Vector2 currentPos => position.ReadValue<Vector2>();
 
     private Vector3 terrariumsShownPos, terrariumsHiddenPos;
-    private Vector3 backgroundShownPos;
 
     private bool pressBlocked;
     private PointerEventData pointerData;
@@ -72,11 +67,6 @@ public class TerrariumManager : MonoBehaviour
 
         terrariumsShownPos = terrariumsContainer.localPosition;
         terrariumsHiddenPos = terrariumsShownPos + Vector3.left * terrariumsHiddenOffset;
-
-        if (backgroundTransform != null)
-        {
-            backgroundShownPos = backgroundTransform.localPosition;
-        }
 
         ResetLobbyState();
         inLobby = SceneManager.GetActiveScene().name == "SC_Lobby";
@@ -124,7 +114,6 @@ public class TerrariumManager : MonoBehaviour
     private void ResetLobbyState()
     {
         terrariumsContainer.DOKill();
-        if (backgroundTransform != null) backgroundTransform.DOKill();
 
         slotsContainer.SetActive(false);
         cam.gameObject.SetActive(true);
@@ -133,11 +122,6 @@ public class TerrariumManager : MonoBehaviour
         terrariumsContainer.localPosition = terrariumsHiddenPos;
         terrariumsContainer.gameObject.SetActive(false);
 
-        if (backgroundTransform != null)
-        {
-            backgroundTransform.localPosition = backgroundShownPos;
-        }
-
         canScroll = false;
         isDragging = false;
     }
@@ -145,7 +129,6 @@ public class TerrariumManager : MonoBehaviour
     private void OnDestroy()
     {
         if (terrariumsContainer != null) terrariumsContainer.DOKill();
-        if (backgroundTransform != null) backgroundTransform.DOKill();
     }
 
     private void OnValidate()
@@ -183,13 +166,7 @@ public class TerrariumManager : MonoBehaviour
 
         float k = 1f - Mathf.Exp(-scrollSmoothing * Time.unscaledDeltaTime);
         scroll = Mathf.Lerp(scroll, targetScroll, k);
-        
         terrariumsContainer.localPosition = terrariumsShownPos + Vector3.right * scroll;
-
-        if (backgroundTransform != null)
-        {
-            backgroundTransform.localPosition = backgroundShownPos + Vector3.right * (scroll * backgroundParallaxFactor);
-        }
     }
 
     private float WorldUnitsPerPixel()
@@ -289,20 +266,11 @@ public class TerrariumManager : MonoBehaviour
 
         slotsContainer.SetActive(true);
         terrariumsContainer.gameObject.SetActive(true);
-        
         terrariumsContainer.DOKill();
         terrariumsContainer.DOLocalMove(terrariumsShownPos + Vector3.right * scroll, slideDuration)
             .SetEase(slideEase)
             .SetUpdate(true)
             .OnComplete(() => canScroll = true);
-
-        if (backgroundTransform != null)
-        {
-            backgroundTransform.DOKill();
-            backgroundTransform.DOLocalMove(backgroundShownPos + Vector3.right * (scroll * backgroundParallaxFactor), slideDuration)
-                .SetEase(slideEase)
-                .SetUpdate(true);
-        }
     }
 
     public void CloseTerrariums()
@@ -312,7 +280,6 @@ public class TerrariumManager : MonoBehaviour
         canScroll = false;
         isDragging = false;
         slotsContainer.SetActive(false);
-        
         terrariumsContainer.DOKill();
         terrariumsContainer.DOLocalMove(terrariumsHiddenPos, slideDuration)
             .SetEase(slideEase)
