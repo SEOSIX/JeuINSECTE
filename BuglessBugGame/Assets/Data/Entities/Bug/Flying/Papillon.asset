@@ -22,8 +22,8 @@ MonoBehaviour:
   catchCount: 0
   isUnlocked: 1
   coinValueOnResell: 5
-  catchMiniGamePrefabUI: {fileID: 5850878375986154784, guid: a7bd1bb03b57b8c4ba3c76737c293406, type: 3}
-  bugSpeed: 1300
+  catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: 3d9cf6dce169d4f4084b1a8c6458b8d9, type: 3}
+  bugSpeed: 2000
   tryCount: 4
   typeCatch: 0
   typeMiniGame: 4
@@ -83,6 +83,6 @@ MonoBehaviour:
     directionChangeInterval: {x: 1, y: 1}
     maxTurnAngle: 359.7
     turnSpeed: 600
-    screenMargin: -200
+    screenMargin: -304.9
     pauseIntervalRange: {x: 0.75, y: 1.5}
     pauseDurationRange: {x: 0, y: 0}

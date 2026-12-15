@@ -67,7 +67,7 @@ MonoBehaviour:
   insectBlockingData:
     rayDistance: 80
     bounceConeAngle: 45
-    staminaInsect: 26
+    staminaInsect: 7
     speedVariations:
       serializedVersion: 2
       m_Curve: []
@@ -83,6 +83,6 @@ MonoBehaviour:
     directionChangeInterval: {x: 0, y: 0}
     maxTurnAngle: 120
     turnSpeed: 999
-    screenMargin: 277.5
+    screenMargin: 0
     pauseIntervalRange: {x: 1.5, y: 3.5}
-    pauseDurationRange: {x: 1.25, y: 1.25}
+    pauseDurationRange: {x: 0.5, y: 0.5}
