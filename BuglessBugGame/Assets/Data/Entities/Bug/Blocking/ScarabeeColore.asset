@@ -10,12 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f77218dc579aaa5439df1d39344dfb8d, type: 3}
-  m_Name: ScarabeeColoree
+  m_Name: ScarabeeColore
   m_EditorClassIdentifier: Assembly-CSharp::InsectData
-  insectName: "Scarab\xE9e color\xE9e"
+  insectName: "Scarab\xE9e color\xE9"
   insectDescription:
-  - "Un insecte souple et gracieux, r\xE9put\xE9e pour d\xE9vorer ses pairs masculins.
-    On dit de cet insecte qu'il est pieux."
+  - 
   insectTypeIcon: {fileID: -705100138, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
   insectIcon: {fileID: 3407487874569032938, guid: 9e74dd7b77a99fd49a77810b4f364aa7, type: 3}
   insectPrefab: {fileID: 0}

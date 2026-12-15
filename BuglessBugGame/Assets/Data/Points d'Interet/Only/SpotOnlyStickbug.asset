@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d560cd0bb155e264eb37c60f3229c944, type: 3}
-  m_Name: SpotOnlyBombyx
+  m_Name: SpotOnlyStickbug
   m_EditorClassIdentifier: Assembly-CSharp::InsectSpot
   insectSpots:
-  - insectData: {fileID: 11400000, guid: 018326507c387bd49b4ff09323ecdf8a, type: 2}
+  - insectData: {fileID: 11400000, guid: fa2e40a0f03172240bb6b542fdc39519, type: 2}
     insectChanceSpawn: 1
