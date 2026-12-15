@@ -205,7 +205,7 @@ public class BlockInsectAI : InsectBase
             return false;
         
         var ui = miniGameManager.currentMiniGameUI;
-        if (ui == null || ui.isDrawing)
+        if (ui == null || ui.IsDrawing)
             return false;
 
         RectTransform lineRect = lineDrawer.rectTransform;
