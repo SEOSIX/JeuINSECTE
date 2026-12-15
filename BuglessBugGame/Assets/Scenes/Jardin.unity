@@ -9071,8 +9071,16 @@ PrefabInstance:
     - {fileID: 3079382276118315001, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
     - {fileID: 5802385597919425043, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4602562103002428037, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1482062904}
   m_SourcePrefab: {fileID: 100100000, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+--- !u!1 &395624143 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4602562103002428037, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+  m_PrefabInstance: {fileID: 395624142}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &395924685
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -31101,6 +31109,20 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 1626397393175048642, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
   m_PrefabInstance: {fileID: 395624142}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1482062904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395624143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1001 &1483000838
 PrefabInstance:
   m_ObjectHideFlags: 0
