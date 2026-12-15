@@ -44,7 +44,7 @@ public class MiniGameUI : MonoBehaviour
     
     
     [Header("Net Animation")]
-    [SerializeField] private RectTransform netImage;
+    [SerializeField] private GameObject netImage;
     [SerializeField] private float netDuration = 0.6f;
     [SerializeField] private float netWaitAfterAnim = 0.5f;
     [SerializeField] private AnimationCurve netCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
@@ -456,8 +456,9 @@ public class MiniGameUI : MonoBehaviour
 
         if (aiMovements != null) aiMovements.enabled = false;
     
+        RectTransform netRect = netImage.GetComponent<RectTransform>();
         netImage.gameObject.SetActive(true);
-        Vector2 startPos = netImage.anchoredPosition;
+        Vector2 startPos = netRect.anchoredPosition;
         Vector2 targetPos = insectIconRect.anchoredPosition;
         
         float startAlpha = 0.25f;
@@ -468,7 +469,7 @@ public class MiniGameUI : MonoBehaviour
         {
             t += Time.deltaTime;
             float k = netCurve.Evaluate(Mathf.Clamp01(t / netDuration));
-            netImage.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
+            netRect.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
 
             yield return null;
         }
