@@ -138,8 +138,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e114bcb769ded3a4d921378f1abff39a
-      internalID: -883380024
+      spriteID: cc7dff9e08a0b904ab35526ca50c9db0
+      internalID: -1620504124
       vertices: []
       indices: 
       edges: []
@@ -160,8 +160,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b320e9637bbe8ee4687a04112a328a92
-      internalID: -787460236
+      spriteID: c911bb3990f4ed24ea383a8f823bf51f
+      internalID: 870025195
       vertices: []
       indices: 
       edges: []
@@ -182,8 +182,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1d2580b940bde04458f8f32ecb091dda
-      internalID: -1988342788
+      spriteID: 286b406548ef6ba4980471b963db03a7
+      internalID: 272446325
       vertices: []
       indices: 
       edges: []
@@ -204,8 +204,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5adbc450b14a67441b6617508a0db3e4
-      internalID: -1602156273
+      spriteID: 65fc4122cb4771649a3f30c15bbd4832
+      internalID: -532015230
       vertices: []
       indices: 
       edges: []
@@ -226,8 +226,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: eb4e5966c92687549b81680ee1ff5db2
-      internalID: -809740719
+      spriteID: fb9b6dfe385c5a647a7586e50d444e99
+      internalID: 540470587
       vertices: []
       indices: 
       edges: []
@@ -248,8 +248,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 993b82996a5831044bbabaccf9e673a3
-      internalID: -2133144312
+      spriteID: 4e2ea812ac6a294418d63a3f20ec53ce
+      internalID: -137853159
       vertices: []
       indices: 
       edges: []
@@ -270,8 +270,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7748e3ba93483664c9e48ba06b5d1786
-      internalID: -74283224
+      spriteID: b99d7733de0331447ae309e0e2afbf56
+      internalID: 1062027623
       vertices: []
       indices: 
       edges: []
@@ -292,8 +292,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d812622303ad7f24b9dd52f67f9d97e3
-      internalID: -1374630223
+      spriteID: c86e9b17cecb74746b3bdd39a87d5800
+      internalID: 2035931204
       vertices: []
       indices: 
       edges: []
@@ -314,8 +314,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f67f2375a5154844c8719f6f97ecd48a
-      internalID: 193162220
+      spriteID: 42881d078283ead40b28b9fa44cef51b
+      internalID: 1577126664
       vertices: []
       indices: 
       edges: []
@@ -336,8 +336,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 451f0f917e333c741ab83a83c5eecf7e
-      internalID: 1798699890
+      spriteID: 90af72091f5411945a568bd49499fb7f
+      internalID: -1595801452
       vertices: []
       indices: 
       edges: []
@@ -358,8 +358,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b6480767cbc491145beabe6e93dc5434
-      internalID: 1881930531
+      spriteID: c1263f4b495d543408a0b0913eb32442
+      internalID: -196170533
       vertices: []
       indices: 
       edges: []
@@ -380,8 +380,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c58771c847fe7194fa138ba20d010c38
-      internalID: 1778942011
+      spriteID: 49d5d5d32a1ea7f41a9babc5be8fbece
+      internalID: 2072479336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustStars_Minigame_SpriteSheet_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dc6c83774d7ac748982352676099f04
+      internalID: -1027017552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustStars_Minigame_SpriteSheet_13
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b9726e01d715744e9704057c096c67a
+      internalID: 834461333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustStars_Minigame_SpriteSheet_14
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e0ebd2138432d745a1ea9e96b0f2a70
+      internalID: -156633600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DustStars_Minigame_SpriteSheet_15
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7284d19cc107532429619634a17eebd0
+      internalID: 216962959
       vertices: []
       indices: 
       edges: []
@@ -390,7 +478,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: c7ea0482879ef274ba5ba6b56fa9b552
+    spriteID: cb714786ecf01e9419c30d86987af231
     internalID: 0
     vertices: []
     indices: 
@@ -402,18 +490,22 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      DustStars_Minigame_SpriteSheet_0: -883380024
-      DustStars_Minigame_SpriteSheet_1: -787460236
-      DustStars_Minigame_SpriteSheet_10: 1881930531
-      DustStars_Minigame_SpriteSheet_11: 1778942011
-      DustStars_Minigame_SpriteSheet_2: -1988342788
-      DustStars_Minigame_SpriteSheet_3: -1602156273
-      DustStars_Minigame_SpriteSheet_4: -809740719
-      DustStars_Minigame_SpriteSheet_5: -2133144312
-      DustStars_Minigame_SpriteSheet_6: -74283224
-      DustStars_Minigame_SpriteSheet_7: -1374630223
-      DustStars_Minigame_SpriteSheet_8: 193162220
-      DustStars_Minigame_SpriteSheet_9: 1798699890
+      DustStars_Minigame_SpriteSheet_0: -1620504124
+      DustStars_Minigame_SpriteSheet_1: 870025195
+      DustStars_Minigame_SpriteSheet_10: -196170533
+      DustStars_Minigame_SpriteSheet_11: 2072479336
+      DustStars_Minigame_SpriteSheet_12: -1027017552
+      DustStars_Minigame_SpriteSheet_13: 834461333
+      DustStars_Minigame_SpriteSheet_14: -156633600
+      DustStars_Minigame_SpriteSheet_15: 216962959
+      DustStars_Minigame_SpriteSheet_2: 272446325
+      DustStars_Minigame_SpriteSheet_3: -532015230
+      DustStars_Minigame_SpriteSheet_4: 540470587
+      DustStars_Minigame_SpriteSheet_5: -137853159
+      DustStars_Minigame_SpriteSheet_6: 1062027623
+      DustStars_Minigame_SpriteSheet_7: 2035931204
+      DustStars_Minigame_SpriteSheet_8: 1577126664
+      DustStars_Minigame_SpriteSheet_9: -1595801452
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
