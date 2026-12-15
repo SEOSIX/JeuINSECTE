@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using GamePlayCore;
 using TMPro;
 using UnityEngine;
@@ -30,7 +31,7 @@ public class MiniGameUI : MonoBehaviour
     [SerializeField] private RectTransform swipeTargetSprite;
     
     [Header("Net Animation")]
-    [SerializeField] private RectTransform netImage;
+    [SerializeField] public GameObject netImage;
     [SerializeField] private float netDuration = 0.6f;
     [SerializeField] private float netWaitAfterAnim = 0.5f;
     [SerializeField] private AnimationCurve netCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
@@ -48,7 +49,7 @@ public class MiniGameUI : MonoBehaviour
     private Canvas rootCanvas;
     private List<Vector2> currentPoints = new List<Vector2>();
     private List<Vector2> currentLocalPoints = new List<Vector2>();
-    private bool isDrawing;
+    public bool isDrawing;
     private bool isCatching;
     private float lastLocalY;
     private bool isInputLock;
@@ -384,15 +385,16 @@ public class MiniGameUI : MonoBehaviour
 
     #region FeedBack
 
-    private IEnumerator NetCatchCoroutine()
+    public IEnumerator NetCatchCoroutine()
     {
         isCatching = true;
         ResetDrawing();
+        RectTransform netTransform = netImage.gameObject.GetComponent<RectTransform>();
 
         if (aiMovements != null) aiMovements.enabled = false;
-    
+
         netImage.gameObject.SetActive(true);
-        Vector2 startPos = netImage.anchoredPosition;
+        Vector2 startPos = netTransform.anchoredPosition;
         Vector2 targetPos = insectIconRect.anchoredPosition;
         
         float startAlpha = 0.25f;
@@ -403,7 +405,7 @@ public class MiniGameUI : MonoBehaviour
         {
             t += Time.deltaTime;
             float k = netCurve.Evaluate(Mathf.Clamp01(t / netDuration));
-            netImage.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
+            netTransform.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
 
             yield return null;
         }

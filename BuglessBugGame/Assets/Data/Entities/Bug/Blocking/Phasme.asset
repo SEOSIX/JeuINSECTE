@@ -23,7 +23,7 @@ MonoBehaviour:
   isUnlocked: 1
   coinValueOnResell: 5
   catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: a8d897f6d9e8c094c8c47186597f5e0e, type: 3}
-  bugSpeed: 400
+  bugSpeed: 325
   tryCount: 4
   typeCatch: 1
   typeMiniGame: 3
@@ -35,7 +35,7 @@ MonoBehaviour:
   insectBlockingData:
     rayDistance: 80
     bounceConeAngle: 45
-    staminaInsect: 20
+    staminaInsect: 15
     speedVariations:
       serializedVersion: 2
       m_Curve:
