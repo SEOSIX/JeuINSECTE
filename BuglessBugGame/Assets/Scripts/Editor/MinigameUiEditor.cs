@@ -97,16 +97,6 @@ public class MiniGameUiEditor : Editor
         DrawMiniGameTypeFields();
         DrawCatchTypeFields();
 
-        EditorGUILayout.Space(6);
-        EditorGUILayout.LabelField("Gizmos", EditorStyles.boldLabel);
-        EditorGUILayout.PropertyField(showGizmos);
-        if (showGizmos.boolValue)
-        {
-            EditorGUILayout.PropertyField(insectGizmoColor);
-            EditorGUILayout.PropertyField(lineGizmoColor);
-            EditorGUILayout.PropertyField(arrowGizmoColor);
-        }
-
         serializedObject.ApplyModifiedProperties();
     }
 
