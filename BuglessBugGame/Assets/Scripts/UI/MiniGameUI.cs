@@ -49,7 +49,7 @@ public class MiniGameUI : MonoBehaviour
     private Canvas rootCanvas;
     private List<Vector2> currentPoints = new List<Vector2>();
     private List<Vector2> currentLocalPoints = new List<Vector2>();
-    private bool isDrawing;
+    public bool isDrawing;
     private bool isCatching;
     private float lastLocalY;
     private bool isInputLock;
@@ -385,7 +385,7 @@ public class MiniGameUI : MonoBehaviour
 
     #region FeedBack
 
-    private IEnumerator NetCatchCoroutine()
+    public IEnumerator NetCatchCoroutine()
     {
         isCatching = true;
         ResetDrawing();
