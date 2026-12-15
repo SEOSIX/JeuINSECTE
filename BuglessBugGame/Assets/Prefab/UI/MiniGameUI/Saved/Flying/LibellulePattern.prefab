@@ -14,9 +14,10 @@ GameObject:
   - component: {fileID: 8034740080034127362}
   - component: {fileID: 2353052688873501013}
   - component: {fileID: 343543356304754656}
-  - component: {fileID: 4272126016674177679}
+  - component: {fileID: 5500129261180112459}
+  - component: {fileID: 7114711196325922847}
   m_Layer: 0
-  m_Name: BlockingPatternPhasme
+  m_Name: LibellulePattern
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -123,8 +124,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2945597989ec4c4b905c694fd1a9fff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniGameUI
-  miniGameType: 3
-  catchType: 1
+  miniGameType: 4
+  catchType: 0
   tryCountTxt: {fileID: 739963945671090636}
   insectIconRect: {fileID: 7331000014497779288}
   lineDrawer: {fileID: 5026399632722544364}
@@ -139,10 +140,14 @@ MonoBehaviour:
   - {fileID: 0}
   staminaPreview: {fileID: 0}
   loseInsectGo: {fileID: 6026120769206166874}
-  swipeHitRadius: 40
   flipDeadZone: 10
   swipeSprite: {fileID: 0}
   swipeTargetSprite: {fileID: 0}
+  rotationOffset: 0
+  rotationSmooth: 0
+  netLineLength: 0
+  netLineForwardOffset: 0
+  insectDetectRadius: 0
   netImage: {fileID: 0}
   netDuration: 0.6
   netWaitAfterAnim: 0.5
@@ -172,6 +177,10 @@ MonoBehaviour:
     m_RotationOrder: 4
   circleClosureThreshold: 200
   minCirclePoints: 10
+  showGizmos: 1
+  insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
+  lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  arrowGizmoColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!222 &343543356304754656
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -180,7 +189,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1008587590516538932}
   m_CullTransparentMesh: 1
---- !u!114 &4272126016674177679
+--- !u!114 &5500129261180112459
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -189,12 +198,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 1008587590516538932}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c27b5588cac13a4ead7e1d371461977, type: 3}
+  m_Script: {fileID: 11500000, guid: ce1a477b4d15405687949370f1611ec8, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlockInsectAI
+  m_EditorClassIdentifier: Assembly-CSharp::InsectStamina
+--- !u!114 &7114711196325922847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1008587590516538932}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3275356021bb00047b99b7d88248930b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FlyingAI
   insectTransform: {fileID: 7331000014497779288}
   coefFuite: 2
-  spawnRandomZone: {fileID: 0}
 --- !u!1 &1928705202231719902
 GameObject:
   m_ObjectHideFlags: 0
@@ -759,7 +779,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: abeda469f0f604d4fb48cfbfbfe441f6, type: 3}
+  m_Sprite: {fileID: 1351485044, guid: 20662f93b67befa40ac095d3dcdc517a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
