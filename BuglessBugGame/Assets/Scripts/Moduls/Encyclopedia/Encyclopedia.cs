@@ -18,7 +18,7 @@ public class Encyclopedia : MonoBehaviour
     [SerializeField] private GameObject encyclopediaUI;
 
     [Header("Buttons")]
-    [SerializeField] private Button openBookButton;
+    [SerializeField] private Button[] openBookButton;
     [SerializeField] private Button closeBookButton;
     [SerializeField] private Button nextPageBookButton;
     [SerializeField] private Button previousPageBookButton;
@@ -52,20 +52,24 @@ public class Encyclopedia : MonoBehaviour
     private RectTransform uiRect;
     private Vector2 uiTargetPos;
     private Coroutine slideRoutine;
+    private Tween slideTween;
 
     private void OnEnable()
     {
-        //PlayerInsectPickUp.OnInsectPicked += AddToBook;
+        PlayerInsectPickUp.OnInsectPicked += AddToBook;
     }
 
     private void OnDisable()
     {
-        //PlayerInsectPickUp.OnInsectPicked -= AddToBook;
+        PlayerInsectPickUp.OnInsectPicked -= AddToBook;
     }
 
     void Awake()
     {
-        openBookButton.onClick.AddListener(OpenBook);
+        foreach (Button openButton in openBookButton)
+        {
+            openButton.onClick.AddListener(OpenBook);
+        }
         closeBookButton.onClick.AddListener(CloseBook);
         nextPageBookButton.onClick.AddListener(NextSpread);
         previousPageBookButton.onClick.AddListener(PreviousSpread);
@@ -75,7 +79,7 @@ public class Encyclopedia : MonoBehaviour
 
         if (encyclopediaUI != null)
         {
-            uiRect = encyclopediaUI.GetComponent<RectTransform>();
+            uiRect = encyclopediaUI.transform.GetChild(0).GetComponent<RectTransform>();
             uiTargetPos = uiRect.anchoredPosition;
         }
 
@@ -95,7 +99,6 @@ public class Encyclopedia : MonoBehaviour
     void OpenBook()
     {
         if (encyclopediaUI == null) return;
-
         Vector2 from;
         if (encyclopediaUI.activeSelf)
         {
@@ -107,8 +110,7 @@ public class Encyclopedia : MonoBehaviour
             Canvas.ForceUpdateCanvases();
             from = uiTargetPos + Vector2.down * GetSlideDistance();
             uiRect.anchoredPosition = from;
-            EncAudio.clip = TurnPage;
-            EncAudio.Play();
+            //AudioOpen
         }
 
         leftPage.ShowGrid();
@@ -123,8 +125,7 @@ public class Encyclopedia : MonoBehaviour
         if (encyclopediaUI == null || !encyclopediaUI.activeSelf) return;
 
         Vector2 offscreen = uiTargetPos + Vector2.down * GetSlideDistance();
-        EncAudio.clip = CloseEnc;
-        EncAudio.Play();
+        //close sfx
 
         StartSlide(uiRect.anchoredPosition, offscreen, () =>
         {
@@ -141,25 +142,14 @@ public class Encyclopedia : MonoBehaviour
 
     private void StartSlide(Vector2 from, Vector2 to, Action onComplete)
     {
-        if (slideRoutine != null) StopCoroutine(slideRoutine);
-        slideRoutine = StartCoroutine(SlideRoutine(from, to, onComplete));
-    }
-
-    private IEnumerator SlideRoutine(Vector2 from, Vector2 to, Action onComplete)
-    {
-        float elapsed = 0f;
-
-        while (elapsed < slideDuration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float t = slideCurve.Evaluate(Mathf.Clamp01(elapsed / slideDuration));
-            uiRect.anchoredPosition = Vector2.LerpUnclamped(from, to, t);
-            yield return null;
-        }
-
-        uiRect.anchoredPosition = to;
-        slideRoutine = null;
-        onComplete?.Invoke();
+       slideTween?.Kill();
+       uiRect.anchoredPosition = from;
+       slideTween = uiRect.DOAnchorPos(to, slideDuration).SetEase(slideCurve).SetUpdate(true).SetDelay(0.05f)
+           .OnComplete((() =>
+           {
+               slideRoutine = null;
+               onComplete?.Invoke();
+           }));
     }
 
     void AddToBook(InsectData insectData, int count = 1)

@@ -1,5 +1,5 @@
 using System;
-using System.Collections;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,17 +9,18 @@ public class UIChalet : MonoBehaviour
     [SerializeField] public Button _goWalkButton;
     [SerializeField] public GameObject _parentLobbyUI;
     [SerializeField] public GameObject _parentMapUI;
-    [SerializeField] private RectTransform _mapContent;
 
     [Header("Slide")]
     [SerializeField] private float _slideDuration = 0.5f;
-    [SerializeField] private AnimationCurve _slideCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+    [SerializeField] private Ease _slideEase = Ease.InOutQuad;
 
+    private RectTransform _mapContent;
     private Vector2 _mapTargetPos;
-    private Coroutine _slideRoutine;
+    private Tween _slideTween;
 
     void Start()
     {
+        _mapContent = _parentMapUI.transform.GetChild(0).GetComponent<RectTransform>();
         _mapTargetPos = _mapContent.anchoredPosition;
         _goWalkButton.onClick.AddListener(GoToMap);
     }
@@ -27,8 +28,12 @@ public class UIChalet : MonoBehaviour
     private float GetSlideDistance()
     {
         Canvas.ForceUpdateCanvases();
-        RectTransform canvasRect = (RectTransform)_parentMapUI.transform;
-        return canvasRect.rect.width;
+        return _mapContent.rect.width;
+    }
+
+    private Vector2 GetOffscreenPos()
+    {
+        return _mapTargetPos + Vector2.left * GetSlideDistance();
     }
 
     private void GoToMap()
@@ -39,10 +44,10 @@ public class UIChalet : MonoBehaviour
         _parentMapUI.SetActive(true);
         Canvas.ForceUpdateCanvases();
 
-        Vector2 offscreen = _mapTargetPos + Vector2.left * GetSlideDistance();
+        Vector2 offscreen = GetOffscreenPos();
         _mapContent.anchoredPosition = offscreen;
 
-        StartSlide(offscreen, _mapTargetPos, () =>
+        StartSlide(_mapTargetPos, () =>
         {
             _parentLobbyUI.SetActive(false);
             _goWalkButton.interactable = true;
@@ -53,9 +58,7 @@ public class UIChalet : MonoBehaviour
     {
         _parentLobbyUI.SetActive(true);
 
-        Vector2 offscreen = _mapTargetPos + Vector2.left * GetSlideDistance();
-
-        StartSlide(_mapContent.anchoredPosition, offscreen, () =>
+        StartSlide(GetOffscreenPos(), () =>
         {
             _parentMapUI.SetActive(false);
             _mapContent.anchoredPosition = _mapTargetPos;
@@ -63,31 +66,24 @@ public class UIChalet : MonoBehaviour
         });
     }
 
-    private void StartSlide(Vector2 from, Vector2 to, Action onComplete)
+    private void StartSlide(Vector2 to, Action onComplete)
     {
-        if (_slideRoutine != null) StopCoroutine(_slideRoutine);
-        _slideRoutine = StartCoroutine(SlideRoutine(from, to, onComplete));
-    }
+        _slideTween?.Kill();
 
-    private IEnumerator SlideRoutine(Vector2 from, Vector2 to, Action onComplete)
-    {
-        float elapsed = 0f;
-
-        while (elapsed < _slideDuration)
-        {
-            elapsed += Time.unscaledDeltaTime;
-            float t = _slideCurve.Evaluate(Mathf.Clamp01(elapsed / _slideDuration));
-            _mapContent.anchoredPosition = Vector2.LerpUnclamped(from, to, t);
-            yield return null;
-        }
-
-        _mapContent.anchoredPosition = to;
-        _slideRoutine = null;
-        onComplete?.Invoke();
+        _slideTween = _mapContent
+            .DOAnchorPos(to, _slideDuration)
+            .SetEase(_slideEase)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                _slideTween = null;
+                onComplete?.Invoke();
+            });
     }
 
     private void OnDestroy()
     {
+        _slideTween?.Kill();
         _goWalkButton.onClick.RemoveListener(GoToMap);
     }
 }
