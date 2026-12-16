@@ -236,8 +236,6 @@ public class MiniGameManager : MonoBehaviour
         GameManager.instance.M_UI.journey._outMiniGame_UI.SetActive(true);
     }
 
-
-
     private IEnumerator RunAwayCoroutine()
     {
         var ai = currentMiniGameUI.aiMovements;

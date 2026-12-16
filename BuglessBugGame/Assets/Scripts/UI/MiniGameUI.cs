@@ -96,6 +96,7 @@ public class MiniGameUI : MonoBehaviour
     public UILineDrawer LineDrawer => lineDrawer;
     public RectTransform DrawingArea => drawingArea;
     public bool IsDrawing => isDrawing;
+    private bool IsInsectHidden => aiMovements != null && aiMovements.isHidden;
 
     public void Init(MiniGameManager manager, InsectData bug)
     {
@@ -167,7 +168,6 @@ public class MiniGameUI : MonoBehaviour
     private void Update()
     {
         if (isCatching) return;
-        if (aiMovements != null && aiMovements.isHidden) return;
         HandleInput();
     }
 
@@ -215,6 +215,7 @@ public class MiniGameUI : MonoBehaviour
 
         currentPoints.Add(startScreenPos);
         AppendLocalPoint(startScreenPos);
+        lineDrawer.SetInvalid(IsInsectHidden);
 
         if (UseNetSprite())
         {
@@ -249,6 +250,7 @@ public class MiniGameUI : MonoBehaviour
     {
         currentPoints.Add(screenPos);
         AppendLocalPoint(screenPos);
+        lineDrawer.SetInvalid(IsInsectHidden);
 
         if (UseNetSprite())
         {
@@ -279,6 +281,7 @@ public class MiniGameUI : MonoBehaviour
         currentPoints.Clear();
         currentLocalPoints.Clear();
         lineDrawer.ClearPoints();
+        lineDrawer.SetInvalid(false);
         if(swipeSprite != null) swipeSprite.gameObject.SetActive(false);
     }
 
@@ -350,20 +353,25 @@ public class MiniGameUI : MonoBehaviour
 
         if (currentLocalPoints.Count < minCirclePoints || insectIconRect == null)
         {
-            Debug.Log($"fail A : points={currentLocalPoints.Count}");
+            CheckFail();
+            ResetDrawing();
+            return;
+        }
+        float distStartEnd = Vector2.Distance(currentPoints[0], currentPoints[^1]);
+        if (distStartEnd > circleClosureThreshold)
+        {
+            CheckFail();
+            ResetDrawing();
+            return;
+        }
+        
+        if (IsInsectHidden)
+        {
             CheckFail();
             ResetDrawing();
             return;
         }
 
-        float distStartEnd = Vector2.Distance(currentPoints[0], currentPoints[^1]);
-        if (distStartEnd > circleClosureThreshold)
-        {
-            Debug.Log($"fail B : distStartEnd={distStartEnd}");
-            CheckFail();
-            ResetDrawing();
-            return;
-        }
 
         Vector2 insectPos = InsectLocalPos;
         if (IsPointInsidePolygon(insectPos, currentLocalPoints))
@@ -372,7 +380,6 @@ public class MiniGameUI : MonoBehaviour
         }
         else
         {
-            Debug.Log($"fail C : insect={insectPos}, first={currentLocalPoints[0]}");
             CheckFail();
             ResetDrawing();
         }
@@ -455,12 +462,12 @@ public class MiniGameUI : MonoBehaviour
     {
         isCatching = true;
         ResetDrawing();
+        RectTransform imgRect = netImage.GetComponent<RectTransform>();
 
         if (aiMovements != null) aiMovements.enabled = false;
     
-        RectTransform netRect = netImage.GetComponent<RectTransform>();
         netImage.gameObject.SetActive(true);
-        Vector2 startPos = netRect.anchoredPosition;
+        Vector2 startPos = imgRect.anchoredPosition;
         Vector2 targetPos = insectIconRect.anchoredPosition;
         
         float startAlpha = 0.25f;
@@ -471,7 +478,7 @@ public class MiniGameUI : MonoBehaviour
         {
             t += Time.deltaTime;
             float k = netCurve.Evaluate(Mathf.Clamp01(t / netDuration));
-            netRect.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
+            imgRect.anchoredPosition = Vector2.Lerp(startPos, targetPos, k);
 
             yield return null;
         }

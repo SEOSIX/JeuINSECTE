@@ -18,6 +18,7 @@ public class UILineDrawer : Graphic
     [SerializeField] private float lineThickness = 8f;
     [SerializeField] private float maxLineLength = 1300f;
     [SerializeField] private float fadeDuration = 0.4f;
+    [SerializeField] private Color invalidColor = Color.red;
 
     [Header("Trail & Smoothness")]
     [Tooltip("Nombre de subdivisions entre chaque point pour lisser les courbes")]
@@ -33,6 +34,9 @@ public class UILineDrawer : Graphic
     private readonly List<Vector2> smoothedPoints = new List<Vector2>();
     private readonly List<float> cumulativeDistances = new List<float>();
     private float currentLength = 0f;
+    private Color normalColor;
+    private bool isInvalid;
+
 
     private struct FadingSegment
     {
@@ -56,6 +60,13 @@ public class UILineDrawer : Graphic
     public bool HasActiveLine => points.Count >= 2;
     public Vector2 ActiveStart => points.Count >= 2 ? points[0] : Vector2.zero;
     public Vector2 ActiveEnd => points.Count >= 2 ? points[points.Count - 1] : Vector2.zero;
+    
+    protected override void Awake()
+    {
+        base.Awake();
+        normalColor = color;
+    }
+
 
     private void Update()
     {
@@ -91,6 +102,13 @@ public class UILineDrawer : Graphic
         points.Add(startPoint);
         currentLength = 0f;
         SetVerticesDirty();
+    }
+    
+    public void SetInvalid(bool invalid)
+    {
+        if (isInvalid == invalid) return;
+        isInvalid = invalid;
+        color = invalid ? invalidColor : normalColor;
     }
 
     public void SetPoints(List<Vector2> newPoints)
