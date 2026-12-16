@@ -105,6 +105,8 @@ public class MiniGameUI : MonoBehaviour
         isInputLock = false;
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
         
+        tryCountTxt.text = $"essais restant : {currentTryCount}";
+        
         SetupMovements(bug.typeMiniGame);
 
         if (currentStamina != null) currentStamina.OnChanged -= RefreshStaminaUI;
