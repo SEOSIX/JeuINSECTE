@@ -105,6 +105,7 @@ public class MiniGameUI : MonoBehaviour
         miniGameType = bug.typeMiniGame;
         isInputLock = false;
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
+        netImage.GetComponent<Animator>().enabled = false;
         
         tryCountTxt.text = $"essais restant : {currentTryCount}";
         
@@ -482,7 +483,8 @@ public class MiniGameUI : MonoBehaviour
 
             yield return null;
         }
-
+        
+        netImage.GetComponent<Animator>().enabled = true;
         yield return new WaitForSeconds(netWaitAfterAnim);
         netImage.gameObject.SetActive(false);
         Success();

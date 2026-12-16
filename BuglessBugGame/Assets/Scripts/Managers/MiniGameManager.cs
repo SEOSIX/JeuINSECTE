@@ -8,6 +8,7 @@ using UnityEngine;
 public class MiniGameManager : MonoBehaviour
 {
     [SerializeField] private GameObject instanceMinigameParent;
+    [SerializeField] private GameObject insectGetGameObject;
     
     private GameObject currentMiniGameInstance;
     public MiniGameUI currentMiniGameUI {get; private set;}
@@ -25,6 +26,15 @@ public class MiniGameManager : MonoBehaviour
     [HideInInspector]public Coroutine loseCoroutine;
 
     private InsectData _currentInsectData;
+
+    private void Awake()
+    {
+        Init();
+    }
+    private void Init()
+    {
+        insectGetGameObject.SetActive(false);
+    }
     private void Update()
     {
         if (loseCoroutine != null) return;
@@ -39,6 +49,7 @@ public class MiniGameManager : MonoBehaviour
 
         InsectData picked = insect.PickRandomInsect();
         if (picked == null) return;
+        insectGetGameObject.GetComponent<SpriteRenderer>().sprite = picked.insectIcon;
 
         var insectList = player.playerData.playerInventoryData.insects;
         for (int i = 0; i < insectList.Count; i++)
@@ -137,9 +148,12 @@ public class MiniGameManager : MonoBehaviour
             gm.player.animationManager.SetGetInsect(true);
             yield return StartCoroutine(ZoomInPlayer());
             
-            // add visual on insectHand
+            //visual Insect in HAND
+            insectGetGameObject.SetActive(true);
             
             gm.M_UI.journey.getInsectUI.SetActive(true);
+            
+            //add a specigic description for each insect
             gm.M_UI.journey.getInsectText.text =
                 $"Vous avez attrappé un {currentInsect._insectPicked.insectName}!!\n" +
                 $"t'avais qu'a etre meilleur t'aurai eu un shiny";

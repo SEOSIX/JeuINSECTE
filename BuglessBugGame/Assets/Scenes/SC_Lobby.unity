@@ -2220,6 +2220,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7570657065351294290, guid: 0ab30f550a8a92b40942b2e5c4529a6a, type: 3}
   m_PrefabInstance: {fileID: 1417714612}
   m_PrefabAsset: {fileID: 0}
+--- !u!20 &1446349134 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 1626397393175048642, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+  m_PrefabInstance: {fileID: 2146713862}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1542728051
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2897,6 +2902,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7462981932418598116, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: Camera
+      value: 
+      objectReference: {fileID: 1446349134}
     - target: {fileID: 8139945426383917259, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_Name
       value: -------GAMEMANAGER--------

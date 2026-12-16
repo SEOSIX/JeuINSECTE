@@ -6,7 +6,7 @@ public class PlayerAnimationManager : MonoBehaviour
 
     private static readonly int IsRunHash = Animator.StringToHash("isRun");
     private static readonly int IsCatchHash = Animator.StringToHash("isCatch");
-    private static readonly int IsWin = Animator.StringToHash("isWin");
+    private static readonly int IsWin = Animator.StringToHash("IsWin");
 
     private void Start()
     {

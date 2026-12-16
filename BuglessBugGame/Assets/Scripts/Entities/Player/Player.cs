@@ -4,7 +4,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     [SerializeField] private PlayerData data;
-
+    
     private PlayerController p_controller;
     private PlayerInsectPickUp p_insectPickUp;
     private PlayerAnimationManager p_animationManager;

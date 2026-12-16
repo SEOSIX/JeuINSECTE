@@ -55,17 +55,31 @@ namespace GamePlayCore
         public InsectData PickRandomInsect()
         {
             var spots = spotInsect.insectSpots;
-            _candidates.Clear();
+            if (spots.Count == 0) return null;
+
+            float total = 0f;
+            for (int i = 0; i < spots.Count; i++)
+                total += spots[i].insectChanceSpawn;
+            
+            if (total <= 0f)
+            {
+                _insectPicked = spots[Random.Range(0, spots.Count)].insectData;
+                return _insectPicked;
+            }
+
+            float roll = Random.value * total;
+            float cumulative = 0f;
 
             for (int i = 0; i < spots.Count; i++)
             {
-                if (Random.value < spots[i].insectChanceSpawn)
-                    _candidates.Add(spots[i].insectData);
+                cumulative += spots[i].insectChanceSpawn;
+                if (roll <= cumulative)
+                {
+                    _insectPicked = spots[i].insectData;
+                    return _insectPicked;
+                }
             }
-
-            if (_candidates.Count == 0) return null;
-
-            _insectPicked = _candidates[Random.Range(0, _candidates.Count)];
+            _insectPicked = spots[spots.Count - 1].insectData;
             return _insectPicked;
         }
 
