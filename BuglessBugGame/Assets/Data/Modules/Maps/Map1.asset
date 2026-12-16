@@ -15,6 +15,7 @@ MonoBehaviour:
   insectsNeededForUnlock: 0
   isMapUnlocked: 1
   mapImage: {fileID: 0}
+  mapTitleImage: {fileID: -1573309943, guid: b2778450d227d3247933ce9bb9162a33, type: 3}
   mapName: Jardin
   mapDescription: "Le jardin de la maison ! L'endroit id\xE9al pour d\xE9buter ma
     collection."

@@ -20,7 +20,6 @@ public class EncyclopediaPage : MonoBehaviour
     [SerializeField] private Button closeButton;
 
     [Header("Animation")]
-    [Tooltip("Optionnel : point vers lequel l'insecte se centre. Sinon, centre de la page.")]
     [SerializeField] private RectTransform zoomAnchor;
     [SerializeField] private float zoomScale = 3f;
     [SerializeField] private float duration = 0.4f;

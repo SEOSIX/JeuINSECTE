@@ -4831,6 +4831,7 @@ MonoBehaviour:
   closeBookButton: {fileID: 6783229060893882150}
   nextPageBookButton: {fileID: 2649991570331970767}
   previousPageBookButton: {fileID: 9103255312683446892}
+  mapNameImageUI: {fileID: 7475254823235225357}
   leftPage: {fileID: 4144225121580913429}
   rightPage: {fileID: 1659068309049344324}
   insectPrefab: {fileID: 5180222753044388253, guid: 1d9e0f9e287537c49b71e793bfafbc3e, type: 3}

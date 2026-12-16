@@ -24,6 +24,7 @@ public class Encyclopedia : MonoBehaviour
     [SerializeField] private Button previousPageBookButton;
 
     [Header("Pages")]
+    [SerializeField] private Image mapNameImageUI;
     [SerializeField] private EncyclopediaPage leftPage;
     [SerializeField] private EncyclopediaPage rightPage;
 
@@ -38,8 +39,16 @@ public class Encyclopedia : MonoBehaviour
     [SerializeField] private AnimationCurve slideCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     public EncyclopediaData Data => data;
+    
+    private readonly Dictionary<MapData, List<InsectData>> mapInsects = new Dictionary<MapData, List<InsectData>>();
+    private readonly Dictionary<InsectData, EncyclopediaCell> cellsByInsect = new Dictionary<InsectData, EncyclopediaCell>();
+    private readonly List<(MapData map, int page)> spreads = new List<(MapData, int)>();
 
     private const int InsectsPerSpread = EncyclopediaPage.MaxInsectsPerPage * 2;
+    private const int PerPage = EncyclopediaPage.MaxInsectsPerPage;
+    private int MaxSpread => spreads.Count == 0 ? 0 : spreads.Count - 1;
+    
+    
     private int currentSpread = 0;
 
     private readonly List<EncyclopediaCell> allCells = new List<EncyclopediaCell>();
@@ -86,14 +95,20 @@ public class Encyclopedia : MonoBehaviour
         InitializeFromData();
     }
 
+    private bool IsDiscovered(InsectData insect) => insect.isUnlocked;
+
     private void InitializeFromData()
     {
         if (data == null) return;
 
-        foreach (InsectData insectData in data.encyclopediaData)
+        mapInsects.Clear();
+        foreach (MapData map in data.maps)
         {
-            CreateCell(insectData);
+            mapInsects[map] = map.insectsAvailable;
+            foreach (InsectData insect in map.insectsAvailable)
+                CreateCell(insect);
         }
+        BuildSpreads();
     }
 
     void OpenBook()
@@ -156,75 +171,100 @@ public class Encyclopedia : MonoBehaviour
     {
         if (data == null) return;
 
-        if (!data.encyclopediaData.Contains(insectData))
-        {
-            data.encyclopediaData.Add(insectData);
-            CreateCell(insectData);
+        insectData.isUnlocked = true;
 
-            if (encyclopediaUI != null && encyclopediaUI.activeInHierarchy)
-                RefreshCurrentSpread();
+        if (!data.encyclopediaData.Contains(insectData))
+            data.encyclopediaData.Add(insectData);
+
+        if (encyclopediaUI != null && encyclopediaUI.activeInHierarchy)
+            RefreshCurrentSpread();
+    }
+    
+    private List<InsectData> GetDiscovered(MapData map)
+    {
+        var result = new List<InsectData>();
+        foreach (InsectData insect in mapInsects[map])
+            if (cellsByInsect.ContainsKey(insect))
+                result.Add(insect);
+        return result;
+    }
+    
+    private void BuildSpreads()
+    {
+        spreads.Clear();
+        foreach (MapData map in data.maps)
+        {
+            int count = mapInsects[map].Count;
+            int pages = Mathf.Max(1, Mathf.CeilToInt(count / (float)PerPage));
+            for (int p = 0; p < pages; p++)
+                spreads.Add((map, p));
         }
+        currentSpread = Mathf.Clamp(currentSpread, 0, MaxSpread);
     }
 
     private void CreateCell(InsectData insectData)
     {
+        if (cellsByInsect.ContainsKey(insectData)) return;
+
         GameObject newInsect = Instantiate(insectPrefab, cellPool);
         EncyclopediaCell cell = newInsect.GetComponent<EncyclopediaCell>();
         cell.SetupInsectEncyclopedia(insectData);
         cell.OnCellClicked += HandleCellClicked;
 
-        allCells.Add(cell);
+        cellsByInsect[insectData] = cell;
     }
 
     private void RefreshCurrentSpread()
     {
-        foreach (var c in allCells) c.ResetVisual();
         selectedCell = null;
         ownerPage = null;
         detailPage = null;
         isAnimating = false;
 
+        foreach (EncyclopediaCell c in cellsByInsect.Values)
+        {
+            c.ResetVisual();
+            c.transform.SetParent(cellPool, false);
+            c.gameObject.SetActive(false);
+        }
+
         leftPage.ShowGrid();
         rightPage.ShowGrid();
 
-        int startIndex = currentSpread * InsectsPerSpread;
-
-        for (int i = 0; i < allCells.Count; i++)
+        if (spreads.Count > 0)
         {
-            EncyclopediaCell cell = allCells[i];
+            var (map, page) = spreads[currentSpread];
+            List<InsectData> insects = mapInsects[map];
 
-            if (i >= startIndex && i < startIndex + EncyclopediaPage.MaxInsectsPerPage)
+            int start = page * PerPage;
+            int end = Mathf.Min(start + PerPage, insects.Count);
+            int discoveredCount = 0;
+
+            foreach (InsectData insect in insects)
+                if (IsDiscovered(insect)) discoveredCount++;
+
+            for (int i = start; i < end; i++)
             {
+                EncyclopediaCell cell = cellsByInsect[insects[i]];
                 cell.transform.SetParent(leftPage.Container, false);
                 cell.gameObject.SetActive(true);
             }
-            else if (i >= startIndex + EncyclopediaPage.MaxInsectsPerPage && i < startIndex + InsectsPerSpread)
-            {
-                cell.transform.SetParent(rightPage.Container, false);
-                cell.gameObject.SetActive(true);
-            }
-            else
-            {
-                cell.transform.SetParent(cellPool, false);
-                cell.gameObject.SetActive(false);
-            }
+            mapNameImageUI.sprite = map.mapTitleImage;
         }
+
         UpdateNavigationButtons();
     }
-
     private void HandleCellClicked(EncyclopediaCell cell, InsectData insect)
     {
         if (isAnimating || selectedCell != null) return;
-
-        bool isLeft = cell.transform.parent == leftPage.Container;
-        bool isRight = cell.transform.parent == rightPage.Container;
-        if (!isLeft && !isRight) return;
-
+        if (!IsDiscovered(insect)) return;
+        if (cell.transform.parent != leftPage.Container) return;
+    
         isAnimating = true;
         selectedCell = cell;
-        ownerPage = isLeft ? leftPage : rightPage;
-        detailPage = isLeft ? rightPage : leftPage;
-
+        ownerPage = leftPage;
+        detailPage = rightPage;
+    
         detailPage.ShowDetailPanel(insect);
         ownerPage.ZoomCell(cell).OnComplete(() => isAnimating = false);
     }
@@ -245,11 +285,9 @@ public class Encyclopedia : MonoBehaviour
         });
     }
 
-    private int MaxSpread => allCells.Count == 0 ? 0 : (allCells.Count - 1) / InsectsPerSpread;
-
     private void UpdateNavigationButtons()
     {
-        nextPageBookButton.interactable = allCells.Count > 0 && currentSpread < MaxSpread;
+        nextPageBookButton.interactable = currentSpread < MaxSpread;
         previousPageBookButton.interactable = currentSpread > 0;
     }
 
@@ -260,8 +298,8 @@ public class Encyclopedia : MonoBehaviour
             currentSpread++;
             RefreshCurrentSpread();
         }
-        EncAudio.clip = TurnPage;
-        EncAudio.Play();
+        //EncAudio.clip = TurnPage;
+        //EncAudio.Play();
     }
 
     public void PreviousSpread()
@@ -271,7 +309,7 @@ public class Encyclopedia : MonoBehaviour
             currentSpread--;
             RefreshCurrentSpread();
         }
-        EncAudio.clip = TurnPage;
-        EncAudio.Play();
+        //EncAudio.clip = TurnPage;
+        //EncAudio.Play();
     }
 }

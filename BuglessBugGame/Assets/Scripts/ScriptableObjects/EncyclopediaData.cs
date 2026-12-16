@@ -6,4 +6,5 @@ using UnityEngine;
 public class EncyclopediaData : ScriptableObject
 {
     public List<InsectData> encyclopediaData;
+    public List<MapData> maps;
 }

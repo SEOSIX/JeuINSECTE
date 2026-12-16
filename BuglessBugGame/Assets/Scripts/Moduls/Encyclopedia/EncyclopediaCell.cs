@@ -10,6 +10,9 @@ namespace Moduls
         [Header("RefsUI")]
         [SerializeField] private Image icon;
         [SerializeField] private Button button;
+        
+        [Header("Zoom")]
+        [SerializeField] private int zoomSortingOrder = 500;
 
         private InsectData currentInsect;
         private CanvasGroup canvasGroup;
@@ -72,11 +75,16 @@ namespace Moduls
                 baseScale = iconRect.localScale;
                 isZoomed = true;
             }
+
+            Canvas parentCanvas = icon.GetComponentInParent<Canvas>();
+
             overrideCanvas = icon.gameObject.GetComponent<Canvas>();
             if (overrideCanvas == null)
                 overrideCanvas = icon.gameObject.AddComponent<Canvas>();
+
             overrideCanvas.overrideSorting = true;
-            overrideCanvas.sortingOrder = 10;
+            overrideCanvas.sortingLayerID = parentCanvas.sortingLayerID;
+            overrideCanvas.sortingOrder = zoomSortingOrder;
 
             Sequence seq = DOTween.Sequence();
             seq.Join(iconRect.DOMove(worldCenter, duration).SetEase(ease));

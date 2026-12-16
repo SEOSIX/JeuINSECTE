@@ -12,9 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3094fc5da57f91b4f9172e93a5a54157, type: 3}
   m_Name: Encyclopedia
   m_EditorClassIdentifier: Assembly-CSharp::EncyclopediaData
-  encyclopediaData:
-  - {fileID: 11400000, guid: 1e92b2e965359b94597e456ca37081b5, type: 2}
-  - {fileID: 11400000, guid: 0b7776b4a5eb03a48a30911955c25094, type: 2}
-  - {fileID: 11400000, guid: 18ccfe6e45518f14aa3b4cf66be8ae45, type: 2}
-  - {fileID: 11400000, guid: 8471aa7b882e0f445af57a9fe93516d9, type: 2}
-  - {fileID: 11400000, guid: 418c73fa9ca1eee459ceec390f35138f, type: 2}
+  encyclopediaData: []
+  maps:
+  - {fileID: 11400000, guid: b4c3901c30ad5fd49af543d829836cfb, type: 2}
+  - {fileID: 11400000, guid: d66e11cda288583478b0b4a1a038fb76, type: 2}

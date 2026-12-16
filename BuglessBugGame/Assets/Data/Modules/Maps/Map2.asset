@@ -15,6 +15,7 @@ MonoBehaviour:
   insectsNeededForUnlock: 0
   isMapUnlocked: 1
   mapImage: {fileID: 0}
+  mapTitleImage: {fileID: -1708310157, guid: b2778450d227d3247933ce9bb9162a33, type: 3}
   mapName: "For\xEAt"
   mapDescription: "La for\xEAt \xE0 cot\xE9 de chez moi ! Je vais pouvoir attraper
     des insectes plus rare l\xE0-bas."
