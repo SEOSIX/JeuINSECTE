@@ -61,7 +61,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 2
-    m_ConditionEvent: isWin
+    m_ConditionEvent: IsWin
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 6820204598897615302}
@@ -94,9 +94,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.25
+  m_TransitionDuration: 0.045128915
   m_TransitionOffset: 0
-  m_ExitTime: 0.7
+  m_ExitTime: 0.0000000015628037
   m_HasExitTime: 0
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -148,8 +148,8 @@ AnimatorStateMachine:
     m_State: {fileID: -4956977673204796465}
     m_Position: {x: 210, y: 40, z: 0}
   - serializedVersion: 1
-    m_State: {fileID: 8461178566112601026}
-    m_Position: {x: 210, y: 340, z: 0}
+    m_State: {fileID: 5660932282822068270}
+    m_Position: {x: 250, y: 380, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []
@@ -261,7 +261,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: isWin
+    m_ConditionEvent: IsWin
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: 5660932282822068270}
@@ -337,7 +337,7 @@ AnimatorState:
   m_Transitions:
   - {fileID: -8536185884957551810}
   - {fileID: -7015389237314339561}
-  - {fileID: 6107588035960678796}
+  - {fileID: 5695765226140738460}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0

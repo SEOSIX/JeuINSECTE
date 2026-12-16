@@ -15,7 +15,6 @@ namespace GamePlayCore
         public GameObject vfx;
 
         [Header("UI")]
-        [SerializeField] private Button catchButton;
         [SerializeField] private float catchDelay = 0.7f;
 
         [Header("Detection")]
@@ -30,6 +29,7 @@ namespace GamePlayCore
         [HideInInspector] public InsectData _insectPicked;
         private static readonly List<InsectData> _candidates = new List<InsectData>();
         private static readonly Collider[] _overlapBuffer = new Collider[8];
+        private Button catchButton => GameManager.instance.M_UI.controllerUI.catchButton;
 
         private void Start()
         {
@@ -115,34 +115,7 @@ namespace GamePlayCore
             isCatching = false;
             catchCoroutine = null;
         }
-
-        private void OnTriggerEnter(Collider other)
-        {
-            if (!other.CompareTag("Player")) return;
-
-            GameManager.instance.player.isInteracted = false;
-            isInside = true;
-
-            if (catchButton != null)
-                catchButton.gameObject.SetActive(true);
-        }
-
-        private void OnTriggerExit(Collider other)
-        {
-            if (!other.CompareTag("Player")) return;
-
-            isInside = false;
-
-            if (catchCoroutine != null)
-            {
-                StopCoroutine(catchCoroutine);
-                catchCoroutine = null;
-                isCatching = false;
-            }
-
-            if (catchButton != null)
-                catchButton.gameObject.SetActive(false);
-        }
+        
 
         private void DetectionInsect()
         {
@@ -157,12 +130,31 @@ namespace GamePlayCore
                     break;
                 }
             }
-
-            if (playerInSphere && !wasPlayerInSphere)
+            if (playerInSphere)
             {
-                
-            }
+                GameManager.instance.player.isInteracted = false;
+                isInside = true;
 
+                if (!wasPlayerInSphere && catchButton != null)
+                    catchButton.gameObject.SetActive(true);
+            }
+            else
+            {
+                isInside = false;
+
+                if (wasPlayerInSphere)
+                {
+                    if (catchCoroutine != null)
+                    {
+                        StopCoroutine(catchCoroutine);
+                        catchCoroutine = null;
+                        isCatching = false;
+                    }
+
+                    if (catchButton != null)
+                        catchButton.gameObject.SetActive(false);
+                }
+            }
             wasPlayerInSphere = playerInSphere;
         }
 

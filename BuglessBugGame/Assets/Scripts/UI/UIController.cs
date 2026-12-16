@@ -6,5 +6,5 @@ using UnityEngine.SceneManagement;
 
 public class UIController : MonoBehaviour
 {
-    
+    [SerializeField] public Button catchButton;
 }

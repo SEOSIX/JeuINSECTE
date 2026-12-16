@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
     [HideInInspector]public UIJourney journey;
     [HideInInspector]public UIChalet lobby;
     [HideInInspector]public TerrariumManager terrariumManager;
+    [HideInInspector]public UIController controllerUI;
     
     private bool IsUIActive;
     public bool isUiActive
@@ -20,6 +21,7 @@ public class UIManager : MonoBehaviour
     {
         journey = GetComponent<UIJourney>();
         lobby = GetComponent<UIChalet>();
+        controllerUI = GetComponent<UIController>();
         terrariumManager = TerrariumManager.Instance;
     }
 }
