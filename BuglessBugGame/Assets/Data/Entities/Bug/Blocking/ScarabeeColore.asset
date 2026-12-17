@@ -21,7 +21,7 @@ MonoBehaviour:
   catchCount: 0
   isUnlocked: 1
   coinValueOnResell: 5
-  catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: b849ed2fe5887ab47b3e610c961128b3, type: 3}
+  catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: 90153f7b4a8ecdf479ca41c89251b53d, type: 3}
   bugSpeed: 175
   tryCount: 4
   typeCatch: 1

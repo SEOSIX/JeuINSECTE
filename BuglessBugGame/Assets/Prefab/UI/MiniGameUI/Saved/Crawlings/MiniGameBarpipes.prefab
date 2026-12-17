@@ -211,12 +211,12 @@ MonoBehaviour:
   coefFuite: 2
   jumpingState: 0
   jumpHeight: 300
-  jumpDuration: 0.6
+  jumpDuration: 0.3
   horizontalFactor: 2.94
-  waitRange: {x: 0.4, y: 1.2}
+  waitRange: {x: 0.8, y: 1}
   jumpHeightVariation: 0.1
-  groundDivisorRange: {x: 0.1, y: 10}
-  wallBounceJumps: {x: 3, y: 4}
+  groundDivisorRange: {x: 0.8, y: 3}
+  wallBounceJumps: {x: 6, y: 6}
   maxTilt: 30
 --- !u!1 &1569439630306456029
 GameObject:
