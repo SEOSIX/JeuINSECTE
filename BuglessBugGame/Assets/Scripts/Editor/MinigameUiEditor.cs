@@ -32,6 +32,10 @@ public class MiniGameUiEditor : Editor
 
     private SerializedProperty circleClosureThreshold;
     private SerializedProperty minCirclePoints;
+    
+    private SerializedProperty playAreaCenter;
+    private SerializedProperty playAreaSize;
+    private SerializedProperty playAreaGizmoColor;
 
     private SerializedProperty showGizmos;
     private SerializedProperty insectGizmoColor;
@@ -69,6 +73,10 @@ public class MiniGameUiEditor : Editor
 
         circleClosureThreshold = serializedObject.FindProperty("circleClosureThreshold");
         minCirclePoints = serializedObject.FindProperty("minCirclePoints");
+        
+        playAreaCenter = serializedObject.FindProperty("playAreaCenter");
+        playAreaSize = serializedObject.FindProperty("playAreaSize");
+        playAreaGizmoColor = serializedObject.FindProperty("playAreaGizmoColor");
 
         showGizmos = serializedObject.FindProperty("showGizmos");
         insectGizmoColor = serializedObject.FindProperty("insectGizmoColor");
@@ -94,8 +102,10 @@ public class MiniGameUiEditor : Editor
         EditorGUILayout.PropertyField(loseInsectGo);
         EditorGUILayout.PropertyField(sliderStamina);
 
+        DrawPlayAreaFields();
         DrawMiniGameTypeFields();
         DrawCatchTypeFields();
+        DrawGizmoFields();
 
         serializedObject.ApplyModifiedProperties();
     }
@@ -165,6 +175,44 @@ public class MiniGameUiEditor : Editor
 
             if (netImage.objectReferenceValue == null)
                 EditorGUILayout.HelpBox("No net image assigned: the catch animation will throw an error.", MessageType.Warning);
+        }
+    }
+    
+    private void DrawPlayAreaFields()
+    {
+        EditorGUILayout.Space(6);
+        EditorGUILayout.PropertyField(playAreaCenter, new GUIContent("Center"));
+        EditorGUILayout.PropertyField(playAreaSize, new GUIContent("Size"));
+
+        // Évite une taille nulle ou négative
+        Vector2 size = playAreaSize.vector2Value;
+        if (size.x < 10f || size.y < 10f)
+            playAreaSize.vector2Value = Vector2.Max(size, Vector2.one * 10f);
+
+        if (GUILayout.Button("Adapter à la racine"))
+        {
+            if (((MiniGameUI)target).transform is RectTransform root)
+            {
+                playAreaCenter.vector2Value = Vector2.zero;
+                playAreaSize.vector2Value = root.rect.size;
+            }
+        }
+    }
+
+    private void DrawGizmoFields()
+    {
+        EditorGUILayout.Space(6);
+        EditorGUILayout.LabelField("Gizmos", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(showGizmos);
+
+        if (showGizmos.boolValue)
+        {
+            EditorGUI.indentLevel++;
+            EditorGUILayout.PropertyField(playAreaGizmoColor, new GUIContent("MiniGame Area Color"));
+            EditorGUILayout.PropertyField(insectGizmoColor);
+            EditorGUILayout.PropertyField(lineGizmoColor);
+            EditorGUILayout.PropertyField(arrowGizmoColor);
+            EditorGUI.indentLevel--;
         }
     }
 

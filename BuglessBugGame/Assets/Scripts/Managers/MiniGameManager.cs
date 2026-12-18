@@ -42,7 +42,7 @@ public class MiniGameManager : MonoBehaviour
 
     public void DetectForInteraction(Insect insect)
     {
-        if (IsMiniGameActive) return;
+        if (IsMiniGameActive || isTransitioning) return;
 
         Player player = GameManager.instance.player;
         player.isInteracted = false;

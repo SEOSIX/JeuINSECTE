@@ -255,10 +255,13 @@ MonoBehaviour:
     m_RotationOrder: 4
   circleClosureThreshold: 200
   minCirclePoints: 10
+  playAreaCenter: {x: 0, y: 0}
+  playAreaSize: {x: 1967.47, y: 830}
   showGizmos: 1
   insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
   lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   arrowGizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  playAreaGizmoColor: {r: 0.030037403, g: 1, b: 0, a: 0}
 --- !u!222 &343543356304754656
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1326,7 +1329,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5118011640802245011, guid: 68db7cba6f1995543adcdd9af0bae68c, type: 3}
       propertyPath: drawMode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5118011640802245011, guid: 68db7cba6f1995543adcdd9af0bae68c, type: 3}
       propertyPath: fadeDuration

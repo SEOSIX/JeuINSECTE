@@ -7,6 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Matrix4x4 = UnityEngine.Matrix4x4;
 using Quaternion = UnityEngine.Quaternion;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
@@ -55,11 +56,16 @@ public class MiniGameUI : MonoBehaviour
     [SerializeField] private float circleClosureThreshold = 50f;
     [SerializeField] private int minCirclePoints = 10;
     
+    [Header("MiniGame Area")]
+    [SerializeField] private Vector2 playAreaCenter = Vector2.zero;
+    [SerializeField] private Vector2 playAreaSize = new Vector2(1000f, 600f);
+    
     [Header("Gizmos")]
     [SerializeField] private bool showGizmos = true;
     [SerializeField] private Color insectGizmoColor = Color.green;
     [SerializeField] private Color lineGizmoColor = Color.yellow;
     [SerializeField] private Color arrowGizmoColor = Color.red;
+    [SerializeField] private Color playAreaGizmoColor;
 
     private MiniGameManager miniGameManager;
     private InsectData.TypeCatch typeCatch;
@@ -89,14 +95,24 @@ public class MiniGameUI : MonoBehaviour
     public BlockInsectAI blockAiMovements { get; private set; }
     
     private InsectStamina currentStamina;
-
-    public TextMeshProUGUI countTryText => tryCountTxt;
     
     private Vector2 InsectLocalPos => drawingArea.InverseTransformPoint(insectIconRect.position);
     public UILineDrawer LineDrawer => lineDrawer;
-    public RectTransform DrawingArea => drawingArea;
+    public Rect PlayArea => new Rect(playAreaCenter - playAreaSize * 0.5f, playAreaSize);
+    private RectTransform RootRect => (RectTransform)transform;
+
     public bool IsDrawing => isDrawing;
     private bool IsInsectHidden => aiMovements != null && aiMovements.isHidden;
+    
+    private Camera UICam =>
+        rootCanvas != null && rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay
+            ? rootCanvas.worldCamera
+            : null;
+    
+    private void OnValidate()
+    {
+        playAreaSize = Vector2.Max(playAreaSize, Vector2.one * 10f);
+    }
 
     public void Init(MiniGameManager manager, InsectData bug)
     {
@@ -105,7 +121,9 @@ public class MiniGameUI : MonoBehaviour
         miniGameType = bug.typeMiniGame;
         isInputLock = false;
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
-        netImage.GetComponent<Animator>().enabled = false;
+        if (netImage != null)
+            netImage.GetComponent<Animator>().enabled = false;
+        
         
         tryCountTxt.text = $"essais restant : {currentTryCount}";
         
@@ -127,6 +145,8 @@ public class MiniGameUI : MonoBehaviour
             currentStamina.OnChanged += RefreshStaminaUI;
         }
     }
+    
+    
     private void SetupMovements(InsectData.TypeMiniGame type)
     {
         hideAiMovements = null;
@@ -182,8 +202,10 @@ public class MiniGameUI : MonoBehaviour
     {
         if (currentStamina != null) currentStamina.OnChanged -= RefreshStaminaUI;
     }
+    
+    #region MiniGameInputDraw
 
-    private void HandleInput()
+     private void HandleInput()
     {
         Pointer pointer = Pointer.current;
         if (pointer == null) return;
@@ -199,13 +221,17 @@ public class MiniGameUI : MonoBehaviour
 
         if (pressed)
         {
-            if (!isDrawing) StartInput(screenPos);
-            else AddPoint(screenPos);
+            if (!isDrawing)
+            {
+                if (!IsInPlayArea(screenPos)) return;
+                StartInput(screenPos);
+            }
+            else
+                AddPoint(ClampToPlayArea(screenPos));
+            
         }
         else if (isDrawing)
-        {
             EndInput();
-        }
     }
 
     private void StartInput(Vector2 startScreenPos)
@@ -301,6 +327,27 @@ public class MiniGameUI : MonoBehaviour
             }
         }
     }
+    
+    private bool IsInPlayArea(Vector2 screenPos)
+    {
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(RootRect, screenPos, UICam, out Vector2 local);
+        return PlayArea.Contains(local);
+    }
+    
+    
+    private Vector2 ClampToPlayArea(Vector2 screenPos)
+    {
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(RootRect, screenPos, UICam, out Vector2 local);
+
+        Rect r = PlayArea;
+        local.x = Mathf.Clamp(local.x, r.xMin, r.xMax);
+        local.y = Mathf.Clamp(local.y, r.yMin, r.yMax);
+
+        Vector3 world = RootRect.TransformPoint(local);
+        return RectTransformUtility.WorldToScreenPoint(UICam, world);
+    }
+    
+    #endregion
     
     #region Swipe Sprite
 
@@ -495,9 +542,33 @@ public class MiniGameUI : MonoBehaviour
     private void Success() => miniGameManager?.OnMiniGameSuccess();
     private void Fail() => miniGameManager?.OnMiniGameFailed();
     
+    [ContextMenu("Play Area : adapter à la racine")]
+    private void FitPlayAreaToRoot()
+    {
+        playAreaCenter = Vector2.zero;
+        playAreaSize = RootRect.rect.size;
+    }
+    
     private void OnDrawGizmos()
     {
         if (!showGizmos || drawingArea == null) return;
+        
+        Matrix4x4 prev = Gizmos.matrix;
+        Gizmos.matrix = RootRect.localToWorldMatrix;
+
+        Vector3 c = playAreaCenter;
+        Vector3 s = new Vector3(playAreaSize.x, playAreaSize.y, 0f);
+
+        Color fill = playAreaGizmoColor; fill.a = 0.08f;
+        Gizmos.color = fill;
+        Gizmos.DrawCube(c, s);
+
+        Gizmos.color = playAreaGizmoColor;
+        Gizmos.DrawWireCube(c, s);
+
+        Gizmos.matrix = prev;
+
+        if (drawingArea == null) return;
 
         float scale = drawingArea.lossyScale.x;
 

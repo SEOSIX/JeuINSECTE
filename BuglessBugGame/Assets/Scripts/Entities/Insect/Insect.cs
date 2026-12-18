@@ -29,6 +29,7 @@ namespace GamePlayCore
         [HideInInspector] public InsectData _insectPicked;
         private static readonly List<InsectData> _candidates = new List<InsectData>();
         private static readonly Collider[] _overlapBuffer = new Collider[8];
+        private static bool s_catchPending;
         private Button catchButtonUI => GameManager.instance.M_UI.controllerUI.catchButton;
 
         private void Start()
@@ -41,6 +42,7 @@ namespace GamePlayCore
 
         private void OnDestroy()
         {
+            if (isCatching) s_catchPending = false;
             if (catchButtonUI != null)
                 catchButtonUI.onClick.RemoveListener(OnCatchButtonClicked);
         }
@@ -80,16 +82,18 @@ namespace GamePlayCore
         // Interaction via le bouton de CET insecte
         private void OnCatchButtonClicked()
         {
-            if (isCatching || !isInside) return;
+            if (isCatching || !isInside || s_catchPending) return;
+            if (GameManager.instance.M_MiniGameManager.IsMiniGameActive) return;
+
             catchCoroutine = StartCoroutine(CatchRoutine());
         }
 
         private IEnumerator CatchRoutine()
         {
             isCatching = true;
+            s_catchPending = true;
 
-            Player player = GameManager.instance.player;
-            player.animationManager.SetCatch();
+            GameManager.instance.player.animationManager.SetCatch();
 
             yield return new WaitForSeconds(catchDelay);
 
@@ -97,6 +101,7 @@ namespace GamePlayCore
                 GameManager.instance.M_MiniGameManager.DetectForInteraction(this);
 
             isCatching = false;
+            s_catchPending = false;
             catchCoroutine = null;
         }
         
@@ -143,6 +148,7 @@ namespace GamePlayCore
             {
                 StopCoroutine(catchCoroutine);
                 catchCoroutine = null;
+                if (isCatching) s_catchPending = false;
                 isCatching = false;
             }
 

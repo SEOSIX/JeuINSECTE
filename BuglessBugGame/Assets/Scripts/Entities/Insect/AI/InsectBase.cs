@@ -30,15 +30,21 @@ public abstract class InsectBase : MonoBehaviour, IInsect
     {
         throw new System.NotImplementedException();
     }
+    protected Rect GetMoveBounds()
+    {
+        var ui = miniGameManager != null ? miniGameManager.currentMiniGameUI : null;
+        return ui != null ? ui.PlayArea : canvasRectTransform.rect;
+    }
 
     public void LimitToScreen()
     {
-        Vector2 half = canvasRectTransform.rect.size * 0.5f;
+        Rect area = GetMoveBounds();
         Vector2 halfInsect = insectTransform.rect.size * 0.5f;
-        Vector2 min = -half + halfInsect;
-        Vector2 max = half - halfInsect;
+        Vector2 min = area.min + halfInsect;
+        Vector2 max = area.max - halfInsect;
 
         Vector2 pos = insectTransform.anchoredPosition;
+        
         if (pos.x <= min.x)
         {
             pos.x = min.x;
