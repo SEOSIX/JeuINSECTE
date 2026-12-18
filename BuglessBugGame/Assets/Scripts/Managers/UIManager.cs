@@ -11,10 +11,15 @@ public class UIManager : MonoBehaviour
     [HideInInspector]public UIController controllerUI;
     
     private bool IsUIActive;
+    private bool canOpenTerrariums;
     public bool isUiActive
     {
         get => IsUIActive;
         set => IsUIActive = value;
+    }
+    public bool CanOpenTerrariums { 
+        get => canOpenTerrariums;
+        set => canOpenTerrariums = value;
     }
 
     void Awake()

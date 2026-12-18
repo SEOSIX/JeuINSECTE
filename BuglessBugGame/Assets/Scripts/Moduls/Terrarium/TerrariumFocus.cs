@@ -78,8 +78,9 @@ public class TerrariumFocus : MonoBehaviour
         UpdateOrbit();
     }
 
-    public void Enter(Transform item, Vector3 restLocalPos)
+    public bool Enter(Transform item, Vector3 restLocalPos)
     {
+        if (!GameManager.instance.M_UI.CanOpenTerrariums) return false;
         if (orbitActive) cam.transform.SetPositionAndRotation(baseCamPos, baseCamRot);
         else homeCamPos = cam.transform.position;
 
@@ -138,6 +139,7 @@ public class TerrariumFocus : MonoBehaviour
         {
             InputSystem.EnableDevice(UnityEngine.InputSystem.Gyroscope.current);
         }
+        return true;
     }
 
     public void Exit()
