@@ -31,7 +31,6 @@ public class PlayerInsectPickUp : MonoBehaviour
             return;
         }
         
-        Debug.Log(LastPickedInsect);
         
         List<InsectSlot> insects = inventoryData.insects;
         InsectSlot existingSlot = insects.Find(slot => slot.insect == insect);

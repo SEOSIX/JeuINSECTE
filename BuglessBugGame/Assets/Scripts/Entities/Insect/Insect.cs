@@ -29,57 +29,42 @@ namespace GamePlayCore
         [HideInInspector] public InsectData _insectPicked;
         private static readonly List<InsectData> _candidates = new List<InsectData>();
         private static readonly Collider[] _overlapBuffer = new Collider[8];
-        private Button catchButton => GameManager.instance.M_UI.controllerUI.catchButton;
+        private Button catchButtonUI => GameManager.instance.M_UI.controllerUI.catchButton;
 
         private void Start()
         {
-            if (catchButton != null)
+            if (catchButtonUI != null)
             {
-                catchButton.onClick.AddListener(OnCatchButtonClicked);
-                catchButton.gameObject.SetActive(false);
+                catchButtonUI.onClick.AddListener(OnCatchButtonClicked);
             }
         }
 
         private void OnDestroy()
         {
-            if (catchButton != null)
-                catchButton.onClick.RemoveListener(OnCatchButtonClicked);
+            if (catchButtonUI != null)
+                catchButtonUI.onClick.RemoveListener(OnCatchButtonClicked);
         }
 
         private void Update()
         {
-            CheckForInteract();
             DetectionInsect();
+            CheckForInteract();
         }
 
         public InsectData PickRandomInsect()
         {
             var spots = spotInsect.insectSpots;
-            if (spots.Count == 0) return null;
-
-            float total = 0f;
-            for (int i = 0; i < spots.Count; i++)
-                total += spots[i].insectChanceSpawn;
-            
-            if (total <= 0f)
-            {
-                _insectPicked = spots[Random.Range(0, spots.Count)].insectData;
-                return _insectPicked;
-            }
-
-            float roll = Random.value * total;
-            float cumulative = 0f;
+            _candidates.Clear();
 
             for (int i = 0; i < spots.Count; i++)
             {
-                cumulative += spots[i].insectChanceSpawn;
-                if (roll <= cumulative)
-                {
-                    _insectPicked = spots[i].insectData;
-                    return _insectPicked;
-                }
+                if (Random.value < spots[i].insectChanceSpawn)
+                    _candidates.Add(spots[i].insectData);
             }
-            _insectPicked = spots[spots.Count - 1].insectData;
+
+            if (_candidates.Count == 0) return null;
+
+            _insectPicked = _candidates[Random.Range(0, _candidates.Count)];
             return _insectPicked;
         }
 
@@ -108,7 +93,6 @@ namespace GamePlayCore
 
             yield return new WaitForSeconds(catchDelay);
 
-            // Le joueur est peut-être sorti de la zone pendant l'animation
             if (isInside)
                 GameManager.instance.M_MiniGameManager.DetectForInteraction(this);
 
@@ -119,7 +103,9 @@ namespace GamePlayCore
 
         private void DetectionInsect()
         {
-            int hitCount = Physics.OverlapSphereNonAlloc(transform.position, detectionRadius, _overlapBuffer, playerLayer);
+            int hitCount = Physics.OverlapSphereNonAlloc(
+                transform.position, detectionRadius, _overlapBuffer, playerLayer);
+
             bool playerInSphere = false;
 
             for (int i = 0; i < hitCount; i++)
@@ -130,32 +116,38 @@ namespace GamePlayCore
                     break;
                 }
             }
-            if (playerInSphere)
-            {
-                GameManager.instance.player.isInteracted = false;
-                isInside = true;
+            
+            if (playerInSphere && !wasPlayerInSphere)
+                OnPlayerEnter();
 
-                if (!wasPlayerInSphere && catchButton != null)
-                    catchButton.gameObject.SetActive(true);
-            }
-            else
-            {
-                isInside = false;
+            else if (!playerInSphere && wasPlayerInSphere)
+                OnPlayerExit();
 
-                if (wasPlayerInSphere)
-                {
-                    if (catchCoroutine != null)
-                    {
-                        StopCoroutine(catchCoroutine);
-                        catchCoroutine = null;
-                        isCatching = false;
-                    }
-
-                    if (catchButton != null)
-                        catchButton.gameObject.SetActive(false);
-                }
-            }
             wasPlayerInSphere = playerInSphere;
+        }
+
+        private void OnPlayerEnter()
+        {
+            GameManager.instance.player.isInteracted = false;
+            isInside = true;
+
+            if (catchButtonUI != null)
+                catchButtonUI.image.color = Color.white;
+        }
+
+        private void OnPlayerExit()
+        {
+            isInside = false;
+
+            if (catchCoroutine != null)
+            {
+                StopCoroutine(catchCoroutine);
+                catchCoroutine = null;
+                isCatching = false;
+            }
+
+            if (catchButtonUI != null)
+                catchButtonUI.image.color = Color.gray;
         }
 
         private void OnDrawGizmosSelected()

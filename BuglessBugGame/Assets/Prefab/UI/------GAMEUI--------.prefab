@@ -1222,6 +1222,41 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!1 &1441680323237696438
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3905349633203635194}
+  m_Layer: 0
+  m_Name: BookArea
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3905349633203635194
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1441680323237696438}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6226207936839950219}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 41.50049, y: -10.999939}
+  m_SizeDelta: {x: 1693, y: 862}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1462173803167990384
 GameObject:
   m_ObjectHideFlags: 0
@@ -4779,6 +4814,7 @@ GameObject:
   - component: {fileID: 2828627448821588704}
   - component: {fileID: 5922177491330841097}
   - component: {fileID: 3090448477016171515}
+  - component: {fileID: 3330359253618068257}
   m_Layer: 0
   m_Name: ------GAMEUI--------
   m_TagString: Untagged
@@ -4825,6 +4861,7 @@ MonoBehaviour:
   TurnPage: {fileID: 8300000, guid: ae1068f075d047642bb6ff939789ec2f, type: 3}
   CloseEnc: {fileID: 8300000, guid: 5356b78268c0173409e41b5b2784c210, type: 3}
   encyclopediaUI: {fileID: 5147967830268711044}
+  pageCurl: {fileID: 3330359253618068257}
   openBookButton:
   - {fileID: 8052981048580391938}
   - {fileID: 215625161795019333}
@@ -4933,6 +4970,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TransitionManager
   duration: 0.8
+--- !u!114 &3330359253618068257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4972461908132216335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd37ba344041ca94c9c31ada9a592e45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EncyclopediaPageCurl
+  pageRect: {fileID: 3905349633203635194}
+  pageSize: {x: 835, y: 862}
+  flipPivot: {fileID: 3888906635797368798}
+  pageReferenceSprite: {fileID: 2101145358, guid: 35b885d6740066c4cbdbe79bc31038eb, type: 3}
+  openDirection: 1
+  flipDuration: 0.45
+  flipEase: 4
+  curlArcHeight: 0.18
+  backPagePaperTint: {r: 0.92, g: 0.88, b: 0.8, a: 1}
+  castShadowIntensity: 0.597
+  creaseShadowIntensity: 0.628
+  castShadowWidth: 86.5
+  creaseShadowWidth: 60
 --- !u!1 &5101082201256186870
 GameObject:
   m_ObjectHideFlags: 0
@@ -5128,7 +5190,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3947658183321109221
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6122,6 +6184,7 @@ RectTransform:
   - {fileID: 4755415408521773912}
   - {fileID: 3888906635797368798}
   - {fileID: 4594068295625977826}
+  - {fileID: 3905349633203635194}
   m_Father: {fileID: 3947658183321109221}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}

@@ -61,6 +61,7 @@ public class FlyingAI : InsectBase
 
     private void FixedUpdate()
     {
+        if (data == null || miniGameManager == null) return;
         if (hasEscaped) return;
         if (caugth) return;
 

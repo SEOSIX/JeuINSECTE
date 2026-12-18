@@ -16,6 +16,9 @@ public class Encyclopedia : MonoBehaviour
 
     [Header("ParentsUI")]
     [SerializeField] private GameObject encyclopediaUI;
+    
+    [Header("Curl")]
+    [SerializeField] private EncyclopediaPageCurl pageCurl;
 
     [Header("Buttons")]
     [SerializeField] private Button[] openBookButton;
@@ -293,23 +296,55 @@ public class Encyclopedia : MonoBehaviour
 
     public void NextSpread()
     {
-        if (currentSpread < MaxSpread)
+        if (isAnimating || currentSpread >= MaxSpread) return;
+
+        if (pageCurl != null)
+        {
+            isAnimating = true;
+            pageCurl.FlipBackward(() =>
+            {
+                currentSpread++;
+                RefreshCurrentSpread();
+                isAnimating = true;
+            }, () => isAnimating = false);
+        }
+        else
         {
             currentSpread++;
             RefreshCurrentSpread();
         }
-        //EncAudio.clip = TurnPage;
-        //EncAudio.Play();
+
+        if (EncAudio != null && TurnPage != null)
+        {
+            EncAudio.clip = TurnPage;
+            EncAudio.Play();
+        }
     }
 
     public void PreviousSpread()
     {
-        if (currentSpread > 0)
+        if (isAnimating || currentSpread <= 0) return;
+
+        if (pageCurl != null)
+        {
+            isAnimating = true;
+            pageCurl.FlipForward(() =>
+            {
+                currentSpread--;
+                RefreshCurrentSpread();
+                isAnimating = true;
+            }, () => isAnimating = false);
+        }
+        else
         {
             currentSpread--;
             RefreshCurrentSpread();
         }
-        //EncAudio.clip = TurnPage;
-        //EncAudio.Play();
+
+        if (EncAudio != null && TurnPage != null)
+        {
+            EncAudio.clip = TurnPage;
+            EncAudio.Play();
+        }
     }
 }
