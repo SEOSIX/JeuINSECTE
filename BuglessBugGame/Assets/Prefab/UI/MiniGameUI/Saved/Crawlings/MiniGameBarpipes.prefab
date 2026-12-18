@@ -181,12 +181,15 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  circleClosureThreshold: 200
+  circleClosureThreshold: 300
   minCirclePoints: 10
+  playAreaCenter: {x: 0, y: 0}
+  playAreaSize: {x: 2023.7, y: 824}
   showGizmos: 1
   insectGizmoColor: {r: 0, g: 1, b: 0, a: 1}
   lineGizmoColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   arrowGizmoColor: {r: 1, g: 0, b: 0, a: 1}
+  playAreaGizmoColor: {r: 0.07932472, g: 1, b: 0, a: 0}
 --- !u!222 &343543356304754656
 CanvasRenderer:
   m_ObjectHideFlags: 0
