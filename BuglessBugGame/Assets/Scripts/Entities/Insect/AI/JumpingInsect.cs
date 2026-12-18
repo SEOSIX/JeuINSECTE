@@ -97,7 +97,8 @@ public class JumpingInsect : InsectBase
         startGroundY = targetGroundY;
         targetGroundY = PickRandomGroundY();
 
-        float ceiling = canvasRectTransform.rect.size.y * 0.5f - insectTransform.rect.size.y * 0.5f;
+        Rect area = GetMoveBounds();
+        float ceiling = area.yMax - insectTransform.rect.size.y * 0.5f;
         float maxAllowed = ceiling - Mathf.Max(startGroundY, targetGroundY);
         float wanted = jumpHeight * (1f + Random.Range(-jumpHeightVariation, jumpHeightVariation));
         currentHeight = Mathf.Max(0f, Mathf.Min(wanted, maxAllowed));
@@ -111,10 +112,10 @@ public class JumpingInsect : InsectBase
         Vector2 pos = insectTransform.anchoredPosition;
         pos.x += facing * data.bugSpeed * horizontalFactor * Time.deltaTime;
 
-        Vector2 halfCanvas = canvasRectTransform.rect.size * 0.5f;
+        Rect area = GetMoveBounds();
         Vector2 halfInsect = insectTransform.rect.size * 0.5f;
-        float minX = -halfCanvas.x + halfInsect.x;
-        float maxX = halfCanvas.x - halfInsect.x;
+        float minX = area.xMin + halfInsect.x;
+        float maxX = area.xMax - halfInsect.x;
 
         if (pos.x <= minX)
         {
@@ -129,6 +130,7 @@ public class JumpingInsect : InsectBase
 
         float baseY = Mathf.Lerp(startGroundY, targetGroundY, t);
         pos.y = baseY + currentHeight * 4f * t * (1f - t);
+        pos.y = Mathf.Clamp(pos.y, area.yMin + halfInsect.y, area.yMax - halfInsect.y);
 
         if (t >= 1f)
         {
@@ -165,10 +167,11 @@ public class JumpingInsect : InsectBase
 
     private float PickRandomGroundY()
     {
-        float halfCanvasY = canvasRectTransform.rect.size.y * 0.5f;
+        Rect area = GetMoveBounds();
         float halfInsectY = insectTransform.rect.size.y * 0.5f;
         float divisor = Random.Range(groundDivisorRange.x, groundDivisorRange.y);
-        return (-halfCanvasY / divisor) + halfInsectY;
+        float y = area.center.y - (area.height * 0.5f) / divisor + halfInsectY;
+        return Mathf.Clamp(y, area.yMin + halfInsectY, area.yMax - halfInsectY);
     }
 
     private void ApplyVisual(float t)

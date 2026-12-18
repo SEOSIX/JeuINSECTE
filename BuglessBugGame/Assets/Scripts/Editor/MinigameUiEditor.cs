@@ -184,7 +184,6 @@ public class MiniGameUiEditor : Editor
         EditorGUILayout.PropertyField(playAreaCenter, new GUIContent("Center"));
         EditorGUILayout.PropertyField(playAreaSize, new GUIContent("Size"));
 
-        // Évite une taille nulle ou négative
         Vector2 size = playAreaSize.vector2Value;
         if (size.x < 10f || size.y < 10f)
             playAreaSize.vector2Value = Vector2.Max(size, Vector2.one * 10f);

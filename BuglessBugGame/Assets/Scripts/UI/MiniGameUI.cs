@@ -264,12 +264,9 @@ public class MiniGameUI : MonoBehaviour
         switch (typeCatch)
         {
             case InsectData.TypeCatch.DrawCircle:
-                if (currentLocalPoints.Count >= minCirclePoints)
-                    CheckFail();
                 CheckCircle();
                 break;
         }
-
         ResetDrawing();
     }
 
@@ -314,6 +311,7 @@ public class MiniGameUI : MonoBehaviour
 
     private void CheckFail()
     {
+        if (IsInsectHidden) return;
         if (miniGameManager.loseCoroutine != null) return;
 
         if (miniGameManager.currentInsect._insectPicked.insectBlockingData.staminaInsect <= 0)
