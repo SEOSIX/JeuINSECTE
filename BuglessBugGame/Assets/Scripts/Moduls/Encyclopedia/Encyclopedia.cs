@@ -74,6 +74,8 @@ public class Encyclopedia : MonoBehaviour
     private void OnDisable()
     {
         PlayerInsectPickUp.OnInsectPicked -= AddToBook;
+        if (GameManager.instance != null)
+            GameManager.instance.M_UI.CanOpenTerrariums = true;
     }
 
     void Awake()
@@ -117,6 +119,7 @@ public class Encyclopedia : MonoBehaviour
     void OpenBook()
     {
         if (encyclopediaUI == null) return;
+        GameManager.instance.M_UI.CanOpenTerrariums = false;
         Vector2 from;
         if (encyclopediaUI.activeSelf)
         {
@@ -140,11 +143,13 @@ public class Encyclopedia : MonoBehaviour
 
     void CloseBook()
     {
-        if (encyclopediaUI == null || !encyclopediaUI.activeSelf) return;
+        if (encyclopediaUI == null) return;
+
+        GameManager.instance.M_UI.CanOpenTerrariums = true;
+
+        if (!encyclopediaUI.activeSelf) return;
 
         Vector2 offscreen = uiTargetPos + Vector2.down * GetSlideDistance();
-        //close sfx
-
         StartSlide(uiRect.anchoredPosition, offscreen, () =>
         {
             encyclopediaUI.SetActive(false);

@@ -243,10 +243,9 @@ public class TerrariumManager : MonoBehaviour
         if (canScroll && isTap)
         {
             Transform item = RaycastItem(lastPos);
-            if (item != null)
+            if (item != null && focus.Enter(item, terrariumsShownPos + Vector3.right * scroll))
             {
                 canScroll = false;
-                focus.Enter(item, terrariumsShownPos + Vector3.right * scroll);
                 terrariumSelected?.Invoke(item);
             }
         }
@@ -286,7 +285,7 @@ public class TerrariumManager : MonoBehaviour
     public void OpenTerrariums()
     {
         if (focus != null && focus.IsFocused) return;
-
+        
         slotsContainer.SetActive(true);
         terrariumsContainer.gameObject.SetActive(true);
         
