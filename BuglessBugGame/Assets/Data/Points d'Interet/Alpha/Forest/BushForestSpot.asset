@@ -14,8 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InsectSpot
   insectSpots:
   - insectData: {fileID: 11400000, guid: 3c601bdc0a675a946a042e403052e5f3, type: 2}
-    insectChanceSpawn: 0.4
+    insectChanceSpawn: 0.1
   - insectData: {fileID: 11400000, guid: bdee23dc84f7fdd4b9fc4aa279ada3f9, type: 2}
+    insectChanceSpawn: 0.2
+  - insectData: {fileID: 11400000, guid: 78a9ab76912e8e54195155e1d89dbb3a, type: 2}
+    insectChanceSpawn: 0
+  - insectData: {fileID: 11400000, guid: 0b7776b4a5eb03a48a30911955c25094, type: 2}
+    insectChanceSpawn: 0.1
+  - insectData: {fileID: 11400000, guid: 4d79cfa39fdbf0f4890ac5fd5710425d, type: 2}
     insectChanceSpawn: 0.3
-  - insectData: {fileID: 11400000, guid: 018326507c387bd49b4ff09323ecdf8a, type: 2}
-    insectChanceSpawn: 0.3
+  - insectData: {fileID: 11400000, guid: fa2e40a0f03172240bb6b542fdc39519, type: 2}
+    insectChanceSpawn: 0.1
+  - insectData: {fileID: 11400000, guid: 418c73fa9ca1eee459ceec390f35138f, type: 2}
+    insectChanceSpawn: 0.2

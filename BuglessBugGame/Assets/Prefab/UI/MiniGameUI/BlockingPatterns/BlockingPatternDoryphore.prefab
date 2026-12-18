@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4272126016674177679}
   - component: {fileID: 5500129261180112459}
   m_Layer: 0
-  m_Name: BlockingPatternPhasme
+  m_Name: BlockingPatternDoryphore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
