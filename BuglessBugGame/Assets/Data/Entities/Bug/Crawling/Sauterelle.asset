@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InsectData
   insectName: Sauterelle
   insectDescription:
-  - "Un insecte que l\u2019on voit souvent bondir hors des hautes herbes. Il change
-    peu d\u2019habitat mais reste assez difficile \xE0 attraper sans lui courir apr\xE8s."
-  insectTypeIcon: {fileID: 0}
+  - "Un insecte que l\u2019on voit souvent bondir dans les jardins. Il change peu
+    d\u2019habitat mais reste assez difficile \xE0 attraper sans lui courir apr\xE8s."
+  insectTypeIcon: {fileID: -1469330415, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
   insectIcon: {fileID: 21300000, guid: 725fa8e51ec7ed04fadce48850164210, type: 3}
   insectPrefab: {fileID: 0}
   catchCount: 0

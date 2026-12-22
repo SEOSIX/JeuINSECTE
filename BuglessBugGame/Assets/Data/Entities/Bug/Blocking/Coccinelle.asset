@@ -10,16 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f77218dc579aaa5439df1d39344dfb8d, type: 3}
-  m_Name: Cocinelle
+  m_Name: Coccinelle
   m_EditorClassIdentifier: Assembly-CSharp::InsectData
   insectName: Coccinelle
   insectDescription:
   - "Un petit col\xE9opt\xE8re tr\xE8s \xE9l\xE9gant \xE0 l'exosquelette tachet\xE9
-    que l'on peut apercevoir pr\xE8s des plantes. Il parait que les sp\xE9cimens
+    que l'on peut trouver partout dans le jardin. Il parait que les sp\xE9cimens
     \xE0 7 points portent bonheur. "
-  insectTypeIcon: {fileID: -1464856459, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
+  insectTypeIcon: {fileID: -1700391477, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
   insectIcon: {fileID: 21300000, guid: abeda469f0f604d4fb48cfbfbfe441f6, type: 3}
-  insectPrefab: {fileID: 0}
+  insectPrefab: {fileID: 4887870712239241920, guid: a389c7f699989cf46aa14237cd975690, type: 3}
   catchCount: 10
   isUnlocked: 1
   coinValueOnResell: 5

@@ -15,10 +15,10 @@ MonoBehaviour:
   insectName: "Scarab\xE9e color\xE9"
   insectDescription:
   - "Un insecte souple et gracieux, r\xE9put\xE9e pour d\xE9vorer ses pairs masculins.
-    On dit de cet insecte qu'il est pieux."
+    On le voit souvent se pr\xE9lasser sur les rochers du jardin."
   insectTypeIcon: {fileID: -705100138, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
   insectIcon: {fileID: 3407487874569032938, guid: 9e74dd7b77a99fd49a77810b4f364aa7, type: 3}
-  insectPrefab: {fileID: 1008587590516538932, guid: 7f86a2d64bc07b443ba71f96cc45ddbc, type: 3}
+  insectPrefab: {fileID: 2972722028793623221, guid: 5216de5052ff4274ea4cfb53738e40b6, type: 3}
   catchCount: 0
   isUnlocked: 1
   coinValueOnResell: 5
