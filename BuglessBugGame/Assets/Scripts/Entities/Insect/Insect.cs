@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -20,6 +21,8 @@ namespace GamePlayCore
         [Header("Detection")]
         [SerializeField] private float detectionRadius = 5f;
         [SerializeField] private LayerMask playerLayer;
+        
+        public event Action<Insect> OnDestroyed;
 
         private bool isInside;
         private bool isCatching;
@@ -45,6 +48,9 @@ namespace GamePlayCore
             if (isCatching) s_catchPending = false;
             if (catchButtonUI != null)
                 catchButtonUI.onClick.RemoveListener(OnCatchButtonClicked);
+
+            OnDestroyed?.Invoke(this);
+            OnDestroyed = null;
         }
 
         private void Update()
