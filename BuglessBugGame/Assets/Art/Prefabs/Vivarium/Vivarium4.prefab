@@ -570,6 +570,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Terrarium
   dropArea: {fileID: 1446672203640976508}
+  cam: {fileID: 0}
+  insectSize: {x: 0.06, y: 0.06}
+  clampInside: 1
+  worldSpawnDepth: 10
 --- !u!1 &7050992074205922431
 GameObject:
   m_ObjectHideFlags: 0

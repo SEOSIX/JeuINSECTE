@@ -63,6 +63,7 @@ public class Encyclopedia : MonoBehaviour
 
     private RectTransform uiRect;
     private Vector2 uiTargetPos;
+    private CanvasGroup pagesContentGroup;
     private Coroutine slideRoutine;
     private Tween slideTween;
 
@@ -114,6 +115,12 @@ public class Encyclopedia : MonoBehaviour
                 CreateCell(insect);
         }
         BuildSpreads();
+    }
+    
+    private void SetPagesContentVisible(bool visible)
+    {
+        if (leftPage != null) leftPage.gameObject.SetActive(visible);
+        if (rightPage != null) rightPage.gameObject.SetActive(visible);
     }
 
     void OpenBook()
@@ -179,8 +186,6 @@ public class Encyclopedia : MonoBehaviour
     {
         if (data == null) return;
 
-        insectData.isUnlocked = true;
-
         if (!data.encyclopediaData.Contains(insectData))
             data.encyclopediaData.Add(insectData);
 
@@ -222,12 +227,13 @@ public class Encyclopedia : MonoBehaviour
         cellsByInsect[insectData] = cell;
     }
 
-    private void RefreshCurrentSpread()
+    private void RefreshCurrentSpread(bool keepContentHidden = false)
     {
         selectedCell = null;
         ownerPage = null;
         detailPage = null;
-        isAnimating = false;
+        if (!keepContentHidden)
+            isAnimating = false;
 
         foreach (EncyclopediaCell c in cellsByInsect.Values)
         {
@@ -246,10 +252,6 @@ public class Encyclopedia : MonoBehaviour
 
             int start = page * PerPage;
             int end = Mathf.Min(start + PerPage, insects.Count);
-            int discoveredCount = 0;
-
-            foreach (InsectData insect in insects)
-                if (IsDiscovered(insect)) discoveredCount++;
 
             for (int i = start; i < end; i++)
             {
@@ -257,8 +259,13 @@ public class Encyclopedia : MonoBehaviour
                 cell.transform.SetParent(leftPage.Container, false);
                 cell.gameObject.SetActive(true);
             }
-            mapNameImageUI.sprite = map.mapTitleImage;
+
+            if (mapNameImageUI != null)
+                mapNameImageUI.sprite = map.mapTitleImage;
         }
+
+        if (!keepContentHidden)
+            SetPagesContentVisible(true);
 
         UpdateNavigationButtons();
     }
@@ -303,53 +310,68 @@ public class Encyclopedia : MonoBehaviour
     {
         if (isAnimating || currentSpread >= MaxSpread) return;
 
-        if (pageCurl != null)
-        {
-            isAnimating = true;
-            pageCurl.FlipBackward(() =>
-            {
-                currentSpread++;
-                RefreshCurrentSpread();
-                isAnimating = true;
-            }, () => isAnimating = false);
-        }
-        else
+       // PlayTurnPageAudio();
+
+        if (pageCurl == null)
         {
             currentSpread++;
             RefreshCurrentSpread();
+            return;
         }
 
-        if (EncAudio != null && TurnPage != null)
-        {
-            EncAudio.clip = TurnPage;
-            EncAudio.Play();
-        }
+        isAnimating = true;
+
+        pageCurl.FlipForward(
+            onBeforeSwitch: () =>
+            {
+                // Snapshot déjà pris sur l'ancienne spread : on cache le vrai contenu
+                SetPagesContentVisible(false);
+            },
+            onSwitchData: () =>
+            {
+                currentSpread++;
+                RefreshCurrentSpread(keepContentHidden: true);
+            },
+            onComplete: () =>
+            {
+                SetPagesContentVisible(true);
+                isAnimating = false;
+                UpdateNavigationButtons();
+            }
+        );
     }
 
     public void PreviousSpread()
     {
         if (isAnimating || currentSpread <= 0) return;
 
-        if (pageCurl != null)
-        {
-            isAnimating = true;
-            pageCurl.FlipForward(() =>
-            {
-                currentSpread--;
-                RefreshCurrentSpread();
-                isAnimating = true;
-            }, () => isAnimating = false);
-        }
-        else
+        //PlayTurnPageAudio();
+
+        if (pageCurl == null)
         {
             currentSpread--;
             RefreshCurrentSpread();
+            return;
         }
 
-        if (EncAudio != null && TurnPage != null)
-        {
-            EncAudio.clip = TurnPage;
-            EncAudio.Play();
-        }
+        isAnimating = true;
+
+        pageCurl.FlipBackward(
+            onBeforeSwitch: () =>
+            {
+                SetPagesContentVisible(false);
+            },
+            onSwitchData: () =>
+            {
+                currentSpread--;
+                RefreshCurrentSpread(keepContentHidden: true);
+            },
+            onComplete: () =>
+            {
+                SetPagesContentVisible(true);
+                isAnimating = false;
+                UpdateNavigationButtons();
+            }
+        );
     }
 }

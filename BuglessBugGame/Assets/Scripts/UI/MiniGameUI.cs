@@ -312,17 +312,21 @@ public class MiniGameUI : MonoBehaviour
     private void CheckFail()
     {
         if (IsInsectHidden) return;
-        if (miniGameManager.loseCoroutine != null) return;
+        if (miniGameManager == null || miniGameManager.loseCoroutine != null) return;
+        
+        bool usesStaminaTimer = currentStamina != null && currentStamina.IsRunning;
+        if (usesStaminaTimer && !currentStamina.IsDepleted)
+            return;
 
-        if (miniGameManager.currentInsect._insectPicked.insectBlockingData.staminaInsect <= 0)
-        {
-            currentTryCount--;
+        currentTryCount--;
+        if (tryCountTxt != null)
             tryCountTxt.text = $"essais restant : {currentTryCount}";
-            if (currentTryCount <= 0)
-            {
+
+        if (currentTryCount <= 0)
+        {
+            if (tryCountTxt != null)
                 tryCountTxt.enabled = false;
-                Fail();
-            }
+            Fail();
         }
     }
     

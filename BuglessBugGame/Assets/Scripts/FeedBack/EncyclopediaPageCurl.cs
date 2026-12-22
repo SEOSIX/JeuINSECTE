@@ -125,7 +125,6 @@ public class EncyclopediaPageCurl : MonoBehaviour
         backPageImage.color = backPagePaperTint;
         backPageImage.raycastTarget = false;
 
-        // Ombre de pliure sur le dos de la page
         GameObject creaseObj = new GameObject("CreaseShadow", typeof(RectTransform), typeof(Image));
         creaseObj.transform.SetParent(backPageImage.rectTransform, false);
         creaseShadowRect = creaseObj.GetComponent<RectTransform>();
@@ -141,54 +140,64 @@ public class EncyclopediaPageCurl : MonoBehaviour
         isInitialized = true;
     }
 
-    public void FlipForward(Action onSwitchData, Action onComplete = null)
+    public void FlipForward(Action onBeforeSwitch, Action onSwitchData, Action onComplete = null)
     {
-        StartCoroutine(AnimateForward(onSwitchData, onComplete));
+        StartCoroutine(AnimateForward(onBeforeSwitch, onSwitchData, onComplete));
     }
 
-    public void FlipBackward(Action onSwitchData, Action onComplete = null)
+    public void FlipBackward(Action onBeforeSwitch, Action onSwitchData, Action onComplete = null)
     {
-        StartCoroutine(AnimateBackward(onSwitchData, onComplete));
+        StartCoroutine(AnimateBackward(onBeforeSwitch, onSwitchData, onComplete));
     }
 
-    private IEnumerator AnimateForward(Action onSwitchData, Action onComplete)
+    private IEnumerator AnimateForward(Action onBeforeSwitch, Action onSwitchData, Action onComplete)
     {
         BuildOverlayIfNeeded();
         yield return new WaitForEndOfFrame();
 
         texA = CapturePage(texA);
 
+        SetupOverlayTextures(curlingTex: texA, bottomTex: texA);
+        UpdateCurlGeometry(0.0005f);
+        overlayRoot.SetAsLastSibling();
+        overlayRoot.gameObject.SetActive(true);
+
         onSwitchData?.Invoke();
         Canvas.ForceUpdateCanvases();
-
+        overlayRoot.gameObject.SetActive(false);
         yield return new WaitForEndOfFrame();
-
         texB = CapturePage(texB);
+
+        SetupOverlayTextures(curlingTex: texA, bottomTex: texB);
+        UpdateCurlGeometry(0.0005f);
+        overlayRoot.SetAsLastSibling();
+        overlayRoot.gameObject.SetActive(true);
+        onBeforeSwitch?.Invoke();
 
         RunCurlTween(curlingTex: texA, bottomTex: texB, fromT: 0f, toT: 1f, onComplete);
     }
 
-    private IEnumerator AnimateBackward(Action onSwitchData, Action onComplete)
+    private IEnumerator AnimateBackward(Action onBeforeSwitch, Action onSwitchData, Action onComplete)
     {
         BuildOverlayIfNeeded();
         yield return new WaitForEndOfFrame();
 
-        texB = CapturePage(texB);
+        texA = CapturePage(texA);
 
-        SetupOverlayTextures(curlingTex: texB, bottomTex: texB);
-        UpdateCurlGeometry(0f);
+        SetupOverlayTextures(curlingTex: texA, bottomTex: texA);
+        UpdateCurlGeometry(0.9995f);
         overlayRoot.SetAsLastSibling();
         overlayRoot.gameObject.SetActive(true);
+        onBeforeSwitch?.Invoke();
 
         onSwitchData?.Invoke();
         Canvas.ForceUpdateCanvases();
 
         overlayRoot.gameObject.SetActive(false);
         yield return new WaitForEndOfFrame();
+        texB = CapturePage(texB);
 
-        texA = CapturePage(texA);
-
-        RunCurlTween(curlingTex: texA, bottomTex: texB, fromT: 1f, toT: 0f, onComplete);
+        RunCurlTween(curlingTex: texB, bottomTex: texA, fromT: 1f, toT: 0f, onComplete);
     }
 
     private void RunCurlTween(Texture2D curlingTex, Texture2D bottomTex, float fromT, float toT, Action onComplete)

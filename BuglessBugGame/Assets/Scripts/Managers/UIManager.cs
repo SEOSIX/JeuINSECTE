@@ -28,5 +28,6 @@ public class UIManager : MonoBehaviour
         lobby = GetComponent<UIChalet>();
         controllerUI = GetComponent<UIController>();
         terrariumManager = TerrariumManager.Instance;
+        CanOpenTerrariums = true;
     }
 }

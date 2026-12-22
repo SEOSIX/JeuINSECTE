@@ -13,6 +13,18 @@ PrefabInstance:
       value: Insect_Animated_Grasshopper_Unity
       objectReference: {fileID: 0}
     - target: {fileID: -7552582706839291426, guid: 8e1af730f487c664a9b9610760571109, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 8e1af730f487c664a9b9610760571109, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 8e1af730f487c664a9b9610760571109, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7552582706839291426, guid: 8e1af730f487c664a9b9610760571109, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}

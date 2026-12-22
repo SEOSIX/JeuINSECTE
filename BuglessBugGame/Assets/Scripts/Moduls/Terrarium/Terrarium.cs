@@ -7,12 +7,14 @@ public class Terrarium : MonoBehaviour
     private static readonly List<Terrarium> active = new();
 
     [SerializeField] private RectTransform dropArea;
-    [SerializeField] private Camera cam; // la caméra qui rend les terrariums
+    [SerializeField] private Transform insectParent;
+    [SerializeField] private Camera cam;
     [SerializeField] private Vector2 insectSize = new Vector2(40f, 40f);
     [SerializeField] private bool clampInside = true;
+    [SerializeField] private float worldSpawnDepth = 10f;
 
-    private readonly List<Image> placedInsects = new();
-    public IReadOnlyList<Image> PlacedInsects => placedInsects;
+    private readonly List<GameObject> placedInsects = new();
+    public IReadOnlyList<GameObject> PlacedInsects => placedInsects;
 
     private void Awake()
     {
@@ -22,7 +24,7 @@ public class Terrarium : MonoBehaviour
             Canvas canvas = GetComponent<Canvas>();
             cam = canvas != null && canvas.worldCamera != null ? canvas.worldCamera : Camera.main;
         }
-        if (cam == null) Debug.LogWarning("Terrarium : aucune caméra assignée", this);
+        if (cam == null) Debug.LogWarning("Terrarium: aucune caméra assignée", this);
     }
 
     private void OnEnable() => active.Add(this);
@@ -46,7 +48,7 @@ public class Terrarium : MonoBehaviour
 
     public bool Drop(InsectData insect, Vector2 screenPos)
     {
-        if (insect == null || insect.insectIcon == null) return false;
+        if (insect == null || insect.insectPrefab == null) return false;
 
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(dropArea, screenPos, cam, out Vector2 local))
             return false;
@@ -59,23 +61,46 @@ public class Terrarium : MonoBehaviour
             local.y = r.height > insectSize.y ? Mathf.Clamp(local.y, r.yMin + half.y, r.yMax - half.y) : r.center.y;
         }
 
-        GameObject go = new GameObject(insect.name, typeof(RectTransform), typeof(Image));
-        go.layer = gameObject.layer;
+        GameObject instance;
 
-        RectTransform rt = (RectTransform)go.transform;
-        rt.SetParent(dropArea, false);
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.sizeDelta = insectSize;
-        rt.localScale = Vector3.one;
-        rt.localRotation = Quaternion.identity;
-        rt.localPosition = new Vector3(local.x, local.y, 0f);
+        Transform parent = insectParent != null ? insectParent : dropArea;
 
-        Image img = go.GetComponent<Image>();
-        img.sprite = insect.insectIcon;
-        img.preserveAspect = true;
-        img.raycastTarget = false;
+        if (insect.insectPrefab.GetComponent<RectTransform>() != null)
+        {
+            instance = Instantiate(insect.insectPrefab, parent, false);
+            instance.name = insect.name;
+            instance.layer = parent.gameObject.layer;
 
-        placedInsects.Add(img);
+            RectTransform rt = (RectTransform)instance.transform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = insectSize;
+            rt.localScale = Vector3.one;
+            rt.localRotation = Quaternion.identity;
+            rt.localPosition = new Vector3(local.x, local.y, 0f);
+
+            foreach (Graphic graphic in instance.GetComponentsInChildren<Graphic>(true))
+                graphic.raycastTarget = false;
+        }
+        else
+        {
+            if (cam == null) return false;
+
+            Vector3 worldDropAreaPos = dropArea.TransformPoint(new Vector3(local.x, local.y, 0f));
+            Vector3 screenClamped = RectTransformUtility.WorldToScreenPoint(cam, worldDropAreaPos);
+            float depth = Mathf.Abs(cam.WorldToScreenPoint(dropArea.position).z);
+            if (depth <= 0.01f) depth = worldSpawnDepth;
+
+            Vector3 worldPos = cam.ScreenToWorldPoint(new Vector3(screenClamped.x, screenClamped.y, depth));
+
+            float scaleFactor = Mathf.Max(0.01f, insectSize.x / 40f);
+            instance = Instantiate(insect.insectPrefab, parent);
+            instance.name = insect.name;
+            instance.transform.position = worldPos;
+            instance.transform.rotation = Quaternion.identity;
+            instance.transform.localScale = Vector3.one * scaleFactor;
+        }
+
+        placedInsects.Add(instance);
         return true;
     }
 }

@@ -136,7 +136,7 @@ public class MiniGameManager : MonoBehaviour
         gm.player.isInteracted = false;
         gm.M_UI.journey._outMiniGame_UI.SetActive(true);
 
-        // Réouverture sur le jeu principal
+        //Réouverture sur le jeu principale
         yield return TransitionManager.Instance.IrisIn();
 
         if (isSucceced && !_currentInsectData.isUnlocked)
@@ -148,12 +148,10 @@ public class MiniGameManager : MonoBehaviour
             gm.player.animationManager.SetGetInsect(true);
             yield return StartCoroutine(ZoomInPlayer());
             
-            //visual Insect in HAND
             insectGetGameObject.SetActive(true);
             
             gm.M_UI.journey.getInsectUI.SetActive(true);
             
-            //add a specigic description for each insect
             gm.M_UI.journey.getInsectText.text =
                 $"Vous avez attrappé un {currentInsect._insectPicked.insectName}!!\n" +
                 $"t'avais qu'a etre meilleur t'aurai eu un shiny";
