@@ -9,6 +9,8 @@ public class UIChalet : MonoBehaviour
     [SerializeField] public Button _goWalkButton;
     [SerializeField] public GameObject _parentLobbyUI;
     [SerializeField] public GameObject _parentMapUI;
+    [SerializeField] public GameObject buttonsUI;
+    [SerializeField] public GameObject containersLeft;
 
     [Header("Slide")]
     [SerializeField] private float _slideDuration = 0.5f;
@@ -17,12 +19,39 @@ public class UIChalet : MonoBehaviour
     private RectTransform _mapContent;
     private Vector2 _mapTargetPos;
     private Tween _slideTween;
+    
+    private RectTransform _containersLeftRect;
+    private Vector2 _containersLeftHomePos;
+    private Tween _containersTween;
+
+    private void OnEnable()
+    {
+        TerrariumFocus.OnFocused += HandleFocusChanged;
+    }
+
+    private void OnDisable()
+    {
+        TerrariumFocus.OnFocused -= HandleFocusChanged;
+    }
+    
+    private void OnDestroy()
+    {
+        _slideTween?.Kill();
+        _containersTween?.Kill();
+        _goWalkButton.onClick.RemoveListener(GoToMap);
+    }
 
     void Start()
     {
         _mapContent = _parentMapUI.transform.GetChild(0).GetComponent<RectTransform>();
         _mapTargetPos = _mapContent.anchoredPosition;
         _goWalkButton.onClick.AddListener(GoToMap);
+
+        if (containersLeft != null)
+        {
+            _containersLeftRect = containersLeft.GetComponent<RectTransform>();
+            _containersLeftHomePos = _containersLeftRect.anchoredPosition;
+        }
     }
 
     private float GetSlideDistance()
@@ -81,9 +110,57 @@ public class UIChalet : MonoBehaviour
             });
     }
 
-    private void OnDestroy()
+    private void HandleFocusChanged(bool isFocused)
     {
-        _slideTween?.Kill();
-        _goWalkButton.onClick.RemoveListener(GoToMap);
+        AnimateContainersLeft(isFocused);
+    }
+
+    private void SetButtonsActive(bool isActive)
+    {
+        if (buttonsUI != null)
+            buttonsUI.SetActive(isActive);
+    }
+    
+    private void AnimateContainersLeft(bool hide)
+    {
+        if (_containersLeftRect == null) return;
+        containersLeft.SetActive(true);
+
+        _containersTween?.Kill();
+
+        Canvas.ForceUpdateCanvases();
+        float width = _containersLeftRect.rect.width;
+
+        Vector2 hiddenPos = _containersLeftHomePos + Vector2.right * width;
+        Vector2 targetPos = hide ? hiddenPos : _containersLeftHomePos;
+
+        if (hide)
+        {
+            SetButtonsActive(false);
+        }
+        else
+        {
+            containersLeft.SetActive(true);
+        }
+
+        _containersTween = _containersLeftRect
+            .DOAnchorPos(targetPos, _slideDuration)
+            .SetEase(_slideEase)
+            .SetUpdate(true)
+            .OnComplete(() =>
+            {
+                _containersTween = null;
+
+                if (hide)
+                {
+                    containersLeft.SetActive(true);
+                    SetButtonsActive(false);
+                }
+                else
+                {
+                    containersLeft.SetActive(false);
+                    SetButtonsActive(true);
+                }
+            });
     }
 }

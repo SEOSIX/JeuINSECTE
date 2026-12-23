@@ -9,7 +9,6 @@ public class TerrariumFocus : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform terrariumsContainer;
     [SerializeField] private Camera cam;
-    [SerializeField] private GameObject containers;
 
     [Header("Focus")]
     [SerializeField] private float focusDuration = 0.4f;
@@ -30,7 +29,8 @@ public class TerrariumFocus : MonoBehaviour
 
     public bool IsFocused { get; private set; }
     public Transform FocusedItem { get; private set; }
-    public event Action exited;
+    public static event Action<bool> OnFocused;
+    public static event Action exited;
 
     private float baseOrthoSize;
     private readonly Dictionary<Transform, Vector3> itemsHomePos = new();
@@ -59,7 +59,7 @@ public class TerrariumFocus : MonoBehaviour
             
             if (AttitudeSensor.current != null && AttitudeSensor.current.enabled)
             {
-                // Quaternion attitude = AttitudeSensor.current.attitude.ReadValue();
+                //Quaternion attitude = AttitudeSensor.current.attitude.ReadValue();
             }
 
             if (UnityEngine.InputSystem.Gyroscope.current != null)
@@ -88,7 +88,6 @@ public class TerrariumFocus : MonoBehaviour
         baseCamRot = cam.transform.rotation;
         orbitYaw = orbitTargetYaw = 0f;
         orbitPitch = orbitTargetPitch = 0f;
-        containers.gameObject.SetActive(false);
 
         orbitActive = true;
 
@@ -129,8 +128,12 @@ public class TerrariumFocus : MonoBehaviour
             o.DOKill();
             o.DOLocalMove(other.localPosition + localPush, focusDuration)
                 .SetEase(focusEase).SetUpdate(true)
-                .OnComplete(() => { if (IsFocused) o.gameObject.SetActive(false); });
+                .OnComplete(() =>
+                {
+                    if (IsFocused) o.gameObject.SetActive(false);
+                });
         }
+        OnFocused?.Invoke(true);
         cam.DOOrthoSize(baseOrthoSize * focusZoomFactor, focusDuration)
             .SetEase(focusEase).SetUpdate(true);
 
@@ -150,6 +153,8 @@ public class TerrariumFocus : MonoBehaviour
         orbitTargetYaw = 0f;
         orbitTargetPitch = 0f;
 
+        OnFocused?.Invoke(false);
+
         cam.DOKill();
         camMoveTween?.Kill();
         cam.DOOrthoSize(baseOrthoSize, focusDuration).SetEase(focusEase).SetUpdate(true);
@@ -165,8 +170,6 @@ public class TerrariumFocus : MonoBehaviour
         camMoveTween = DOTween.To(() => baseCamPos, v => baseCamPos = v, homeCamPos, focusDuration)
             .SetEase(focusEase).SetUpdate(true).SetTarget(cam)
             .OnComplete(() => exited?.Invoke());
-        
-        containers.gameObject.SetActive(true);
 
         if (isgyroActive && UnityEngine.InputSystem.Gyroscope.current != null)
         {

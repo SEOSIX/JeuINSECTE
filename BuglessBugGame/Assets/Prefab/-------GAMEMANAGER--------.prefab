@@ -458,32 +458,10 @@ MonoBehaviour:
   _goWalkButton: {fileID: 3721522022777863003}
   _parentLobbyUI: {fileID: 3427955472491433001}
   _parentMapUI: {fileID: 893589072921513253}
-  _mapContent: {fileID: 2187249887474988077}
+  buttonsUI: {fileID: 714617911358653077}
+  containersLeft: {fileID: 2949794311480103785}
   _slideDuration: 0.5
-  _slideCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _slideEase: 7
 --- !u!114 &4093774979402171084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -843,6 +821,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!1 &714617911358653077 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7340777707667857474, guid: 05de0ed17bfe72e40b407d6e06a4eb68, type: 3}
+  m_PrefabInstance: {fileID: 7797273960030937815}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &893589072921513253 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6941122201561362418, guid: 05de0ed17bfe72e40b407d6e06a4eb68, type: 3}
@@ -858,9 +841,9 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8106824143745347650, guid: 05de0ed17bfe72e40b407d6e06a4eb68, type: 3}
   m_PrefabInstance: {fileID: 7797273960030937815}
   m_PrefabAsset: {fileID: 0}
---- !u!224 &2187249887474988077 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8246046344510805754, guid: 05de0ed17bfe72e40b407d6e06a4eb68, type: 3}
+--- !u!1 &2949794311480103785 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4961485845651616190, guid: 05de0ed17bfe72e40b407d6e06a4eb68, type: 3}
   m_PrefabInstance: {fileID: 7797273960030937815}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &3104236633341099171 stripped

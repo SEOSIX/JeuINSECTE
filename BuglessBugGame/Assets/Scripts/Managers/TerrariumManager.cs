@@ -90,7 +90,7 @@ public class TerrariumManager : MonoBehaviour
         press.performed += OnPressStarted;
         press.canceled += OnPressEnded;
         SceneManager.sceneLoaded += OnSceneLoaded;
-        if (focus != null) focus.exited += OnFocusExited;
+        if (focus != null) TerrariumFocus.exited += OnFocusExited;
     }
 
     private void OnDisable()
@@ -101,7 +101,7 @@ public class TerrariumManager : MonoBehaviour
         position.Disable();
         press.Disable();
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        if (focus != null) focus.exited -= OnFocusExited;
+        if (focus != null) TerrariumFocus.exited -= OnFocusExited;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
