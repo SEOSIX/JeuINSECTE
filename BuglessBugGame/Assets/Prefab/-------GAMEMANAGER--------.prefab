@@ -458,32 +458,8 @@ MonoBehaviour:
   _goWalkButton: {fileID: 3721522022777863003}
   _parentLobbyUI: {fileID: 3427955472491433001}
   _parentMapUI: {fileID: 893589072921513253}
-  _mapContent: {fileID: 2187249887474988077}
   _slideDuration: 0.5
-  _slideCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _slideEase: 7
 --- !u!114 &4093774979402171084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -856,11 +832,6 @@ RectTransform:
 --- !u!1 &2068351528729334421 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8106824143745347650, guid: 05de0ed17bfe72e40b407d6e06a4eb68, type: 3}
-  m_PrefabInstance: {fileID: 7797273960030937815}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &2187249887474988077 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8246046344510805754, guid: 05de0ed17bfe72e40b407d6e06a4eb68, type: 3}
   m_PrefabInstance: {fileID: 7797273960030937815}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &3104236633341099171 stripped

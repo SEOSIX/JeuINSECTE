@@ -4,6 +4,7 @@ using GamePlayCore;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using FMODUnity;
 
 public class MiniGameManager : MonoBehaviour
 {
@@ -22,6 +23,7 @@ public class MiniGameManager : MonoBehaviour
     private float originalSmoothTime;
     private Vector3 originalOffset;
     private Vector3 originalCamRotation;
+    [SerializeField] private EventReference insectlost;
 
     [HideInInspector]public Coroutine loseCoroutine;
 
@@ -256,6 +258,7 @@ public class MiniGameManager : MonoBehaviour
 
         var text = currentMiniGameUI.loseInsectGo.GetComponent<TextMeshProUGUI>();
         StartCoroutine(RevealTextCoroutine(text, 1f));
+        RuntimeManager.PlayOneShot(insectlost);
 
         if (ai != null)
         {

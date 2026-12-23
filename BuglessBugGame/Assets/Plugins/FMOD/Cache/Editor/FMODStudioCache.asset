@@ -154,7 +154,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: 662785125028689593}
   cacheVersion: 131861
-  cacheTime: 639336403996057984
+  cacheTime: 639336458707590173
   SerializableEventsDict:
   - key: event:/Insecte_Fuite
     index: 0
@@ -250,7 +250,7 @@ MonoBehaviour:
   Path: ../../Documents/FMOD/BugsNLogs/Build/Desktop/Menu.bank
   Name: Menu
   StudioPath: bank:/Menu
-  lastModified: 639336390908183198
+  lastModified: 639336458707590173
   FileSizes:
   - Name: Desktop
     Value: 32128
@@ -344,7 +344,7 @@ MonoBehaviour:
   - {fileID: 3448890643646924129}
   IsStream: 0
   Is3D: 0
-  IsOneShot: 0
+  IsOneShot: 1
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
