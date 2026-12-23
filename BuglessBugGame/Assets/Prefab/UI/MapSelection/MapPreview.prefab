@@ -134,6 +134,20 @@ MonoBehaviour:
   mapDescription: {fileID: 9193137218830633454}
   insectIconContainer: {fileID: 3776101196504296838}
   insectIconPrefab: {fileID: 1006339008393145403, guid: 758f97263cecc6d41b3c39394daf8320, type: 3}
+  goback:
+    Guid:
+      Data1: -1563016853
+      Data2: 1151849843
+      Data3: -1504058969
+      Data4: 1408286998
+    Path: event:/Retour
+  start:
+    Guid:
+      Data1: -1450364775
+      Data2: 1336141466
+      Data3: 1945560239
+      Data4: -1892706949
+    Path: event:/Valider
   startMap: {fileID: 1889112003239449701}
   backToMapSelection: {fileID: 8824657896878475570}
 --- !u!1 &923825270152025208
