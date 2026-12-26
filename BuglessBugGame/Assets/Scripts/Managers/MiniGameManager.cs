@@ -24,6 +24,8 @@ public class MiniGameManager : MonoBehaviour
     private Vector3 originalOffset;
     private Vector3 originalCamRotation;
     [SerializeField] private EventReference insectlost;
+    [SerializeField] private EventReference insectwon;
+
 
     [HideInInspector]public Coroutine loseCoroutine;
 
@@ -105,7 +107,6 @@ public class MiniGameManager : MonoBehaviour
         Player player = GameManager.instance.player;
         player.isInteracted = false;
         isSucceced = true;
-
         StartCoroutine(CloseMiniGameRoutine());
     }
 
@@ -141,7 +142,7 @@ public class MiniGameManager : MonoBehaviour
         // Réouverture sur le jeu principal
         yield return TransitionManager.Instance.IrisIn();
 
-        if (isSucceced && !_currentInsectData.isUnlocked)
+        if (isSucceced) //&& !_currentInsectData.isUnlocked)
         {
             isSucceced = false;
             _currentInsectData.isUnlocked = true;
@@ -150,8 +151,9 @@ public class MiniGameManager : MonoBehaviour
             gm.player.animationManager.SetGetInsect(true);
             yield return StartCoroutine(ZoomInPlayer());
             
-            //visual Insect in HAND
+            //visual Insect in HAND + SFX
             insectGetGameObject.SetActive(true);
+            RuntimeManager.PlayOneShot(insectwon);
             
             gm.M_UI.journey.getInsectUI.SetActive(true);
             
@@ -159,6 +161,7 @@ public class MiniGameManager : MonoBehaviour
             gm.M_UI.journey.getInsectText.text =
                 $"Vous avez attrappé un {currentInsect._insectPicked.insectName}!!\n" +
                 $"t'avais qu'a etre meilleur t'aurai eu un shiny";
+            
             
             yield return StartCoroutine(RevealTextCoroutine(gm.M_UI.journey.getInsectText, 2.5f));
             

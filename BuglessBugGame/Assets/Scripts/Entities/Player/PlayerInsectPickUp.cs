@@ -12,7 +12,7 @@ public class PlayerInsectPickUp : MonoBehaviour
     
     
     private void Start()
-    {
+    { 
         GameManager.instance.player.playerData.playerInventoryData.insects.Clear();
     }
 
@@ -27,7 +27,6 @@ public class PlayerInsectPickUp : MonoBehaviour
         if (insect.isUnlocked)
         {
             inventoryData.coinsCount += insect.coinValueOnResell;
-            Debug.Log(inventoryData.coinsCount);
             return;
         }
         

@@ -786,12 +786,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 993813321}
     - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
+      propertyPath: vivSFX.Path
+      value: event:/Vivarium
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
       propertyPath: insectSize.x
       value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
       propertyPath: insectSize.y
       value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
+      propertyPath: vivSFX.Guid.Data1
+      value: 659590284
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
+      propertyPath: vivSFX.Guid.Data2
+      value: 1103533785
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
+      propertyPath: vivSFX.Guid.Data3
+      value: 1646286525
+      objectReference: {fileID: 0}
+    - target: {fileID: 3205308517598565072, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
+      propertyPath: vivSFX.Guid.Data4
+      value: -1087124396
       objectReference: {fileID: 0}
     - target: {fileID: 3685070029892916709, guid: c87cda775e57b6947b66d8f5a5873194, type: 3}
       propertyPath: m_Layer
@@ -1542,12 +1562,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 993813321}
     - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
+      propertyPath: vivSFX.Path
+      value: event:/Vivarium
+      objectReference: {fileID: 0}
+    - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
       propertyPath: insectSize.x
       value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
       propertyPath: insectSize.y
       value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
+      propertyPath: vivSFX.Guid.Data1
+      value: 659590284
+      objectReference: {fileID: 0}
+    - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
+      propertyPath: vivSFX.Guid.Data2
+      value: 1103533785
+      objectReference: {fileID: 0}
+    - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
+      propertyPath: vivSFX.Guid.Data3
+      value: 1646286525
+      objectReference: {fileID: 0}
+    - target: {fileID: 3103480631995197893, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
+      propertyPath: vivSFX.Guid.Data4
+      value: -1087124396
       objectReference: {fileID: 0}
     - target: {fileID: 3269253951696632852, guid: e731266c15293b94ea57a1cfc4ed05bb, type: 3}
       propertyPath: m_Layer
@@ -1736,12 +1776,32 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 993813321}
     - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
+      propertyPath: vivSFX.Path
+      value: event:/Vivarium
+      objectReference: {fileID: 0}
+    - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
       propertyPath: insectSize.x
       value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
       propertyPath: insectSize.y
       value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
+      propertyPath: vivSFX.Guid.Data1
+      value: 659590284
+      objectReference: {fileID: 0}
+    - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
+      propertyPath: vivSFX.Guid.Data2
+      value: 1103533785
+      objectReference: {fileID: 0}
+    - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
+      propertyPath: vivSFX.Guid.Data3
+      value: 1646286525
+      objectReference: {fileID: 0}
+    - target: {fileID: 5346254812182987515, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
+      propertyPath: vivSFX.Guid.Data4
+      value: -1087124396
       objectReference: {fileID: 0}
     - target: {fileID: 5651234170352081012, guid: fcee2cd799a693b4fad38f87be891317, type: 3}
       propertyPath: m_Layer
@@ -2922,6 +2982,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -143.19345
       objectReference: {fileID: 0}
+    - target: {fileID: 3870332712409798808, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: m_Actions
+      value: 
+      objectReference: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 3877683256178815734, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 16.93986
@@ -3020,6 +3084,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4756552457526127094, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
       propertyPath: creaseShadowWidth
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5171352882619541183, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5437031085917732919, guid: 6d8b4bee7fdfb1046b37548e9b790703, type: 3}

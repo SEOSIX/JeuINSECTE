@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using FMODUnity;
 
 public class Terrarium : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class Terrarium : MonoBehaviour
     [SerializeField] private Camera cam; // la caméra qui rend les terrariums
     [SerializeField] private Vector2 insectSize = new Vector2(40f, 40f);
     [SerializeField] private bool clampInside = true;
+    [SerializeField] private EventReference vivSFX;
 
     private readonly List<Image> placedInsects = new();
     public IReadOnlyList<Image> PlacedInsects => placedInsects;
@@ -76,6 +78,7 @@ public class Terrarium : MonoBehaviour
         img.raycastTarget = false;
 
         placedInsects.Add(img);
+        RuntimeManager.PlayOneShot(vivSFX);
         return true;
     }
 }

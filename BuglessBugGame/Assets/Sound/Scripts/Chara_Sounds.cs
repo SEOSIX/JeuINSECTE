@@ -3,12 +3,18 @@ using FMODUnity;
 
 public class Chara_Sounds : MonoBehaviour
 {
-    [SerializeField] private EventReference walking;
+    [SerializeField] private EventReference walk1;
+    [SerializeField] private EventReference walk2;
     [SerializeField] private EventReference net;
 
-    public void PlayWalking()
+    public void PlayWalk1()
     {
-        RuntimeManager.PlayOneShot(walking);
+        RuntimeManager.PlayOneShot(walk1);
+    }
+    
+    public void PlayWalk2()
+    {
+        RuntimeManager.PlayOneShot(walk2);
     }
 
     public void PlayNet()
