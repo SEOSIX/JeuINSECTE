@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Unity.VisualScripting;
 
 namespace Moduls.Map
 {
@@ -12,7 +13,7 @@ namespace Moduls.Map
         [Header("Insectes")]
         [SerializeField] private Transform insectIconContainer;
         [SerializeField] private GameObject insectIconPrefab;
-        
+            
         public Button startMap;
         public Button backToMapSelection;
 

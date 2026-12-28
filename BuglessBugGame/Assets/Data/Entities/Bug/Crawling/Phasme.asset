@@ -15,10 +15,10 @@ MonoBehaviour:
   insectName: Doryphore
   insectDescription:
   - "Une dr\xF4le de b\xEAte semblable \xE0 une brindille. Son camouflage lui sert
-    \xE0 se cacher des pr\xE9dateurs ; il peut imiter une branche dans le vent s'il
-    se sent menac\xE9. "
-  insectTypeIcon: {fileID: 0}
-  insectIcon: {fileID: 21300000, guid: 583b1b585c5082742b228ead9d69e360, type: 3}
+    \xE0 se cacher des pr\xE9dateurs de la for\xEAt ; il peut imiter une branche
+    dans le vent s'il se sent menac\xE9. "
+  insectTypeIcon: {fileID: -1469330415, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
+  insectIcon: {fileID: 21300000, guid: 0f6533b478b07ef48ae6790512e32f11, type: 3}
   insectPrefab: {fileID: 0}
   catchCount: 0
   isUnlocked: 0

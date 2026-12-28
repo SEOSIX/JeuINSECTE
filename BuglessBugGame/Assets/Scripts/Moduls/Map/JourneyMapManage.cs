@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using FMODUnity;
 
 [System.Serializable]
 public struct MapButtonEntry
@@ -19,6 +20,8 @@ public class JourneyMapManage : MonoBehaviour
     [SerializeField] private GameObject mapPreviewPrefab;
     [SerializeField] private Transform previewContainer;
     [SerializeField] private Button returnToLobbyButton;
+    [SerializeField] private EventReference goback;
+    [SerializeField] private EventReference start;
     
     private GameObject currentPreviewInstance;
     private MapData currentSelectedMapData;
@@ -68,7 +71,9 @@ public class JourneyMapManage : MonoBehaviour
         {
             preview.SetUp(mapData);
             preview.startMap.onClick.AddListener(() => LoadMap());
-            preview.backToMapSelection.onClick.AddListener(() => ClosePreview());
+            preview.startMap.onClick.AddListener(() => StartSound());
+            preview.backToMapSelection.onClick.AddListener(() => ClosePreview()); 
+            preview.backToMapSelection.onClick.AddListener(() => GoBackSound());
         }
     }
     
@@ -106,5 +111,15 @@ public class JourneyMapManage : MonoBehaviour
         {
             returnToLobbyButton.interactable = true;
         });
+    }
+    
+    private void StartSound()
+    {
+        RuntimeManager.PlayOneShot(start);
+    }
+
+    private void GoBackSound()
+    {
+        RuntimeManager.PlayOneShot(goback);
     }
 }

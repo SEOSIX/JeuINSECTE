@@ -609,6 +609,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Terrarium
   dropArea: {fileID: 767011244789576461}
+  cam: {fileID: 0}
+  insectSize: {x: 40, y: 40}
+  clampInside: 1
+  vivSFX:
+    Guid:
+      Data1: 659590284
+      Data2: 1103533785
+      Data3: 1646286525
+      Data4: -1087124396
+    Path: event:/Vivarium
 --- !u!1 &9141040044993285901
 GameObject:
   m_ObjectHideFlags: 0

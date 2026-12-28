@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InsectData
   insectName: Barbipes
   insectDescription:
-  - 'Description '
-  insectTypeIcon: {fileID: -705100138, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
+  - "Petite araign\xE9e sauteuse que l'on aper\xE7oit souvent dans les buissons en
+    for\xEAt."
+  insectTypeIcon: {fileID: -1469330415, guid: 52c21f2c458367146ae18f4af8e03abb, type: 3}
   insectIcon: {fileID: 21300000, guid: 583b1b585c5082742b228ead9d69e360, type: 3}
   insectPrefab: {fileID: 0}
   catchCount: 0
-  isUnlocked: 1
+  isUnlocked: 0
   coinValueOnResell: 5
   catchMiniGamePrefabUI: {fileID: 1008587590516538932, guid: 2339e44709912ec4dac1bafa8a69b9f2, type: 3}
   bugSpeed: 392.2

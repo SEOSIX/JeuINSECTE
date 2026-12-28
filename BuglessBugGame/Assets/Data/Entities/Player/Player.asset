@@ -19,6 +19,6 @@ MonoBehaviour:
     rotationSpeed: 30
     pickupDistance: 2
   playerInventoryData:
-    coinsCount: 0
+    coinsCount: 100
     insects: []
     insectsOnInventory: []

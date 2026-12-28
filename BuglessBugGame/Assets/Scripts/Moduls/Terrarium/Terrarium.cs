@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using FMODUnity;
 
 public class Terrarium : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class Terrarium : MonoBehaviour
     [SerializeField] private Camera cam;
     [SerializeField] private Vector2 insectSize = new Vector2(40f, 40f);
     [SerializeField] private bool clampInside = true;
-    [SerializeField] private float worldSpawnDepth = 10f;
+    [SerializeField] private EventReference vivSFX;
 
     private readonly List<GameObject> placedInsects = new();
     public IReadOnlyList<GameObject> PlacedInsects => placedInsects;

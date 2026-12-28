@@ -4,6 +4,7 @@ using GamePlayCore;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using FMODUnity;
 
 public class MiniGameManager : MonoBehaviour
 {
@@ -22,6 +23,9 @@ public class MiniGameManager : MonoBehaviour
     private float originalSmoothTime;
     private Vector3 originalOffset;
     private Vector3 originalCamRotation;
+    [SerializeField] private EventReference insectlost;
+    [SerializeField] private EventReference insectwon;
+
 
     [HideInInspector]public Coroutine loseCoroutine;
 
@@ -103,7 +107,6 @@ public class MiniGameManager : MonoBehaviour
         Player player = GameManager.instance.player;
         player.isInteracted = false;
         isSucceced = true;
-
         StartCoroutine(CloseMiniGameRoutine());
     }
 
@@ -139,7 +142,7 @@ public class MiniGameManager : MonoBehaviour
         //Réouverture sur le jeu principale
         yield return TransitionManager.Instance.IrisIn();
 
-        if (isSucceced && !_currentInsectData.isUnlocked)
+        if (isSucceced) //&& !_currentInsectData.isUnlocked)
         {
             isSucceced = false;
             _currentInsectData.isUnlocked = true;
@@ -148,13 +151,16 @@ public class MiniGameManager : MonoBehaviour
             gm.player.animationManager.SetGetInsect(true);
             yield return StartCoroutine(ZoomInPlayer());
             
+            //visual Insect in HAND + SFX
             insectGetGameObject.SetActive(true);
+            RuntimeManager.PlayOneShot(insectwon);
             
             gm.M_UI.journey.getInsectUI.SetActive(true);
             
             gm.M_UI.journey.getInsectText.text =
                 $"Vous avez attrappé un {currentInsect._insectPicked.insectName}!!\n" +
                 $"t'avais qu'a etre meilleur t'aurai eu un shiny";
+            
             
             yield return StartCoroutine(RevealTextCoroutine(gm.M_UI.journey.getInsectText, 2.5f));
             
@@ -254,6 +260,7 @@ public class MiniGameManager : MonoBehaviour
 
         var text = currentMiniGameUI.loseInsectGo.GetComponent<TextMeshProUGUI>();
         StartCoroutine(RevealTextCoroutine(text, 1f));
+        RuntimeManager.PlayOneShot(insectlost);
 
         if (ai != null)
         {

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using GamePlayCore;
+using Unity.VisualScripting;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerData", menuName = "Data/Player Data")]
@@ -29,7 +31,6 @@ public class PlayerInventoryData
     [Header("Inventory")] 
     public int coinsCount;
     public List<InsectSlot> insects = new List<InsectSlot>();
-    
     public List<InsectData> insectsOnInventory = new List<InsectData>();
 }
 
