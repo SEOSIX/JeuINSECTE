@@ -87,7 +87,7 @@ public class MiniGameUI : MonoBehaviour
     private Vector2 forwardRefPoint;
     private Vector2 prevNetPos;
     private Vector2 prevInsectPos;
-    
+
     [HideInInspector] public static int currentTryCount;
     //Insect AI types
     public InsectBase aiMovements { get; private set; }
@@ -119,6 +119,8 @@ public class MiniGameUI : MonoBehaviour
 
     public void Init(MiniGameManager manager, InsectData bug)
     {
+        StartCoroutine(gameObject.GetComponent<TutorialMiniGame>().Tutorial(bug, manager));
+        
         miniGameManager = manager;
         typeCatch = bug.typeCatch;
         miniGameType = bug.typeMiniGame;
@@ -126,11 +128,10 @@ public class MiniGameUI : MonoBehaviour
         rootCanvas = GameManager.instance.M_UI.journey._parentJourney.GetComponent<Canvas>();
         if (netImage != null)
             netImage.GetComponent<Animator>().enabled = false;
-        
+
+        currentTryCount = bug.tryCount;
         
         tryCountTxt.text = $"essais restant : {currentTryCount}";
-
-        StartCoroutine(gameObject.GetComponent<TutorialMiniGame>().Tutorial(bug));
 
         if (currentStamina != null) currentStamina.OnChanged -= RefreshStaminaUI;
 

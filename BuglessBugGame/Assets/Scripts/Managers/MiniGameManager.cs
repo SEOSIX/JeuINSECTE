@@ -84,11 +84,6 @@ public class MiniGameManager : MonoBehaviour
         
         currentMiniGameUI.Init(this, picked);
 
-        if (currentMiniGameUI.aiMovements != null)
-        {
-            currentMiniGameUI.aiMovements.InitializeInsect(this);
-        }
-
         currentMiniGameUI.loseInsectGo.SetActive(false);
         MiniGameUI.currentTryCount = picked.tryCount;
         

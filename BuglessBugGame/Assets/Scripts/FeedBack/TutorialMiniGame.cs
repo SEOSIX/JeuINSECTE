@@ -8,7 +8,7 @@ public class TutorialMiniGame : MonoBehaviour
     [SerializeField] private TMP_Text countdownText;
     [SerializeField] private int loopCount = 2;
 
-    public IEnumerator Tutorial(InsectData data)
+    public IEnumerator Tutorial(InsectData data, MiniGameManager manager)
     {
         tutoPrefab.SetActive(true);
         Animator tutoAnimator = tutoPrefab.GetComponent<Animator>();
@@ -36,7 +36,14 @@ public class TutorialMiniGame : MonoBehaviour
 
         yield return StartCoroutine(PlayCountdown());
 
-        gameObject.GetComponent<MiniGameUI>().SetupMovements(data.typeMiniGame);
+
+        MiniGameUI ui = GetComponent<MiniGameUI>();
+        ui.SetupMovements(data.typeMiniGame);
+
+        if (ui.aiMovements != null)
+        {
+            ui.aiMovements.InitializeInsect(manager);
+        }
     }
 
     private IEnumerator PlayCountdown()
