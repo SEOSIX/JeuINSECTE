@@ -27,6 +27,9 @@ public class MiniGameUI : MonoBehaviour
     [SerializeField] public RectTransform[] hideSpot;
     [SerializeField] public Slider staminaPreview;
     [SerializeField] public GameObject loseInsectGo;
+    [SerializeField] private GameObject tutoPrefab;
+    [SerializeField] private TextMeshProUGUI countdownText;
+    [SerializeField] private int loopCountTuto = 2;
 
     [Header("Swipe Settings")]
     [SerializeField] private float flipDeadZone = 10f;
@@ -126,8 +129,8 @@ public class MiniGameUI : MonoBehaviour
         
         
         tryCountTxt.text = $"essais restant : {currentTryCount}";
-        
-        SetupMovements(bug.typeMiniGame);
+
+        StartCoroutine(gameObject.GetComponent<TutorialMiniGame>().Tutorial(bug));
 
         if (currentStamina != null) currentStamina.OnChanged -= RefreshStaminaUI;
 
@@ -147,7 +150,7 @@ public class MiniGameUI : MonoBehaviour
     }
     
     
-    private void SetupMovements(InsectData.TypeMiniGame type)
+    public void SetupMovements(InsectData.TypeMiniGame type)
     {
         hideAiMovements = null;
         lineAiMovements = null;
